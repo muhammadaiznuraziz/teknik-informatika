@@ -1,0 +1,8 @@
+{
+  "name": "Remix Informatika UMC Interactive Hub",
+  "description": "An AI-powered platform featuring real-time metrics, virtual tours, and interactive project showcases for UMC’s Informatics Engineering program.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
