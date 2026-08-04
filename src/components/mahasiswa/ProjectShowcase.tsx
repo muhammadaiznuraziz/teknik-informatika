@@ -3,10 +3,12 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Code2, ExternalLink, Github, UserCheck, Loader2 } from 'lucide-react';
 import { useSupabaseFetch } from '../../hooks/useSupabaseFetch';
 import { StudentProject } from '../../types';
+import ProjectModal from './ProjectModal';
 
 export const ProjectShowcase: React.FC = () => {
   const { data: projects, loading } = useSupabaseFetch<StudentProject>('projects');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [selectedProject, setSelectedProject] = useState<StudentProject | null>(null);
 
   const categories = ['All', 'Web App', 'Mobile App', 'IoT', 'AI'];
 
@@ -80,7 +82,8 @@ export const ProjectShowcase: React.FC = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.2 }}
-                  className="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+                  onClick={() => setSelectedProject(proj)}
+                  className="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group cursor-pointer"
                 >
                   <div>
                     {/* Image Header with Category Badge */}
@@ -138,6 +141,7 @@ export const ProjectShowcase: React.FC = () => {
                           href={proj.github_url}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
                           className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition"
                           title="Repository GitHub"
                         >
@@ -149,6 +153,7 @@ export const ProjectShowcase: React.FC = () => {
                           href={proj.demo_url}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
                           className="px-3.5 py-1.5 rounded-xl bg-accent text-slate-950 font-bold text-xs flex items-center space-x-1 hover:bg-amber-400 transition shadow-sm"
                         >
                           <span>Demo</span>
@@ -164,6 +169,13 @@ export const ProjectShowcase: React.FC = () => {
         )}
 
       </div>
+
+      {/* Project Detail Modal */}
+      <ProjectModal
+        project={selectedProject}
+        isOpen={!!selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   );
 };

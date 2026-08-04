@@ -2,10 +2,14 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Newspaper, Calendar, ArrowRight, X } from "lucide-react";
 import { useSupabaseFetch } from "../../hooks/useSupabaseFetch";
-import { NewsItem } from "../../types";
+import { NewsItem, TabType } from "../../types";
 import Folder from "../ui/Folder";
 
-export const NewsGrid: React.FC = () => {
+interface NewsGridProps {
+  setActiveTab?: (tab: TabType) => void;
+}
+
+export const NewsGrid: React.FC<NewsGridProps> = ({ setActiveTab }) => {
   const { data: newsItems, loading } = useSupabaseFetch<NewsItem>("news");
   const [selectedNews, setSelectedNews] = useState<NewsItem | null>(null);
   const [folderSize, setFolderSize] = useState<number>(0.85);
@@ -160,18 +164,30 @@ export const NewsGrid: React.FC = () => {
             ))}
           </div>
         )}
+
+        {setActiveTab && (
+          <div className="mt-12 text-center">
+            <button
+              onClick={() => setActiveTab("home")}
+              className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-bold text-slate-900 dark:text-white hover:border-primary dark:hover:border-amber-400 transition-all duration-300 shadow-xs hover:shadow-md cursor-pointer active:scale-98"
+            >
+              <span>Lihat Selengkapnya</span>
+              <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Detail News Modal */}
       <AnimatePresence>
         {selectedNews && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-xs">
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 pt-20 sm:pt-24 bg-slate-950/75 backdrop-blur-xs overflow-y-auto">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.15 }}
-              className="bg-white dark:bg-slate-900 rounded-xl max-w-2xl w-full max-h-[90vh] sm:max-h-[85vh] overflow-y-auto border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden"
+              className="bg-white dark:bg-slate-900 rounded-xl max-w-2xl w-full max-h-[85vh] overflow-y-auto border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto"
             >
               <div className="relative h-48 sm:h-60">
                 <img

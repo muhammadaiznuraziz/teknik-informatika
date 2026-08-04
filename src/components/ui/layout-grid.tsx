@@ -31,8 +31,8 @@ export const LayoutGrid = ({ cards }: { cards: Card[] }) => {
             onClick={() => handleClick(card)}
             className={`${card.className} relative overflow-hidden cursor-pointer ${
               selected?.id === card.id
-                ? "rounded-xl absolute inset-0 h-3/4 md:h-1/2 w-11/12 md:w-1/2 m-auto z-50 flex justify-center items-center flex-wrap flex-col shadow-2xl bg-white dark:bg-slate-900"
-                : "bg-white dark:bg-slate-900 rounded-xl h-[350px] w-full"
+                ? "rounded-2xl absolute inset-0 h-[85%] md:h-3/5 w-[92%] md:w-1/2 m-auto z-50 flex justify-center items-center flex-wrap flex-col shadow-2xl bg-white dark:bg-slate-900 overflow-y-auto"
+                : "bg-white dark:bg-slate-900 rounded-2xl h-[280px] sm:h-[350px] w-full shadow-md"
             }`}
             layoutId={`card-${card.id}`}
           >
@@ -67,7 +67,7 @@ const ImageComponent = ({ card }: { card: Card }) => {
 
 const SelectedCard = ({ selected }: { selected: Card | null }) => {
   return (
-    <div className="bg-transparent h-full w-full flex flex-col justify-end rounded-xl shadow-2xl relative z-[60] p-6">
+    <div className="bg-transparent h-full w-full flex flex-col justify-end rounded-2xl shadow-2xl relative z-[60] p-4 sm:p-6 overflow-y-auto">
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 0.8 }}

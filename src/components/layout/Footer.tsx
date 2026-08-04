@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Instagram, Youtube, Linkedin, Github, Code2, Terminal } from "lucide-react";
+import { Instagram, Youtube, Linkedin, Github } from "lucide-react";
 
 // ==========================================
 // 1. DATA FOOTER (Selaras dengan Navbar)
@@ -43,21 +43,38 @@ export const footerData: FooterColumn[] = [
     ],
   },
   {
-    title: "Alumni & Riset",
-    links: [
-      { label: "Tracer Study", tab: "alumni", sectionId: "tracer" },
-      { label: "Testimoni Karir", tab: "alumni", sectionId: "testimoni" },
-    ],
-  },
-  {
     title: "Kontak",
     links: [
-      { label: "Email: infotek@umc.ac.id", href: "mailto:infotek@umc.ac.id", isExternal: true },
-      { label: "Telp: (0231) 480138", href: "tel:0231480138", isExternal: true },
-      { label: "Jl. Fatahillah No. 40 Cirebon", href: "https://maps.google.com", isExternal: true },
-      { label: "Instagram @tif_umc", href: "https://instagram.com", isExternal: true },
-      { label: "YouTube UMC Official", href: "https://youtube.com", isExternal: true },
-      { label: "GitHub HIMASANTIKA", href: "https://github.com", isExternal: true },
+      {
+        label: "Email: infotek@umc.ac.id",
+        href: "mailto:infotek@umc.ac.id",
+        isExternal: true,
+      },
+      {
+        label: "Telp: (0231) 480138",
+        href: "tel:0231480138",
+        isExternal: true,
+      },
+      {
+        label: "Jl. Fatahillah No. 40 Cirebon",
+        href: "https://maps.google.com",
+        isExternal: true,
+      },
+      {
+        label: "Instagram @tif_umc",
+        href: "https://instagram.com",
+        isExternal: true,
+      },
+      {
+        label: "YouTube UMC Official",
+        href: "https://youtube.com",
+        isExternal: true,
+      },
+      {
+        label: "GitHub HIMASANTIKA",
+        href: "https://github.com",
+        isExternal: true,
+      },
     ],
   },
 ];
@@ -71,7 +88,12 @@ interface FooterLinkProps {
 }
 
 const FooterLink: React.FC<FooterLinkProps> = ({ link, onNavClick }) => {
-  const isExternal = link.isExternal || (link.href && (link.href.startsWith("http") || link.href.startsWith("mailto") || link.href.startsWith("tel")));
+  const isExternal =
+    link.isExternal ||
+    (link.href &&
+      (link.href.startsWith("http") ||
+        link.href.startsWith("mailto") ||
+        link.href.startsWith("tel")));
 
   const handleClick = (e: React.MouseEvent) => {
     if (!isExternal && link.tab && onNavClick) {
@@ -88,7 +110,7 @@ const FooterLink: React.FC<FooterLinkProps> = ({ link, onNavClick }) => {
           onClick={handleClick}
           target={isExternal ? "_blank" : "_self"}
           rel={isExternal ? "noopener noreferrer" : undefined}
-          className="text-gray-300 hover:text-white text-sm transition-colors duration-200 block py-1 font-medium drop-shadow cursor-pointer"
+          className="text-gray-300 hover:text-white text-xs sm:text-sm transition-colors duration-200 block py-1 font-medium drop-shadow cursor-pointer"
           aria-label={link.ariaLabel || link.label}
         >
           {link.label}
@@ -128,37 +150,36 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
   };
 
   return (
-    <footer className="relative bg-[#800000] text-white p-5 overflow-hidden">
-      
+    <footer className="relative bg-[#800000] text-white overflow-hidden font-sans">
       {/* Background Ilustrasi Full Lebar */}
       <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0">
         <img
           src={illustrationSrc}
           alt="Ilustrasi Gedung"
-          className="w-full h-full object-cover opacity-30"
+          className="w-full h-full object-cover opacity-20"
         />
       </div>
 
-      {/* LAYER 1: Quick Links Content */}
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+      {/* LAYER 1: Header / Logo */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-12 sm:pt-16 pb-8 border-b border-red-800/60">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="flex flex-col md:flex-row justify-between items-start md:items-center pb-16 border-b border-red-800/60 gap-6"
+          className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6"
         >
+          {/* Logo Konsisten dengan Navbar */}
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-black/30 border border-white/20 flex items-center justify-center text-white backdrop-blur-sm">
-              <Code2 className="w-6 h-6" />
-            </div>
-            <div>
-              <h3 className="font-bold text-lg tracking-tight text-white font-sans drop-shadow-md">
-                Teknik Informatika
-              </h3>
-              <p className="text-xs text-red-200 tracking-wider uppercase font-sans">
-                Universitas Muhammadiyah Cirebon
-              </p>
+            <div className="w-36 h-16 sm:w-44 sm:h-20 flex items-center justify-center p-1 overflow-hidden">
+              <img
+                src="/images/logo.svg"
+                alt="Logo Informatika UMC"
+                className="w-full h-full object-contain"
+                onError={(e) => {
+                  (e.target as HTMLElement).style.display = "none";
+                }}
+              />
             </div>
           </div>
         </motion.div>
@@ -175,28 +196,32 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
               transition: { staggerChildren: 0.15 },
             },
           }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 py-16"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-12 py-10 sm:py-16"
         >
           {footerData.map((column, idx) => (
             <motion.div
               key={idx}
               variants={{
                 hidden: { opacity: 0, y: 20 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.5 },
+                },
               }}
               className="space-y-4"
             >
-              <h4 className="text-white font-bold text-base tracking-wide font-sans uppercase flex items-center gap-2 drop-shadow">
+              <h4 className="text-white font-bold text-sm sm:text-base tracking-wide uppercase flex items-center gap-2 drop-shadow">
                 <span className="w-1.5 h-1.5 rounded-full bg-red-300 shadow-sm" />
                 {column.title}
               </h4>
               <nav aria-label={`Navigasi ${column.title}`}>
                 <ul className="space-y-1.5">
                   {column.links.map((link, lIdx) => (
-                    <FooterLink 
-                      key={lIdx} 
-                      link={link} 
-                      onNavClick={handleFooterNavClick} 
+                    <FooterLink
+                      key={lIdx}
+                      link={link}
+                      onNavClick={handleFooterNavClick}
                     />
                   ))}
                 </ul>
@@ -208,16 +233,20 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
 
       {/* LAYER 3: Bottom Bar */}
       <div className="relative z-30 w-full border-t border-red-950/50 bg-black/40 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-gray-300">
-          
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-gray-300">
           {/* Copyright & Legal Links */}
-          <div className="flex flex-col md:flex-row items-center gap-4 text-center md:text-left">
+          <div className="flex flex-col sm:flex-row items-center gap-4 text-center md:text-left">
             <p className="font-sans">
-              &copy; 2026 Program Studi Teknik Informatika <br className="hidden sm:inline" />
-              <span className="text-white font-medium">Universitas Muhammadiyah Cirebon</span>
+              &copy; 2026 Program Studi Teknik Informatika{" "}
+              <br className="hidden sm:inline" />
+              <span className="text-white font-medium">
+                Universitas Muhammadiyah Cirebon
+              </span>
             </p>
-            <div className="hidden md:flex items-center gap-2 text-red-400">|</div>
-            <div className="flex items-center gap-6">
+            <div className="hidden sm:flex items-center gap-2 text-red-400">
+              |
+            </div>
+            <div className="flex items-center gap-4 sm:gap-6">
               <a href="/privacy" className="hover:text-white transition-colors">
                 Privacy Policy
               </a>
@@ -228,9 +257,10 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
           </div>
 
           {/* Attribution & Social Media Icons */}
-          <div className="flex flex-col sm:flex-row items-center gap-6">
-            <span className="font-medium text-red-200">
-              Designed & Developed by <span className="text-white font-semibold">HIMASANTIKA</span>
+          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
+            <span className="font-medium text-red-200 text-center sm:text-left">
+              Designed & Developed by{" "}
+              <span className="text-white font-semibold">HIMASANTIKA</span>
             </span>
 
             <div className="flex items-center gap-3">
@@ -272,10 +302,8 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
               </a>
             </div>
           </div>
-
         </div>
       </div>
-
     </footer>
   );
 };

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { Search, X } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
 import { TabType } from "../../types";
+import { DOSEN_DATA } from "../../data/dosen.data";
 
 // ==========================================
 // 1. TYPES & INTERFACES
@@ -259,6 +260,20 @@ export const Navbar: React.FC<NavbarProps> = ({ setActiveTab }) => {
 
   const isDark = theme === "dark";
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+      if (e.key === "Escape" && searchOpen) {
+        setSearchOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [searchOpen]);
+
   const handleNavClick = (tabId: TabType, sectionId?: string) => {
     setActiveTab(tabId);
     setSearchOpen(false);
@@ -300,15 +315,37 @@ export const Navbar: React.FC<NavbarProps> = ({ setActiveTab }) => {
         {label:"Program MBKM",tab:"mahasiswa",sectionId:"mbkm"}
       ],
     },
-    {
-      label: "Alumni & Riset",
-      cardClassName: "",
-      links: [
-        { label: "Tracer Study", tab: "alumni", sectionId: "tracer" },
-        { label: "Testimoni Karir", tab: "alumni", sectionId: "testimoni" },
-      ],
-    },
   ];
+
+  interface SearchItem {
+    title: string;
+    category: string;
+    tab: TabType;
+    sectionId: string;
+    subtitle?: string;
+  }
+
+  const searchDatabase: SearchItem[] = [
+    { title: "Tentang Program Studi", category: "Profil", tab: "profil" as TabType, sectionId: "AboutProdiSection" },
+    { title: "Visi & Misi", category: "Profil", tab: "profil" as TabType, sectionId: "visimisi" },
+    { title: "Akreditasi BAN-PT", category: "Profil", tab: "profil" as TabType, sectionId: "akreditasi" },
+    { title: "Fasilitas & Laboratorium", category: "Infrastruktur", tab: "profil" as TabType, sectionId: "fasilitas" },
+    { title: "Direktori Dosen", category: "Akademik", tab: "profil" as TabType, sectionId: "dosen" },
+    { title: "HIMASANTIKA (Himpunan Mahasiswa)", category: "Mahasiswa", tab: "mahasiswa" as TabType, sectionId: "himasantika" },
+    { title: "Showcase Proyek Mahasiswa", category: "Mahasiswa", tab: "mahasiswa" as TabType, sectionId: "showcase" },
+    { title: "Prestasi Mahasiswa", category: "Mahasiswa", tab: "mahasiswa" as TabType, sectionId: "Prestasi" },
+    { title: "Galeri & Dokumentasi", category: "Mahasiswa", tab: "mahasiswa" as TabType, sectionId: "gallery" },
+    { title: "Program MBKM (Merdeka Belajar)", category: "Mahasiswa", tab: "mahasiswa" as TabType, sectionId: "mbkm" },
+    ...DOSEN_DATA.map(d => ({ title: `${d.name} (${d.title})`, category: "Dosen", tab: "profil" as TabType, sectionId: "dosen", subtitle: d.expertise?.join(", ") }))
+  ];
+
+  const searchResults = searchQuery.trim() === ""
+    ? []
+    : searchDatabase.filter(item =>
+        item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (item.subtitle && item.subtitle.toLowerCase().includes(searchQuery.toLowerCase()))
+      );
 
   return (
     <header className="font-sans">
@@ -331,7 +368,7 @@ export const Navbar: React.FC<NavbarProps> = ({ setActiveTab }) => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-2xl w-full max-w-xl rounded-2xl p-4 shadow-2xl border border-white/20 dark:border-slate-800/80"
+              className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl w-full max-w-xl rounded-2xl p-4 shadow-2xl border border-white/20 dark:border-slate-800/80"
             >
               <div className="flex items-center space-x-3 border-b border-slate-200/60 dark:border-slate-800/60 pb-3">
                 <Search className="w-5 h-5 text-slate-400" />
@@ -339,7 +376,7 @@ export const Navbar: React.FC<NavbarProps> = ({ setActiveTab }) => {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Cari kurikulum, pendaftaran PMB, dosen..."
+                  placeholder="Cari kurikulum, fasilitas, dosen, prestasi..."
                   className="flex-1 text-sm bg-transparent outline-none text-slate-900 dark:text-white placeholder-slate-400"
                   autoFocus
                 />
@@ -349,6 +386,40 @@ export const Navbar: React.FC<NavbarProps> = ({ setActiveTab }) => {
                 >
                   <X className="w-5 h-5" />
                 </button>
+              </div>
+
+              {/* Search Results List */}
+              <div className="mt-3 max-h-72 overflow-y-auto space-y-1">
+                {searchQuery.trim() !== "" && searchResults.length === 0 && (
+                  <div className="py-8 text-center text-xs text-slate-500">
+                    Tidak ditemukan hasil untuk &quot;{searchQuery}&quot;
+                  </div>
+                )}
+                {searchResults.map((res, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => handleNavClick(res.tab, res.sectionId)}
+                    className="w-full text-left p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center justify-between group cursor-pointer"
+                  >
+                    <div>
+                      <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-primary/10 text-primary dark:text-rose-400 mb-1">
+                        {res.category}
+                      </span>
+                      <p className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-primary transition">
+                        {res.title}
+                      </p>
+                      {res.subtitle && (
+                        <p className="text-xs text-slate-500 truncate max-w-md mt-0.5">{res.subtitle}</p>
+                      )}
+                    </div>
+                    <span className="text-xs text-slate-400 group-hover:translate-x-1 transition-transform">→</span>
+                  </button>
+                ))}
+                {searchQuery.trim() === "" && (
+                  <div className="py-6 text-center text-xs text-slate-400">
+                    Ketik kata kunci untuk mencari halaman, fasilitas, dosen, atau informasi prodi...
+                  </div>
+                )}
               </div>
             </motion.div>
           </div>

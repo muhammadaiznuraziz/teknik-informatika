@@ -17,6 +17,7 @@ export interface ProfileCardProps {
   behindGlowEnabled?: boolean;
   behindGlowColor?: string;
   onContactClick?: () => void;
+  onClick?: () => void;
 }
 
 const ProfileCard: React.FC<ProfileCardProps> = ({
@@ -33,6 +34,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
   behindGlowEnabled = false,
   behindGlowColor = "rgba(128, 0, 0, 0.5)",
   onContactClick,
+  onClick,
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
@@ -66,7 +68,8 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-xl border border-white/10 transition-transform duration-300 ease-out"
+        onClick={onClick}
+        className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-xl border border-white/10 transition-transform duration-300 ease-out cursor-pointer group"
         style={{
           transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
           background: innerGradient,
@@ -120,7 +123,10 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
               {/* Contact button */}
               {onContactClick && (
                 <button
-                  onClick={onContactClick}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onContactClick();
+                  }}
                   className="mt-2 w-full px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/10 text-white text-[10px] sm:text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5"
                 >
                   {contactText}

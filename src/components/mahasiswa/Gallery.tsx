@@ -1,8 +1,10 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import HoverRevealCards, { CardItem } from "../ui/cards";
 import { Image as ImageIcon } from "lucide-react";
+import { TabType } from "../../types";
+import GalleryModal from "./GalleryModal";
 
 const galleryItems: CardItem[] = [
   {
@@ -31,9 +33,15 @@ const galleryItems: CardItem[] = [
   },
 ];
 
-export const Gallery = () => {
+interface GalleryProps {
+  setActiveTab?: (tab: TabType) => void;
+}
+
+export const Gallery: React.FC<GalleryProps> = ({ setActiveTab }) => {
+  const [selectedItem, setSelectedItem] = useState<CardItem | null>(null);
+
   return (
-    <section className="py-16 md:py-24 bg-gradient-to-b from-white to-gray-50 min-h-screen">
+    <section className="py-16 md:py-24 bg-gradient-to-b from-white to-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header Gallery */}
@@ -51,7 +59,29 @@ export const Gallery = () => {
         </div>
 
         {/* Hover Reveal Cards Component Integration */}
-        <HoverRevealCards items={galleryItems} />
+        <HoverRevealCards
+          items={galleryItems}
+          onCardClick={(item) => setSelectedItem(item)}
+        />
+
+        {setActiveTab && (
+          <div className="mt-12 text-center">
+            <button
+              onClick={() => setActiveTab("mahasiswa")}
+              className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-bold text-slate-900 dark:text-white hover:border-primary dark:hover:border-amber-400 transition-all duration-300 shadow-xs hover:shadow-md cursor-pointer active:scale-98"
+            >
+              <span>Lihat Selengkapnya</span>
+              <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </button>
+          </div>
+        )}
+
+        {/* Gallery Item Modal */}
+        <GalleryModal
+          item={selectedItem}
+          isOpen={!!selectedItem}
+          onClose={() => setSelectedItem(null)}
+        />
 
       </div>
     </section>

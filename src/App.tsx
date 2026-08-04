@@ -21,14 +21,6 @@ import { HimasantikaSection } from "./components/mahasiswa/HimasantikaSection";
 import { ProjectShowcase } from "./components/mahasiswa/ProjectShowcase";
 import { MBKMHub } from "./components/mahasiswa/MBKMHub";
 
-// Alumni Tab Components
-import { TracerStudyMap } from "./components/alumni/TracerStudyMap";
-import { AlumniTestimonials } from "./components/alumni/AlumniTestimonials";
-
-// Intelligent AI Components
-import { AIAssistantWidget } from "./components/ai/AIAssistantWidget";
-import { CareerPathFinder } from "./components/ai/CareerPathFinder";
-
 import { TabType } from "./types";
 import { Achievement } from "./components/mahasiswa/Achievement";
 import Gallery from "./components/mahasiswa/Gallery";
@@ -47,28 +39,28 @@ export default function App() {
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
+              initial={{ opacity: 0, y: 12, scale: 0.99 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -12, scale: 0.99 }}
+              transition={{ type: "spring", stiffness: 350, damping: 30 }}
             >
               {activeTab === "home" && (
                 <>
                   <HeroSection setActiveTab={setActiveTab} />
-                  <AboutProdiSection />
-                  <LiveStats />
-                  <Fasilitas />
-                  <ProjectShowcase />
-                  <DosenDirectory /> 
-                  <NewsGrid />
+                  <AboutProdiSection setActiveTab={setActiveTab} />
+                  <Fasilitas setActiveTab={setActiveTab} />
+                  <DosenDirectory previewMode={true} setActiveTab={setActiveTab} />
+                  <Achievement previewMode={true} setActiveTab={setActiveTab} />
+                  <NewsGrid setActiveTab={setActiveTab} />
+                  <Gallery setActiveTab={setActiveTab} />
                 </>
               )}
 
               {activeTab === "profil" && (
                 <>
                   <AboutProdiSection />
-                  <AkreditasiBanner />
                   <VisiMisi />
+                  <AkreditasiBanner />
                   <Fasilitas />
                   <DosenDirectory />
                 </>
@@ -84,34 +76,9 @@ export default function App() {
                   <MBKMHub />
                 </>
               )}
-
-              {activeTab === "alumni" && (
-                <>
-                  <TracerStudyMap />
-                  <AlumniTestimonials />
-                </>
-              )}
-
-              {activeTab === "intelligent" && (
-                <>
-                  <div className="py-10 bg-slate-900 border-b border-slate-800 text-white text-center px-4">
-                    <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
-                      AI Career Path & Konsultasi Studi
-                    </h1>
-                    <p className="mt-2 text-xs sm:text-sm text-slate-300 max-w-xl mx-auto">
-                      Gunakan fitur AI Helpdesk & Kuis Rekomendasi Peminatan
-                      Karir Komputer untuk membantu perencanaan studi Anda.
-                    </p>
-                  </div>
-                  <CareerPathFinder />
-                </>
-              )}
             </motion.div>
           </AnimatePresence>
         </main>
-
-        {/* Persistent Floating AI Assistant Bot */}
-        <AIAssistantWidget />
 
         {/* Footer */}
         <Footer setActiveTab={setActiveTab} />

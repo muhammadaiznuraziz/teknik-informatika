@@ -11,12 +11,14 @@ export interface HoverRevealCardsProps {
   items: CardItem[];
   className?: string;
   cardClassName?: string;
+  onCardClick?: (item: CardItem) => void;
 }
 
 const HoverRevealCards: React.FC<HoverRevealCardsProps> = ({
   items,
   className = '',
   cardClassName = '',
+  onCardClick,
 }) => {
   return (
     <div
@@ -29,6 +31,7 @@ const HoverRevealCards: React.FC<HoverRevealCardsProps> = ({
           role="listitem"
           aria-label={`${item.title}, ${item.subtitle}`}
           tabIndex={0}
+          onClick={() => onCardClick && onCardClick(item)}
           className={`relative h-80 cursor-pointer overflow-hidden rounded-2xl bg-cover bg-center shadow-lg transition-all duration-500 ease-in-out group-hover:scale-[0.97] group-hover:opacity-60 group-hover:blur-[2px] hover:!scale-105 hover:!opacity-100 hover:!blur-none focus-visible:!scale-105 focus-visible:!opacity-100 focus-visible:!blur-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background ${cardClassName}`}
           style={{ backgroundImage: `url(${item.imageUrl})` }}
         >

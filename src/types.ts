@@ -1,4 +1,4 @@
-export type TabType = 'home' | 'profil' | 'akademik' | 'mahasiswa' | 'alumni' | 'intelligent';
+export type TabType = 'home' | 'profil' | 'akademik' | 'mahasiswa';
 
 export interface NewsItem {
   id: string;

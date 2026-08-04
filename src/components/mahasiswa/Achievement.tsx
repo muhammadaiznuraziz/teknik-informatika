@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Award, Trophy, Medal, Globe, ArrowUpRight, Search } from "lucide-react";
+import { TabType } from "../../types";
 
 interface AchievementItem {
   id: string;
@@ -14,7 +15,12 @@ interface AchievementItem {
   image: string;
 }
 
-export const Achievement = () => {
+interface AchievementProps {
+  previewMode?: boolean;
+  setActiveTab?: (tab: TabType) => void;
+}
+
+export const Achievement: React.FC<AchievementProps> = ({ previewMode = false, setActiveTab }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>("Semua");
   const [searchQuery, setSearchQuery] = useState<string>("");
 
@@ -88,6 +94,8 @@ export const Achievement = () => {
     return matchesCategory && matchesSearch;
   });
 
+  const displayAchievements = previewMode ? filteredAchievements.slice(0, 3) : filteredAchievements;
+
   return (
     <section className="py-16 md:py-24 bg-gradient-to-b from-gray-50 to-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -160,7 +168,7 @@ export const Achievement = () => {
         </div>
 
         {/* Achievement Grid */}
-        {filteredAchievements.length === 0 ? (
+        {displayAchievements.length === 0 ? (
           <div className="text-center py-16 bg-white rounded-2xl border border-gray-100 shadow-sm">
             <Award className="w-12 h-12 text-gray-300 mx-auto mb-3" />
             <h3 className="text-base font-bold text-gray-800">Prestasi tidak ditemukan</h3>
@@ -168,7 +176,7 @@ export const Achievement = () => {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredAchievements.map((item) => (
+            {displayAchievements.map((item) => (
               <div
                 key={item.id}
                 className="group bg-white rounded-2xl border border-gray-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:border-red-900/30 transition-all duration-300 flex flex-col justify-between"
@@ -231,7 +239,22 @@ export const Achievement = () => {
           </div>
         )}
 
+        {/* Preview mode Lihat Selengkapnya button */}
+        {previewMode && setActiveTab && (
+          <div className="mt-12 text-center">
+            <button
+              onClick={() => setActiveTab("mahasiswa")}
+              className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-bold text-slate-900 dark:text-white hover:border-primary dark:hover:border-amber-400 transition-all duration-300 shadow-xs hover:shadow-md cursor-pointer active:scale-98"
+            >
+              <span>Lihat Selengkapnya</span>
+              <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </button>
+          </div>
+        )}
+
       </div>
     </section>
   );
 };
+
+export default Achievement;

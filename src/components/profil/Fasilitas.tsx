@@ -1,22 +1,39 @@
 "use client";
 import React from "react";
 import { LayoutGrid } from "../ui/layout-grid";
+import { TabType } from "../../types";
 
-export function Fasilitas() {
+interface FasilitasProps {
+  setActiveTab?: (tab: TabType) => void;
+}
+
+export function Fasilitas({ setActiveTab }: FasilitasProps) {
   return (
-    <section className="py-20 bg-slate-50 dark:bg-slate-950 w-full">
-      <div className="max-w-7xl mx-auto px-4 md:px-8 mb-10 text-center">
-        <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+    <section id="fasilitas" className="py-12 sm:py-16 md:py-20 bg-slate-50 dark:bg-slate-950 w-full scroll-mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 mb-8 sm:mb-10 text-center">
+        <h2 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
           Fasilitas
         </h2>
-        <p className="mt-4 text-base md:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+        <p className="mt-3 text-xs sm:text-sm md:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
           Eksplorasi infrastruktur penunjang operasional berbasis interaktif
           modern untuk mendukung ekosistem riset dan praktikum mahasiswa.
         </p>
       </div>
-      <div className="h-[800px] md:h-[900px] w-full">
+      <div className="h-[750px] sm:h-[850px] md:h-[900px] w-full">
         <LayoutGrid cards={facilityCards} />
       </div>
+
+      {setActiveTab && (
+        <div className="mt-10 text-center">
+          <button
+            onClick={() => setActiveTab("profil")}
+            className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-bold text-slate-900 dark:text-white hover:border-primary dark:hover:border-amber-400 transition-all duration-300 shadow-xs hover:shadow-md cursor-pointer active:scale-98"
+          >
+            <span>Lihat Selengkapnya</span>
+            <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </button>
+        </div>
+      )}
     </section>
   );
 }
@@ -24,13 +41,13 @@ export function Fasilitas() {
 const SkeletonLabRPL = () => {
   return (
     <div>
-      <span className="px-3 py-1 bg-amber-500 text-slate-950 text-xs font-bold rounded-full uppercase tracking-wider">
+      <span className="px-3 py-1 bg-amber-500 text-slate-950 text-[10px] sm:text-xs font-bold rounded-full uppercase tracking-wider">
         Laboratorium Utama
       </span>
-      <p className="font-bold md:text-4xl text-xl text-white mt-2">
+      <p className="font-bold text-base sm:text-xl md:text-3xl text-white mt-2 leading-tight">
         Lab Rekayasa Perangkat Lunak (RPL)
       </p>
-      <p className="font-normal text-base my-4 max-w-lg text-neutral-200">
+      <p className="font-normal text-xs sm:text-sm md:text-base my-2 sm:my-3 max-w-lg text-neutral-200 leading-relaxed">
         Dilengkapi 40 Unit PC Super Workstation (Intel Core i7 13th Gen, 32GB
         RAM DDR5, NVMe 1TB) untuk praktikum Web, Mobile, dan AI.
       </p>
@@ -41,13 +58,13 @@ const SkeletonLabRPL = () => {
 const SkeletonCyberLab = () => {
   return (
     <div>
-      <span className="px-3 py-1 bg-blue-500 text-white text-xs font-bold rounded-full uppercase tracking-wider">
+      <span className="px-3 py-1 bg-blue-500 text-white text-[10px] sm:text-xs font-bold rounded-full uppercase tracking-wider">
         Riset & Keamanan
       </span>
-      <p className="font-bold md:text-4xl text-xl text-white mt-2">
+      <p className="font-bold text-base sm:text-xl md:text-3xl text-white mt-2 leading-tight">
         Lab Cyber Security & Network
       </p>
-      <p className="font-normal text-base my-4 max-w-lg text-neutral-200">
+      <p className="font-normal text-xs sm:text-sm md:text-base my-2 sm:my-3 max-w-lg text-neutral-200 leading-relaxed">
         Pusat simulasi pertahanan jaringan komputer, ethical hacking, dan
         infrastruktur cloud mandiri berkecepatan tinggi.
       </p>
@@ -58,13 +75,13 @@ const SkeletonCyberLab = () => {
 const SkeletonCoworking = () => {
   return (
     <div>
-      <span className="px-3 py-1 bg-emerald-500 text-white text-xs font-bold rounded-full uppercase tracking-wider">
+      <span className="px-3 py-1 bg-emerald-500 text-white text-[10px] sm:text-xs font-bold rounded-full uppercase tracking-wider">
         Kolaborasi Mahasiswa
       </span>
-      <p className="font-bold md:text-4xl text-xl text-white mt-2">
+      <p className="font-bold text-base sm:text-xl md:text-3xl text-white mt-2 leading-tight">
         Co-working Space & Lounge
       </p>
-      <p className="font-normal text-base my-4 max-w-lg text-neutral-200">
+      <p className="font-normal text-xs sm:text-sm md:text-base my-2 sm:my-3 max-w-lg text-neutral-200 leading-relaxed">
         Ruang diskusi terbuka bagi mahasiswa untuk membangun startup,
         mengerjakan project kolaboratif, dan mentoring bersama dosen.
       </p>
@@ -75,13 +92,13 @@ const SkeletonCoworking = () => {
 const SkeletonRooftop = () => {
   return (
     <div>
-      <span className="px-3 py-1 bg-purple-500 text-white text-xs font-bold rounded-full uppercase tracking-wider">
+      <span className="px-3 py-1 bg-purple-500 text-white text-[10px] sm:text-xs font-bold rounded-full uppercase tracking-wider">
         Area Rekreasi
       </span>
-      <p className="font-bold md:text-4xl text-xl text-white mt-2">
+      <p className="font-bold text-base sm:text-xl md:text-3xl text-white mt-2 leading-tight">
         Kantin & Rooftop Garden
       </p>
-      <p className="font-normal text-base my-4 max-w-lg text-neutral-200">
+      <p className="font-normal text-xs sm:text-sm md:text-base my-2 sm:my-3 max-w-lg text-neutral-200 leading-relaxed">
         Tempat bersantai yang nyaman dengan pemandangan terbuka untuk
         menyegarkan pikiran di sela-sela jadwal kuliah yang padat.
       </p>
@@ -120,5 +137,4 @@ const facilityCards = [
   },
 ];
 
-// Pastikan ekspor komponen bernilai eksplisit agar sesuai dengan App.tsx
 export default Fasilitas;
