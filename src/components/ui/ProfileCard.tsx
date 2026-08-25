@@ -84,7 +84,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
         />
 
         {/* Content overlay */}
-        <div className="absolute inset-0 flex flex-col justify-end p-3 sm:p-5 bg-gradient-to-t from-black/80 via-black/30 to-transparent">
+        <div className="absolute inset-0 flex flex-col justify-end p-2 sm:p-3 bg-gradient-to-t from-black/80 via-black/30 to-transparent">
           {/* Status badge */}
           {status && (
             <span className="self-start mb-auto mt-2 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider">

@@ -9,9 +9,13 @@ interface FasilitasProps {
 
 export function Fasilitas({ setActiveTab }: FasilitasProps) {
   return (
-    <section id="fasilitas" className="py-12 sm:py-16 md:py-20 bg-slate-50 dark:bg-slate-950 w-full scroll-mt-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 mb-8 sm:mb-10 text-center">
-        <h2 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+    <section
+      id="fasilitas"
+      className="py-12 sm:py-16 md:py-20 bg-gradient-to-b from-[#fefcfa] to-white dark:from-slate-950 dark:to-slate-900 w-full scroll-mt-20 relative overflow-hidden transition-colors duration-200"
+    >
+      {/* Header teks */}
+      <div className="w-full px-4 sm:px-6 md:px-8 mb-8 sm:mb-10 text-center">
+        <h2 className="text-[50px] font-bold leading-[0.98] tracking-[-0.07em] text-foreground sm:text-[56px] sm:font-extrabold md:text-[72px]">
           Fasilitas
         </h2>
         <p className="mt-3 text-xs sm:text-sm md:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
@@ -19,18 +23,24 @@ export function Fasilitas({ setActiveTab }: FasilitasProps) {
           modern untuk mendukung ekosistem riset dan praktikum mahasiswa.
         </p>
       </div>
-      <div className="h-[750px] sm:h-[850px] md:h-[900px] w-full">
-        <LayoutGrid cards={facilityCards} />
+
+      {/* Grid container */}
+      <div className="w-full px-4 sm:px-6 md:px-8 pb-6">
+        <div className="min-h-[60vh] sm:min-h-[70vh] md:min-h-[75vh] w-full">
+          <LayoutGrid cards={facilityCards} />
+        </div>
       </div>
 
       {setActiveTab && (
-        <div className="mt-10 text-center">
+        <div className="mt-10 text-center px-4 relative z-10">
           <button
             onClick={() => setActiveTab("profil")}
             className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-bold text-slate-900 dark:text-white hover:border-primary dark:hover:border-amber-400 transition-all duration-300 shadow-xs hover:shadow-md cursor-pointer active:scale-98"
           >
             <span>Lihat Selengkapnya</span>
-            <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            <span className="transition-transform duration-300 group-hover:translate-x-1">
+              →
+            </span>
           </button>
         </div>
       )}
@@ -111,8 +121,7 @@ const facilityCards = [
     id: 1,
     content: <SkeletonLabRPL />,
     className: "md:col-span-2",
-    thumbnail:
-      "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=3540&auto=format&fit=crop",
+    thumbnail: "/kegiatan/lab-komputer.jpg",
   },
   {
     id: 2,

@@ -110,7 +110,7 @@ const FooterLink: React.FC<FooterLinkProps> = ({ link, onNavClick }) => {
           onClick={handleClick}
           target={isExternal ? "_blank" : "_self"}
           rel={isExternal ? "noopener noreferrer" : undefined}
-          className="text-gray-300 hover:text-white text-xs sm:text-sm transition-colors duration-200 block py-1 font-medium drop-shadow cursor-pointer"
+          className="text-gray-300 hover:text-white text-xs sm:text-sm transition-colors duration-200 block py-1 font-medium drop-shadow cursor-pointer truncate"
           aria-label={link.ariaLabel || link.label}
         >
           {link.label}
@@ -150,38 +150,40 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
   };
 
   return (
-    <footer className="relative bg-[#800000] text-white overflow-hidden font-sans">
+    <footer className="relative bg-[#660000] text-white overflow-hidden font-sans">
       {/* Background Ilustrasi Full Lebar */}
       <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0">
         <img
           src={illustrationSrc}
           alt="Ilustrasi Gedung"
-          className="w-full h-full object-cover opacity-20"
+          className="w-full h-full object-cover opacity-45"
         />
       </div>
 
-      {/* LAYER 1: Header / Logo */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-12 sm:pt-16 pb-8 border-b border-red-800/60">
+      {/* LAYER 1: Header / Logo & Navigasi */}
+      <div className="w-full px-4 sm:px-6 lg:px-8 relative z-10 pt-10 sm:pt-16 pb-8 border-b border-red-700/60">
+        {/* Logo Section dengan ukuran container yang diperbesar (w-64 h-28 / sm:w-80 sm:h-36) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6"
+          className="flex flex-col items-start gap-4 pb-8 border-b border-red-700/40"
         >
-          {/* Logo Konsisten dengan Navbar */}
-          <div className="flex items-center gap-3">
-            <div className="w-36 h-16 sm:w-44 sm:h-20 flex items-center justify-center p-1 overflow-hidden">
-              <img
-                src="/images/logo.svg"
-                alt="Logo Informatika UMC"
-                className="w-full h-full object-contain"
-                onError={(e) => {
-                  (e.target as HTMLElement).style.display = "none";
-                }}
-              />
-            </div>
+          <div className="w-64 h-28 sm:w-80 sm:h-36 flex items-center justify-start p-1 overflow-hidden">
+            <img
+              src="/images/logo.svg"
+              alt="Logo Informatika UMC"
+              className="w-full h-full object-contain filter drop-shadow-lg"
+              onError={(e) => {
+                (e.target as HTMLElement).style.display = "none";
+              }}
+            />
           </div>
+          <p className="text-xs sm:text-sm text-red-100/90 max-w-md font-medium">
+            Program Studi S1 Teknik Informatika Universitas Muhammadiyah
+            Cirebon. Unggul, Berkarakter, dan Berdaya Saing Global.
+          </p>
         </motion.div>
 
         {/* Navigation Grid */}
@@ -196,7 +198,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
               transition: { staggerChildren: 0.15 },
             },
           }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-12 py-10 sm:py-16"
+          className="grid grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-12 py-8 sm:py-12"
         >
           {footerData.map((column, idx) => (
             <motion.div
@@ -209,9 +211,9 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
                   transition: { duration: 0.5 },
                 },
               }}
-              className="space-y-4"
+              className="space-y-3"
             >
-              <h4 className="text-white font-bold text-sm sm:text-base tracking-wide uppercase flex items-center gap-2 drop-shadow">
+              <h4 className="text-white font-bold text-xs sm:text-base tracking-wide uppercase flex items-center gap-2 drop-shadow">
                 <span className="w-1.5 h-1.5 rounded-full bg-red-300 shadow-sm" />
                 {column.title}
               </h4>
@@ -232,73 +234,68 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
       </div>
 
       {/* LAYER 3: Bottom Bar */}
-      <div className="relative z-30 w-full border-t border-red-950/50 bg-black/40 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-gray-300">
+      <div className="relative z-30 w-full border-t border-red-900/50 bg-black/50 backdrop-blur-md">
+        <div className="w-full px-4 sm:px-6 lg:px-8 py-6 flex flex-col items-center justify-between gap-4 text-xs text-gray-300 text-center md:flex-row md:text-left">
           {/* Copyright & Legal Links */}
-          <div className="flex flex-col sm:flex-row items-center gap-4 text-center md:text-left">
+          <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4">
             <p className="font-sans">
-              &copy; 2026 Program Studi Teknik Informatika{" "}
-              <br className="hidden sm:inline" />
-              <span className="text-white font-medium">
-                Universitas Muhammadiyah Cirebon
-              </span>
+              &copy; 2026 Teknik Informatika{" "}
+              <span className="text-white font-medium">UMC</span>
             </p>
-            <div className="hidden sm:flex items-center gap-2 text-red-400">
-              |
-            </div>
-            <div className="flex items-center gap-4 sm:gap-6">
+            <div className="hidden md:flex items-center text-red-400">|</div>
+            <div className="flex items-center gap-4">
               <a href="/privacy" className="hover:text-white transition-colors">
-                Privacy Policy
+                Privacy
               </a>
               <a href="/terms" className="hover:text-white transition-colors">
-                Terms of Service
+                Terms
               </a>
             </div>
           </div>
 
           {/* Attribution & Social Media Icons */}
-          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
-            <span className="font-medium text-red-200 text-center sm:text-left">
-              Designed & Developed by{" "}
+          <div className="flex flex-col sm:flex-row items-center gap-4">
+            <span className="font-medium text-red-200">
+              Developed by{" "}
               <span className="text-white font-semibold">HIMASANTIKA</span>
             </span>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
               <a
                 href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Instagram Teknik Informatika UMC"
-                className="w-9 h-9 rounded-xl bg-black/40 border border-white/20 flex items-center justify-center text-gray-200 hover:text-white hover:bg-black/70 transition-all duration-200"
+                aria-label="Instagram"
+                className="w-8 h-8 rounded-lg bg-black/40 border border-white/20 flex items-center justify-center text-gray-200 hover:text-white hover:bg-black/70 transition-all"
               >
-                <Instagram className="w-4 h-4" />
+                <Instagram className="w-3.5 h-3.5" />
               </a>
               <a
                 href="https://youtube.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="YouTube Channel Resmi UMC"
-                className="w-9 h-9 rounded-xl bg-black/40 border border-white/20 flex items-center justify-center text-gray-200 hover:text-white hover:bg-black/70 transition-all duration-200"
+                aria-label="YouTube"
+                className="w-8 h-8 rounded-lg bg-black/40 border border-white/20 flex items-center justify-center text-gray-200 hover:text-white hover:bg-black/70 transition-all"
               >
-                <Youtube className="w-4 h-4" />
+                <Youtube className="w-3.5 h-3.5" />
               </a>
               <a
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="LinkedIn Program Studi"
-                className="w-9 h-9 rounded-xl bg-black/40 border border-white/20 flex items-center justify-center text-gray-200 hover:text-white hover:bg-black/70 transition-all duration-200"
+                aria-label="LinkedIn"
+                className="w-8 h-8 rounded-lg bg-black/40 border border-white/20 flex items-center justify-center text-gray-200 hover:text-white hover:bg-black/70 transition-all"
               >
-                <Linkedin className="w-4 h-4" />
+                <Linkedin className="w-3.5 h-3.5" />
               </a>
               <a
                 href="https://github.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="GitHub Repository HIMASANTIKA"
-                className="w-9 h-9 rounded-xl bg-black/40 border border-white/20 flex items-center justify-center text-gray-200 hover:text-white hover:bg-black/70 transition-all duration-200"
+                aria-label="GitHub"
+                className="w-8 h-8 rounded-lg bg-black/40 border border-white/20 flex items-center justify-center text-gray-200 hover:text-white hover:bg-black/70 transition-all"
               >
-                <Github className="w-4 h-4" />
+                <Github className="w-3.5 h-3.5" />
               </a>
             </div>
           </div>

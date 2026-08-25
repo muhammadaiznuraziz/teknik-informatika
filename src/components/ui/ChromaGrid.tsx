@@ -1,4 +1,5 @@
 import React from "react";
+import { motion } from "framer-motion";
 import ProfileCard from "./ProfileCard";
 
 export interface ChromaItem {
@@ -22,7 +23,17 @@ export interface ChromaGridProps {
   items?: ChromaItem[];
   className?: string;
   onItemClick?: (item: ChromaItem) => void;
+  gap?: string;
 }
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] },
+  },
+};
 
 export const ChromaGrid: React.FC<ChromaGridProps> = ({
   items = [],
@@ -31,15 +42,22 @@ export const ChromaGrid: React.FC<ChromaGridProps> = ({
 }) => {
   return (
     <div
-      className={`w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 justify-items-center ${className}`}
+      className={`w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 justify-items-center ${className}`}
     >
       {items.map((item, index) => (
-        <div key={item.id || index} className="w-full">
+        <motion.div
+          key={item.id || index}
+          className="w-full"
+          variants={cardVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ delay: index * 0.05 }}
+        >
           <ProfileCard
             name={item.name}
             title={item.title}
             handle={item.handle}
-            status={item.status || "Dosen Aktif"}
             avatarUrl={item.avatarUrl}
             contactText="SINTA"
             iconUrl={item.iconUrl}
@@ -48,6 +66,7 @@ export const ChromaGrid: React.FC<ChromaGridProps> = ({
               "linear-gradient(145deg, rgba(128, 0, 0, 0.85) 0%, rgba(20, 0, 0, 0.95) 100%)"
             }
             enableTilt={true}
+            enableMobileTilt={false}
             onClick={() => onItemClick?.(item)}
             onContactClick={() => {
               if (item.sintaUrl) {
@@ -55,7 +74,7 @@ export const ChromaGrid: React.FC<ChromaGridProps> = ({
               }
             }}
           />
-        </div>
+        </motion.div>
       ))}
     </div>
   );

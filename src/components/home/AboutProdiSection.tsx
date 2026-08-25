@@ -27,13 +27,15 @@ interface AboutProdiSectionProps {
   setActiveTab?: (tab: TabType) => void;
 }
 
-export const AboutProdiSection: React.FC<AboutProdiSectionProps> = ({ setActiveTab }) => {
+export const AboutProdiSection: React.FC<AboutProdiSectionProps> = ({
+  setActiveTab,
+}) => {
   return (
     <section
       id="about-prodi"
-      className="relative overflow-hidden bg-background py-24 text-foreground sm:py-32 md:py-36"
+      className="relative overflow-hidden py-24 text-foreground sm:py-32 md:py-36 bg-gradient-to-b from-[#f2a900] via-[#f2a900]/30 to-background dark:from-[#f2a900]/20 dark:via-background/50 dark:to-background"
     >
-      <div className="relative z-10 mx-auto max-w-[700px] px-6 text-center">
+      <div className="relative z-10 mx-auto max-w-full px-6 text-center">
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -44,33 +46,23 @@ export const AboutProdiSection: React.FC<AboutProdiSectionProps> = ({ setActiveT
           {/* Headline Utama dengan Spesifikasi Tipografi Geist */}
           <motion.h1
             variants={itemVariants}
-            className="text-[40px] font-bold leading-[0.98] tracking-[-0.07em] text-foreground sm:text-[56px] sm:font-extrabold md:text-[72px]"
+            className="text-[60px] font-bold leading-[0.98] tracking-[-0.07em] text-foreground sm:text-[56px] sm:font-extrabold md:text-[72px]"
           >
-            Code. Create. Innovate.
+            tentang.
           </motion.h1>
 
           {/* Deskripsi Rata Tengah */}
           <motion.p
             variants={itemVariants}
-            className="max-w-[620px] text-[18px] font-normal leading-[1.6] text-gray-500 sm:text-[20px]"
+            className="max-w-[620px] text-[18px] font-normal leading-[1.6] text-gray-700 dark:text-gray-300 sm:text-[20px]"
           >
-            Program Studi Teknik Informatika membentuk talenta digital yang
-            inovatif, adaptif, dan siap menghadapi tantangan industri melalui
-            pendidikan, riset, dan kolaborasi.
+            Program Studi S1 Teknik Informatika Universitas Muhammadiyah Cirebon
+            (UMC) adalah institusi pendidikan tinggi yang berdedikasi untuk
+            mencetak lulusan unggul, inovatif, dan berakhlak mulia di bidang
+            teknologi informasi. Kami membekali mahasiswa dengan keahlian
+            praktis dan teoretis yang relevan dengan kebutuhan industri digital
+            masa kini.
           </motion.p>
-
-          {/* Tombol Lihat Selengkapnya → */}
-          {setActiveTab && (
-            <motion.div variants={itemVariants} className="pt-4">
-              <button
-                onClick={() => setActiveTab("profil")}
-                className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-bold text-slate-900 dark:text-white hover:border-primary dark:hover:border-amber-400 transition-all duration-300 shadow-xs hover:shadow-md cursor-pointer active:scale-98"
-              >
-                <span>Lihat Selengkapnya</span>
-                <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-              </button>
-            </motion.div>
-          )}
         </motion.div>
       </div>
     </section>

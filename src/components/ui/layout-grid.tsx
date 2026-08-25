@@ -1,6 +1,6 @@
 "use client";
 import React, { JSX, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
 type Card = {
   id: number;
@@ -11,79 +11,89 @@ type Card = {
 
 export const LayoutGrid = ({ cards }: { cards: Card[] }) => {
   const [selected, setSelected] = useState<Card | null>(null);
-  const [lastSelected, setLastSelected] = useState<Card | null>(null);
 
   const handleClick = (card: Card) => {
-    setLastSelected(selected);
-    setSelected(card);
+    setSelected((prev) => (prev?.id === card.id ? null : card));
   };
 
   const handleOutsideClick = () => {
-    setLastSelected(selected);
     setSelected(null);
   };
 
   return (
-    <div className="w-full h-full p-6 md:p-10 grid grid-cols-1 md:grid-cols-3 max-w-7xl mx-auto gap-4 relative">
+    <div className="w-full h-full p-3 sm:p-4 md:p-6 grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 md:gap-5 relative">
       {cards.map((card, i) => (
         <div key={i} className={`${card.className} relative overflow-hidden`}>
           <motion.div
+            layout
             onClick={() => handleClick(card)}
-            className={`${card.className} relative overflow-hidden cursor-pointer ${
+            className={`relative cursor-pointer overflow-hidden rounded-2xl ${
               selected?.id === card.id
-                ? "rounded-2xl absolute inset-0 h-[85%] md:h-3/5 w-[92%] md:w-1/2 m-auto z-50 flex justify-center items-center flex-wrap flex-col shadow-2xl bg-white dark:bg-slate-900 overflow-y-auto"
-                : "bg-white dark:bg-slate-900 rounded-2xl h-[280px] sm:h-[350px] w-full shadow-md"
+                ? "z-50 shadow-2xl bg-white dark:bg-slate-900 border border-white/20 dark:border-slate-700/50 m-0"
+                : "bg-white dark:bg-slate-900 shadow-md border border-slate-200/50 dark:border-slate-800/50"
             }`}
-            layoutId={`card-${card.id}`}
+            style={{
+              height: selected?.id === card.id ? "auto" : undefined,
+            }}
           >
-            {selected?.id === card.id && <SelectedCard selected={selected} />}
-            <ImageComponent card={card} />
+            {selected?.id === card.id && (
+              <motion.div
+                layout
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 20 }}
+                transition={{ duration: 0.25, ease: "easeOut" }}
+                className="absolute inset-0 z-10 flex flex-col justify-end p-4 sm:p-6 md:p-8 overflow-y-auto rounded-2xl"
+              >
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 0.85 }}
+                  className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-transparent rounded-2xl"
+                />
+                <div className="relative z-10 text-white">
+                  {selected.content}
+                </div>
+              </motion.div>
+            )}
+            <ImageComponent card={card} expanded={selected?.id === card.id} />
           </motion.div>
         </div>
       ))}
-      <motion.div
-        onClick={handleOutsideClick}
-        className={`absolute h-full w-full left-0 top-0 bg-black/50 backdrop-blur-sm z-10 transition-opacity ${
-          selected?.id
-            ? "pointer-events-auto opacity-100"
-            : "pointer-events-none opacity-0"
-        }`}
-        animate={{ opacity: selected?.id ? 0.6 : 0 }}
-      />
+      <AnimatePresence>
+        {selected?.id && (
+          <motion.div
+            onClick={handleOutsideClick}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 0.5 }}
+            exit={{ opacity: 0 }}
+            className="absolute inset-0 bg-black/40 backdrop-blur-sm z-40"
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 };
 
-const ImageComponent = ({ card }: { card: Card }) => {
+const ImageComponent = ({
+  card,
+  expanded,
+}: {
+  card: Card;
+  expanded: boolean;
+}) => {
   return (
     <motion.img
-      layoutId={`image-${card.id}-image`}
+      layout
       src={card.thumbnail}
-      className="object-cover object-center absolute inset-0 h-full w-full transition duration-300 hover:scale-105"
+      className={`object-cover object-center w-full h-full transition-transform duration-500 ${
+        expanded ? "scale-110" : "scale-100"
+      }`}
       alt="Fasilitas Kampus UMC"
+      style={{
+        aspectRatio: expanded ? "auto" : "16/10",
+        objectFit: "cover",
+      }}
     />
-  );
-};
-
-const SelectedCard = ({ selected }: { selected: Card | null }) => {
-  return (
-    <div className="bg-transparent h-full w-full flex flex-col justify-end rounded-2xl shadow-2xl relative z-[60] p-4 sm:p-6 overflow-y-auto">
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 0.8 }}
-        className="absolute inset-0 h-full w-full bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent z-10 rounded-xl"
-      />
-      <motion.div
-        layoutId={`content-${selected?.id}`}
-        initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: 50 }}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
-        className="relative z-[70]"
-      >
-        {selected?.content}
-      </motion.div>
-    </div>
   );
 };
 

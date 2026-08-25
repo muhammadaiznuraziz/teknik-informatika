@@ -12,12 +12,11 @@ import { NewsGrid } from "./components/home/NewsGrid";
 
 // Profil Tab Components
 import { VisiMisi } from "./components/profil/VisiMisi";
-import { Fasilitas }from "./components/profil/Fasilitas";
+import { Fasilitas } from "./components/profil/Fasilitas";
 import { AkreditasiBanner } from "./components/profil/AkreditasiBanner";
 import { DosenDirectory } from "./components/profil/DosenDirectory";
 
 // Mahasiswa Tab Components
-import { HimasantikaSection } from "./components/mahasiswa/HimasantikaSection";
 import { ProjectShowcase } from "./components/mahasiswa/ProjectShowcase";
 import { MBKMHub } from "./components/mahasiswa/MBKMHub";
 
@@ -30,7 +29,7 @@ export default function App() {
 
   return (
     <ThemeProvider>
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-slate-950 transition-colors duration-200">
+      <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] font-sans antialiased selection:bg-amber-400 selection:text-slate-950 transition-colors duration-200">
         {/* Navigation Bar */}
         <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
 
@@ -48,8 +47,12 @@ export default function App() {
                 <>
                   <HeroSection setActiveTab={setActiveTab} />
                   <AboutProdiSection setActiveTab={setActiveTab} />
+                  <LiveStats />
                   <Fasilitas setActiveTab={setActiveTab} />
-                  <DosenDirectory previewMode={true} setActiveTab={setActiveTab} />
+                  <DosenDirectory
+                    previewMode={true}
+                    setActiveTab={setActiveTab}
+                  />
                   <Achievement previewMode={true} setActiveTab={setActiveTab} />
                   <NewsGrid setActiveTab={setActiveTab} />
                   <Gallery setActiveTab={setActiveTab} />
@@ -66,10 +69,8 @@ export default function App() {
                 </>
               )}
 
-              
               {activeTab === "mahasiswa" && (
                 <>
-                  <HimasantikaSection />
                   <ProjectShowcase />
                   <Achievement />
                   <Gallery />

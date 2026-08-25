@@ -141,31 +141,30 @@ const CardNavInternal: React.FC<CardNavInternalProps> = ({
   const showSolidBackground = isScrolled || isExpanded;
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-[99] w-full font-sans">
+    <div className="fixed top-0 left-0 right-0 z-[99] w-full px-4 sm:px-6 lg:px-8 pt-4 font-sans">
       <nav
         ref={navRef}
-        className={`relative h-[64px] w-full overflow-hidden border-b transition-colors duration-300 ${
+        className={`relative h-[64px] w-full max-w-7xl mx-auto overflow-hidden rounded-3xl border transition-all duration-300 shadow-xl ${
           showSolidBackground
-            ? "border-slate-200/50 shadow-lg backdrop-blur-xl dark:border-slate-800/50"
-            : "border-transparent bg-transparent"
-        } ${showSolidBackground ? baseColorClass : "bg-transparent"}`}
+            ? `border-slate-200/60 dark:border-slate-800/80 shadow-2xl backdrop-blur-xl ${baseColorClass}`
+            : "border-transparent bg-transparent shadow-none"
+        }`}
       >
-        <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8">
+        <div className="w-full h-full px-4 sm:px-6">
           {/* Top Header Bar */}
-          <div className="absolute inset-x-0 top-0 h-[64px] flex items-center justify-between px-4 sm:px-6 lg:px-8 z-[2]">
+          <div className="absolute inset-x-0 top-0 h-[64px] flex items-center justify-between px-4 sm:px-6 z-[2]">
             <div
               className="flex items-center gap-3 cursor-pointer select-none group"
               onClick={() => handleLinkClick("home")}
             >
-              {/* SVG Logo dari folder public/images */}
-              <div className="w-50 h-50 flex items-center justify-center p-1 overflow-hidden transition-transform group-hover:scale-105">
+              {/* Logo diperbesar menjadi w-16 h-16 (atau w-20 h-20 jika ingin lebih besar lagi) */}
+              <div className="w-13 h-13 flex items-center justify-center p-0.5 overflow-hidden transition-transform group-hover:scale-105">
                 <img
-                  src="/images/logo.svg"
+                  src="/images/logo.png"
                   alt="Logo Informatika UMC"
                   className="w-full h-full object-contain"
                   onError={(e) => {
-                    // Fallback jika file logo.svg belum tersedia di public/images
-                    (e.target as HTMLElement).style.display = 'none';
+                    (e.target as HTMLElement).style.display = "none";
                   }}
                 />
               </div>
@@ -175,18 +174,16 @@ const CardNavInternal: React.FC<CardNavInternalProps> = ({
               <button
                 type="button"
                 onClick={onOpenSearch}
-                className="p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition cursor-pointer backdrop-blur-sm"
+                className="p-2.5 rounded-2xl text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition cursor-pointer backdrop-blur-sm"
                 aria-label="Cari"
               >
                 <Search className="w-4 h-4" />
               </button>
 
-              
-
               <button
                 type="button"
                 onClick={toggleMenu}
-                className={`group h-[40px] w-[40px] flex flex-col items-center justify-center cursor-pointer gap-[5px] rounded-xl transition hover:bg-slate-100/80 dark:hover:bg-slate-800/80 backdrop-blur-sm ${
+                className={`group h-[40px] w-[40px] flex flex-col items-center justify-center cursor-pointer gap-[5px] rounded-2xl transition hover:bg-slate-100/80 dark:hover:bg-slate-800/80 backdrop-blur-sm ${
                   isDark ? "text-white" : "text-black"
                 }`}
                 aria-label={isExpanded ? "Tutup menu" : "Buka menu"}
@@ -214,7 +211,7 @@ const CardNavInternal: React.FC<CardNavInternalProps> = ({
           {/* Expanded Content Panel with Frosted Glassmorphism */}
           <div
             ref={contentRef}
-            className="absolute left-0 right-0 top-[64px] p-4 sm:p-6 max-w-7xl mx-auto flex flex-col items-stretch gap-3 justify-start z-[1] md:flex-row md:items-end md:gap-4"
+            className="absolute left-0 right-0 top-[64px] p-4 sm:p-6 w-full flex flex-col items-stretch gap-3 justify-start z-[1] md:flex-row md:items-end md:gap-4"
           >
             {items.map((item, idx) => (
               <div
@@ -297,7 +294,11 @@ export const Navbar: React.FC<NavbarProps> = ({ setActiveTab }) => {
       label: "Profil Prodi",
       cardClassName: "",
       links: [
-        { label: "Tentang Prodi", tab: "profil", sectionId: "AboutProdiSection" },
+        {
+          label: "Tentang Prodi",
+          tab: "profil",
+          sectionId: "AboutProdiSection",
+        },
         { label: "Visi & Misi", tab: "profil", sectionId: "visimisi" },
         { label: "Akreditasi", tab: "profil", sectionId: "akreditasi" },
         { label: "Fasilitas", tab: "profil", sectionId: "fasilitas" },
@@ -308,11 +309,14 @@ export const Navbar: React.FC<NavbarProps> = ({ setActiveTab }) => {
       label: "Informasi",
       cardClassName: "",
       links: [
-        { label: "HIMASANTIKA", tab: "mahasiswa", sectionId: "himasantika" },
         { label: "Showcase Proyek", tab: "mahasiswa", sectionId: "showcase" },
-        { label: "Prestasi Mahasiswa", tab: "mahasiswa", sectionId: "Prestasi" },
-        {label:"Galeri Foto",tab:"mahasiswa",sectionId:"gallery"},
-        {label:"Program MBKM",tab:"mahasiswa",sectionId:"mbkm"}
+        {
+          label: "Prestasi Mahasiswa",
+          tab: "mahasiswa",
+          sectionId: "Prestasi",
+        },
+        { label: "Galeri Foto", tab: "mahasiswa", sectionId: "gallery" },
+        { label: "Program MBKM", tab: "mahasiswa", sectionId: "mbkm" },
       ],
     },
   ];
@@ -326,26 +330,79 @@ export const Navbar: React.FC<NavbarProps> = ({ setActiveTab }) => {
   }
 
   const searchDatabase: SearchItem[] = [
-    { title: "Tentang Program Studi", category: "Profil", tab: "profil" as TabType, sectionId: "AboutProdiSection" },
-    { title: "Visi & Misi", category: "Profil", tab: "profil" as TabType, sectionId: "visimisi" },
-    { title: "Akreditasi BAN-PT", category: "Profil", tab: "profil" as TabType, sectionId: "akreditasi" },
-    { title: "Fasilitas & Laboratorium", category: "Infrastruktur", tab: "profil" as TabType, sectionId: "fasilitas" },
-    { title: "Direktori Dosen", category: "Akademik", tab: "profil" as TabType, sectionId: "dosen" },
-    { title: "HIMASANTIKA (Himpunan Mahasiswa)", category: "Mahasiswa", tab: "mahasiswa" as TabType, sectionId: "himasantika" },
-    { title: "Showcase Proyek Mahasiswa", category: "Mahasiswa", tab: "mahasiswa" as TabType, sectionId: "showcase" },
-    { title: "Prestasi Mahasiswa", category: "Mahasiswa", tab: "mahasiswa" as TabType, sectionId: "Prestasi" },
-    { title: "Galeri & Dokumentasi", category: "Mahasiswa", tab: "mahasiswa" as TabType, sectionId: "gallery" },
-    { title: "Program MBKM (Merdeka Belajar)", category: "Mahasiswa", tab: "mahasiswa" as TabType, sectionId: "mbkm" },
-    ...DOSEN_DATA.map(d => ({ title: `${d.name} (${d.title})`, category: "Dosen", tab: "profil" as TabType, sectionId: "dosen", subtitle: d.expertise?.join(", ") }))
+    {
+      title: "Tentang Program Studi",
+      category: "Profil",
+      tab: "profil" as TabType,
+      sectionId: "AboutProdiSection",
+    },
+    {
+      title: "Visi & Misi",
+      category: "Profil",
+      tab: "profil" as TabType,
+      sectionId: "visimisi",
+    },
+    {
+      title: "Akreditasi BAN-PT",
+      category: "Profil",
+      tab: "profil" as TabType,
+      sectionId: "akreditasi",
+    },
+    {
+      title: "Fasilitas & Laboratorium",
+      category: "Infrastruktur",
+      tab: "profil" as TabType,
+      sectionId: "fasilitas",
+    },
+    {
+      title: "Direktori Dosen",
+      category: "Akademik",
+      tab: "profil" as TabType,
+      sectionId: "dosen",
+    },
+    {
+      title: "Showcase Proyek Mahasiswa",
+      category: "Mahasiswa",
+      tab: "mahasiswa" as TabType,
+      sectionId: "showcase",
+    },
+    {
+      title: "Prestasi Mahasiswa",
+      category: "Mahasiswa",
+      tab: "mahasiswa" as TabType,
+      sectionId: "Prestasi",
+    },
+    {
+      title: "Galeri & Dokumentasi",
+      category: "Mahasiswa",
+      tab: "mahasiswa" as TabType,
+      sectionId: "gallery",
+    },
+    {
+      title: "Program MBKM (Merdeka Belajar)",
+      category: "Mahasiswa",
+      tab: "mahasiswa" as TabType,
+      sectionId: "mbkm",
+    },
+    ...DOSEN_DATA.map((d) => ({
+      title: `${d.name} (${d.title})`,
+      category: "Dosen",
+      tab: "profil" as TabType,
+      sectionId: "dosen",
+      subtitle: d.expertise?.join(", "),
+    })),
   ];
 
-  const searchResults = searchQuery.trim() === ""
-    ? []
-    : searchDatabase.filter(item =>
-        item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (item.subtitle && item.subtitle.toLowerCase().includes(searchQuery.toLowerCase()))
-      );
+  const searchResults =
+    searchQuery.trim() === ""
+      ? []
+      : searchDatabase.filter(
+          (item) =>
+            item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            item.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            (item.subtitle &&
+              item.subtitle.toLowerCase().includes(searchQuery.toLowerCase())),
+        );
 
   return (
     <header className="font-sans">
@@ -409,15 +466,20 @@ export const Navbar: React.FC<NavbarProps> = ({ setActiveTab }) => {
                         {res.title}
                       </p>
                       {res.subtitle && (
-                        <p className="text-xs text-slate-500 truncate max-w-md mt-0.5">{res.subtitle}</p>
+                        <p className="text-xs text-slate-500 truncate max-w-md mt-0.5">
+                          {res.subtitle}
+                        </p>
                       )}
                     </div>
-                    <span className="text-xs text-slate-400 group-hover:translate-x-1 transition-transform">→</span>
+                    <span className="text-xs text-slate-400 group-hover:translate-x-1 transition-transform">
+                      →
+                    </span>
                   </button>
                 ))}
                 {searchQuery.trim() === "" && (
                   <div className="py-6 text-center text-xs text-slate-400">
-                    Ketik kata kunci untuk mencari halaman, fasilitas, dosen, atau informasi prodi...
+                    Ketik kata kunci untuk mencari halaman, fasilitas, dosen,
+                    atau informasi prodi...
                   </div>
                 )}
               </div>

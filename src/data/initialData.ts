@@ -3,8 +3,8 @@ import { NewsItem, DosenItem, StudentProject, AlumniTracer, MetricItem, MBKMPart
 export const INITIAL_METRICS: MetricItem[] = [
   { id: 'm1', metric_name: 'Mahasiswa Aktif', metric_value: 850, unit: '+', description: 'Mahasiswa terdaftar TA 2024/2025' },
   { id: 'm2', metric_name: 'Alumni Terlacak', metric_value: 1420, unit: '+', description: 'Lulusan tersebar di berbagai sektor' },
-  { id: 'm3', metric_name: 'Mitra Industri', metric_value: 48, unit: ' Perusahaan', description: 'Kerjasama MBKM & Magang Industri' },
-  { id: 'm4', metric_name: 'Mahasiswa Magang MBKM', metric_value: 185, unit: ' Orang', description: 'Terserap dalam program MBKM Nasional' },
+  { id: 'm3', metric_name: 'Mitra Industri', metric_value: 48, unit: '', description: 'Kerjasama MBKM & Magang Industri' },
+  { id: 'm4', metric_name: 'Mahasiswa Magang MBKM', metric_value: 185, unit: '', description: 'Terserap dalam program MBKM Nasional' },
 ];
 
 export const INITIAL_NEWS: NewsItem[] = [
