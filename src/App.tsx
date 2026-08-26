@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ThemeProvider } from "./context/ThemeContext";
 import { Navbar } from "./components/layout/Navbar";
 import { Footer } from "./components/layout/Footer";
 
@@ -28,7 +27,6 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<TabType>("home");
 
   return (
-    <ThemeProvider>
       <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] font-sans antialiased selection:bg-amber-400 selection:text-slate-950 transition-colors duration-200">
         {/* Navigation Bar */}
         <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
@@ -84,6 +82,5 @@ export default function App() {
         {/* Footer */}
         <Footer setActiveTab={setActiveTab} />
       </div>
-    </ThemeProvider>
   );
 }

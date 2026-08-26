@@ -196,3 +196,5 @@ export const SqlModal: React.FC<SqlModalProps> = ({ isOpen, onClose }) => {
     </AnimatePresence>
   );
 };
+
+

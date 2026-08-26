@@ -72,7 +72,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setActiveTab }) => {
   };
 
   return (
-    <section className="relative w-full overflow-hidden pt-20 sm:pt-24 bg-[#f2a900]">
+    <section className="relative w-full overflow-hidden pt-20 sm:pt-24">
       {/* Background Carousel Full Bleed */}
       <div className="absolute inset-0 w-full h-full">
         <AnimatePresence initial={false} custom={direction}>
@@ -93,27 +93,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setActiveTab }) => {
           />
         </AnimatePresence>
         {/* Overlay: transparan di atas → amber di bawah */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#f2a900]/40 to-[#f2a900]" />
       </div>
 
       {/* Content Container */}
-      <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-20 sm:py-28 md:py-36 text-center lg:text-left flex flex-col items-center lg:items-start">
-        {/* Headline */}
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white max-w-4xl leading-[1.08]">
-          Engineering the{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-200">
-            Future
-          </span>{" "}
-          of Intelligent Systems.
-        </h1>
-
-        {/* Subtext */}
-        <p className="mt-6 text-base sm:text-lg lg:text-xl text-slate-100 max-w-2xl leading-relaxed font-medium">
-          Membentuk talenta digital unggul dalam Rekayasa Perangkat Lunak,
-          Kecerdasan Buatan, dan Sistem Terdistribusi melalui standar kurikulum
-          industri global.
-        </p>
-
+      <div className="container-custom relative z-10 py-20 sm:py-28 md:py-36 text-center lg:text-left flex flex-col items-center lg:items-start">
         {/* Carousel Pagination Dots */}
         <div className="mt-16 flex items-center space-x-2 bg-slate-950/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 shadow-xl">
           {HERO_SLIDES.map((_, idx) => (
@@ -122,8 +105,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setActiveTab }) => {
               onClick={() => goToSlide(idx)}
               className={`h-2.5 rounded-full transition-all cursor-pointer ${
                 idx === currentSlide
-                  ? "w-8 bg-amber-400"
-                  : "w-2.5 bg-white/40 hover:bg-white"
+                  ? "w-8 bg-primary/90"
+                  : "w-2.5 bg-background/40 hover:bg-background"
               }`}
               aria-label={`Go to slide ${idx + 1}`}
             />

@@ -17,7 +17,7 @@ export const AkreditasiBanner: React.FC = () => {
   return (
     <section
       id="akreditasi"
-      className="py-16 sm:py-20  border-amber-500/20 relative overflow-hidden font-sans"
+      className="py-16 sm:py-20  border-primary/90 relative overflow-hidden font-sans"
     >
       {/* Background Ambience & Grid Pattern */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b15_1px,transparent_1px),linear-gradient(to_bottom,#1e293b15_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
@@ -25,9 +25,9 @@ export const AkreditasiBanner: React.FC = () => {
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-rose-500/10 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="relative p-8 sm:p-12 rounded-[2.5rem] bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-slate-950/90 backdrop-blur-2xl text-white shadow-2xl border border-amber-500/30 overflow-hidden group">
+        <div className="relative p-8 sm:p-12 rounded-[2.5rem] bg-gradient-to-br bg-primary/90 via-slate-900/70 to-slate-950/90 backdrop-blur-2xl text-white shadow-2xl border border-primary/90 overflow-hidden group">
           {/* Subtle Corner Glow */}
-          <div className="absolute -top-24 -right-24 w-64 h-64 bg-amber-400/20 rounded-full blur-3xl group-hover:bg-amber-400/30 transition-all duration-700 pointer-events-none" />
+          <div className="absolute -top-24 -right-24 w-64 h-64 bg-primary/90 rounded-full blur-3xl group-hover:bg-primary/30 transition-all duration-700 pointer-events-none" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
             {/* Left Content Area (Span 7) */}
@@ -82,7 +82,7 @@ export const AkreditasiBanner: React.FC = () => {
       {/* Elegant & Compact Modal Preview */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-fade-in">
-          <div className="relative max-w-2xl w-full bg-slate-900/95 border border-amber-500/30 rounded-3xl p-5 sm:p-6 shadow-2xl overflow-hidden flex flex-col max-h-[85vh] backdrop-blur-xl">
+          <div className="relative max-w-2xl w-full bg-black border border-black rounded-3xl p-5 sm:p-6 shadow-2xl overflow-hidden flex flex-col max-h-[85vh] backdrop-blur-xl">
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-3.5 border-b border-slate-800/80">
               <div className="flex items-center gap-3">
@@ -132,7 +132,7 @@ export const AkreditasiBanner: React.FC = () => {
                   download="Sertifikat_Akreditasi.jpg"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 transition-all shadow-md shadow-amber-500/20"
+                  className="px-4 py-2 rounded-xl  bg-amber-400 text-white font-extrabold text-xs flex items-center gap-1.5 transition-all shadow-md shadow-amber-500/20"
                 >
                   <Download className="w-3.5 h-3.5 stroke-[2.5]" />
                   <span>Unduh File</span>

@@ -20,10 +20,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="w-full max-w-3xl bg-white border border-slate-200 rounded-2xl shadow-xl flex flex-col overflow-hidden text-slate-900 my-auto"
+            className="w-full max-w-3xl bg-background border border-border rounded-2xl shadow-xl flex flex-col overflow-hidden text-foreground my-auto"
           >
             {/* Modal Header */}
-            <div className="relative h-64 bg-slate-100 overflow-hidden shrink-0">
+            <div className="relative h-64 bg-surface overflow-hidden shrink-0">
               <img
                 src={project.image_url || 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800'}
                 alt={project.title}
@@ -31,7 +31,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
               />
               <button
                 onClick={onClose}
-                className="absolute top-4 right-4 p-2 rounded-full bg-white/90 hover:bg-white text-slate-900 transition shadow-sm"
+                className="absolute top-4 right-4 p-2 rounded-full bg-background/90 hover:bg-background text-foreground transition shadow-sm"
                 aria-label="Tutup modal"
               >
                 <X className="w-5 h-5" />
@@ -41,21 +41,21 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
             {/* Modal Body */}
             <div className="p-8 space-y-6">
               <div>
-                <span className="px-3 py-1 rounded-full bg-[#800000] text-white font-semibold text-[10px] uppercase tracking-wider">
+                <span className="px-3 py-1 rounded-full bg-primary/90 text-white font-semibold text-[10px] uppercase tracking-wider">
                   {project.category}
                 </span>
-                <h2 className="text-2xl font-extrabold text-slate-900 mt-3 tracking-tight">
+                <h2 className="text-2xl font-extrabold text-foreground mt-3 tracking-tight">
                   {project.title}
                 </h2>
-                <p className="text-sm font-medium text-[#800000] mt-1">
+                <p className="text-sm font-medium text-primary/90 mt-1">
                   Oleh: {project.student_name}
                 </p>
               </div>
 
               {/* Description */}
               <div className="prose prose-sm prose-slate max-w-none">
-                <h4 className="text-xs font-bold uppercase text-slate-500 mb-2">Deskripsi Proyek</h4>
-                <p className="text-slate-600 leading-relaxed">
+                <h4 className="text-xs font-bold uppercase text-muted mb-2">Deskripsi Proyek</h4>
+                <p className="text-muted leading-relaxed">
                   {project.description}
                 </p>
               </div>
@@ -63,12 +63,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
               {/* Tech Stack Tags */}
               {project.tags && project.tags.length > 0 && (
                 <div>
-                  <h4 className="text-xs font-bold uppercase text-slate-500 mb-3">Teknologi</h4>
+                  <h4 className="text-xs font-bold uppercase text-muted mb-3">Teknologi</h4>
                   <div className="flex flex-wrap gap-2">
                     {project.tags.map((tag, idx) => (
                       <span
                         key={idx}
-                        className="px-3 py-1 rounded-md bg-slate-100 text-slate-700 text-[11px] font-medium"
+                        className="px-3 py-1 rounded-md bg-surface text-slate-700 text-[11px] font-medium"
                       >
                         {tag}
                       </span>
@@ -79,9 +79,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
             </div>
 
             {/* Modal Footer */}
-            <div className="px-8 py-6 border-t border-slate-100 bg-slate-50 flex items-center justify-between">
-              <div className="text-xs text-slate-500 flex items-center gap-1.5">
-                <UserCheck className="w-4 h-4 text-[#800000]" />
+            <div className="px-8 py-6 border-t border-slate-100 bg-surface flex items-center justify-between">
+              <div className="text-xs text-muted flex items-center gap-1.5">
+                <UserCheck className="w-4 h-4 text-primary/90" />
                 {project.supervisor}
               </div>
               <div className="flex items-center gap-3">
@@ -90,7 +90,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
                     href={project.github_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 text-slate-600 hover:text-[#000080] transition"
+                    className="p-2 text-muted hover:text-primary/90 transition"
                     title="Repository GitHub"
                   >
                     <Github className="w-5 h-5" />
@@ -101,7 +101,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
                     href={project.demo_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-5 py-2.5 rounded-lg bg-[#800000] text-white font-semibold text-xs hover:bg-[#600000] transition"
+                    className="px-5 py-2.5 rounded-lg bg-primary/90 text-white font-semibold text-xs hover:bg-primary/80 transition"
                   >
                     Lihat Demo
                   </a>
@@ -116,3 +116,5 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
 };
 
 export default ProjectModal;
+
+

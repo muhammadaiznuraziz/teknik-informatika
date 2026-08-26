@@ -30,11 +30,11 @@ const MetricCard: React.FC<MetricCardProps> = ({ item, icon: Icon }) => {
       <div className="relative z-20 flex flex-col justify-between h-full">
         <div className="mt-2 sm:mt-3">
           <div className="flex items-baseline font-mono tracking-tight text-foreground">
-            <span className="text-5xl sm:text-6xl font-black leading-none text-primary">
+            <span className="text-5xl sm:text-6xl font-black leading-none text-primary/90">
               {animatedValue.toLocaleString("id-ID")}
             </span>
             {item.unit && (
-              <span className="text-2xl sm:text-3xl font-bold ml-1.5 text-primary">
+              <span className="text-2xl sm:text-3xl font-bold ml-1.5 text-primary/90">
                 {item.unit}
               </span>
             )}
@@ -49,14 +49,14 @@ const MetricCard: React.FC<MetricCardProps> = ({ item, icon: Icon }) => {
 };
 
 const MetricSkeleton: React.FC = () => (
-  <div className="p-6 sm:p-7 rounded-3xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-red-500/10 dark:border-red-500/20 animate-pulse flex flex-col justify-between h-48 relative overflow-hidden">
-    <div className="absolute right-3 bottom-3 w-32 h-32 text-slate-200 dark:text-slate-800/40 pointer-events-none select-none z-0 flex items-center justify-center">
+  <div className="p-6 sm:p-7 rounded-3xl bg-background/80 backdrop-blur-xl border border-red-500/10 animate-pulse flex flex-col justify-between h-48 relative overflow-hidden">
+    <div className="absolute right-3 bottom-3 w-32 h-32 text-slate-200 pointer-events-none select-none z-0 flex items-center justify-center">
       <AlertCircle className="w-full h-full stroke-[1]" />
     </div>
     <div className="relative z-20 mt-2">
       <div className="space-y-2.5">
-        <div className="w-28 h-8 rounded bg-slate-200 dark:bg-slate-800" />
-        <div className="w-36 h-4 rounded bg-slate-200 dark:bg-slate-800" />
+        <div className="w-28 h-8 rounded bg-slate-200" />
+        <div className="w-36 h-4 rounded bg-slate-200" />
       </div>
     </div>
   </div>
@@ -79,10 +79,10 @@ export const LiveStats: React.FC = () => {
   };
 
   return (
-    <section className="py-12 sm:py-16 bg-gradient-to-b from-[#fefcfa] to-white border-slate-200 dark:border-slate-800/80 transition-colors duration-300 font-sans relative overflow-hidden">
-      <div className="w-full px-4 sm:px-6 lg:px-8 relative z-10">
+    <section className="py-12 sm:py-16 bg-gradient-to-b from-[#fefcfa] to-white border-border transition-colors duration-300 font-sans relative overflow-hidden">
+      <div className="container-custom relative z-10">
         {error && (
-          <div className="mb-6 p-4 rounded-2xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 flex items-center gap-3 text-red-700 dark:text-red-400 text-sm shadow-xs">
+          <div className="mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 flex items-center gap-3 text-red-700 text-sm shadow-xs">
             <AlertCircle className="w-6 h-6 shrink-0" />
           </div>
         )}
@@ -104,7 +104,7 @@ export const LiveStats: React.FC = () => {
                   );
                 })
               : !loading && (
-                  <div className="col-span-full py-12 text-center text-slate-500 text-sm bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
+                  <div className="col-span-full py-12 text-center text-muted text-sm bg-background rounded-3xl border border-border">
                     Belum ada data metrik yang tersedia.
                   </div>
                 )}

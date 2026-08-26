@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-@variant dark (&:where(.dark, .dark *));
-
 /* ============================================================
    1. DESIGN SYSTEM THEME TOKENS (@theme)
    ============================================================ */
@@ -54,7 +52,7 @@
 }
 
 /* ============================================================
-   2. BASE STYLES & DARK MODE SEMANTIC MAPPING
+   2. BASE STYLES
    ============================================================ */
 @layer base {
   :root {
@@ -67,17 +65,6 @@
     --border: #e2e8f0;
   }
 
-  html.dark,
-  .dark {
-    color-scheme: dark;
-    --background: #0a0e17;
-    --surface: #111827;
-    --card: #141c2e;
-    --foreground: #f8fafc;
-    --muted: #94a3b8;
-    --border: rgba(255, 255, 255, 0.08);
-  }
-
   html {
     scroll-behavior: smooth;
   }
@@ -85,7 +72,7 @@
   body {
     background-color: var(--background);
     color: var(--foreground);
-    font-family: var(--font-sans);
+    font-family: var(--font-display);
     transition:
       background-color 0.2s ease,
       color 0.2s ease;
@@ -111,8 +98,17 @@
    ============================================================ */
 .container-custom {
   max-width: 1280px;
-  margin: auto;
-  padding-inline: 1.5rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem; /* px-4 */
+  padding-right: 1rem; /* px-4 */
+}
+
+@media (min-width: 640px) {
+  .container-custom {
+    padding-left: 2rem; /* px-8 */
+    padding-right: 2rem; /* px-8 */
+  }
 }
 
 .text-gradient {
@@ -124,11 +120,6 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.dark .glass {
-  background: rgba(20, 28, 46, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .focus-ring {
@@ -254,4 +245,13 @@
   position: absolute;
   inset: 10px;
   pointer-events: none;
+}
+
+/* Tambahkan di file CSS global Anda (misal: globals.css) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

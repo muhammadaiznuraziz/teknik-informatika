@@ -5,7 +5,7 @@ import ProfileCard from "../ui/ProfileCard";
 export const KaprodiSection: React.FC = () => {
   return (
     <section id="kaprodi" className="py-12 sm:py-16">
-      <div className="w-full px-4 sm:px-6 lg:px-8">
+      <div className="container-custom">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Column: Interactive 3D ProfileCard */}
           <div className="lg:col-span-5 flex flex-col items-center">
@@ -40,7 +40,7 @@ export const KaprodiSection: React.FC = () => {
                 href="https://sinta.kemdikbud.go.id/authors/detail?id=6681234&view=overview"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3.5 py-1.5 rounded-xl bg-primary/10 hover:bg-primary/20 dark:bg-primary/20 dark:hover:bg-primary/30 text-primary dark:text-primary-light border border-primary/30 text-xs font-semibold flex items-center space-x-1.5 transition"
+                className="px-3.5 py-1.5 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary  border border-primary/30 text-xs font-semibold flex items-center space-x-1.5 transition"
               >
                 <Award className="w-3.5 h-3.5" />
                 <span>ID SINTA</span>
@@ -50,7 +50,7 @@ export const KaprodiSection: React.FC = () => {
                 href="https://scholar.google.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-xs font-semibold flex items-center space-x-1.5 transition"
+                className="px-3.5 py-1.5 rounded-xl bg-surface hover:bg-slate-200  text-slate-700  border border-border  text-xs font-semibold flex items-center space-x-1.5 transition"
               >
                 <span>Google Scholar</span>
                 <ExternalLink className="w-3 h-3" />
@@ -60,17 +60,17 @@ export const KaprodiSection: React.FC = () => {
 
           {/* Right Column: Formal Address */}
           <div className="lg:col-span-7 flex flex-col justify-center">
-            <div className="flex items-center space-x-2 text-primary dark:text-primary-light text-xs font-bold uppercase tracking-wider mb-2">
+            <div className="flex items-center space-x-2 text-primary  text-xs font-bold uppercase tracking-wider mb-2">
               <Quote className="w-4 h-4" />
               <span>Sambutan Ketua Program Studi</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-snug">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground  tracking-tight leading-snug">
               "Membangun Talenta Komputer Berdaya Saing Global yang Berakhlak
               Mulia"
             </h2>
 
-            <div className="mt-5 space-y-3.5 text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+            <div className="mt-5 space-y-3.5 text-muted  text-xs sm:text-sm leading-relaxed">
               <p>
                 Assalamu'alaikum Warahmatullahi Wabarakatuh. Selamat datang di
                 portal resmi Program Studi S1 Teknik Informatika Universitas
@@ -85,7 +85,7 @@ export const KaprodiSection: React.FC = () => {
               </p>
               <p>
                 Melalui akreditasi{" "}
-                <strong className="text-slate-900 dark:text-white font-bold">
+                <strong className="text-foreground  font-bold">
                   "Baik Sekali"
                 </strong>{" "}
                 dari LAM-INFOKOM, kami memastikan seluruh proses akademik,
@@ -99,3 +99,6 @@ export const KaprodiSection: React.FC = () => {
     </section>
   );
 };
+
+
+

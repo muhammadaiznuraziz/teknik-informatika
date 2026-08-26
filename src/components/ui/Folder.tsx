@@ -159,7 +159,7 @@ export const Folder: React.FC<FolderProps> = ({
                 key={i}
                 onMouseMove={(e) => handlePaperMouseMove(e, i)}
                 onMouseLeave={(e) => handlePaperMouseLeave(e, i)}
-                className={`absolute z-20 bottom-[10%] left-1/2 transition-all duration-300 ease-in-out overflow-hidden shadow-md border border-slate-200/80 ${
+                className={`absolute z-20 bottom-[10%] left-1/2 transition-all duration-300 ease-in-out overflow-hidden shadow-md border border-border/80 ${
                   !open
                     ? "transform -translate-x-1/2 translate-y-[10%] group-hover:translate-y-0"
                     : "hover:scale-105"
@@ -203,3 +203,6 @@ export const Folder: React.FC<FolderProps> = ({
 };
 
 export default Folder;
+
+
+

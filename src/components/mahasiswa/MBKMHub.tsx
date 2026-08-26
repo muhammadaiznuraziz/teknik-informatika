@@ -12,18 +12,21 @@ export const MBKMHub: React.FC = () => {
   } = useSupabaseFetch<MBKMPartner>("mbkm_partners");
 
   return (
-    <section id="mitra" className="py-16 bg-white border-t border-slate-100 font-sans overflow-hidden">
+    <section
+      id="mitra"
+      className="py-16 bg-background border-t border-slate-100 font-sans overflow-hidden"
+    >
       <div className="w-full">
         {/* Header Section */}
         <div className="text-center max-w-2xl mx-auto mb-12 px-4">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
             Mitra dan Kerjasama Strategis
           </h2>
         </div>
 
         {/* Error State Handler */}
         {error && (
-          <div className="mb-8 p-4 text-center rounded-2xl bg-red-50 border border-red-200 text-red-600 text-xs font-semibold">
+          <div className="mb-8 p-4 text-center rounded-2xl bg-red-50 border border-red-200 text-primary/90 text-xs font-semibold">
             Gagal memuat data mitra strategis.
           </div>
         )}
@@ -32,7 +35,10 @@ export const MBKMHub: React.FC = () => {
         {loading ? (
           <div className="flex justify-center gap-8 animate-pulse">
             {Array.from({ length: 6 }).map((_, idx) => (
-              <div key={idx} className="w-24 h-24 rounded-2xl bg-slate-50 border border-slate-200" />
+              <div
+                key={idx}
+                className="w-24 h-24 rounded-2xl bg-surface border border-border"
+              />
             ))}
           </div>
         ) : partners.length > 0 ? (

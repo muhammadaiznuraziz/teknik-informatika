@@ -32,7 +32,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
   enableTilt = false,
   showUserInfo = true,
   behindGlowEnabled = false,
-  behindGlowColor = "rgba(128, 0, 0, 0.5)",
+  behindGlowColor = "rgba(100, 0, 0, 0.5)",
   onContactClick,
   onClick,
 }) => {
@@ -127,7 +127,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
                     e.stopPropagation();
                     onContactClick();
                   }}
-                  className="mt-2 w-full px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/10 text-white text-[10px] sm:text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5"
+                  className="mt-2 w-full px-3 py-1.5 rounded-lg bg-background/10 hover:bg-background/20 backdrop-blur-sm border border-white/10 text-white text-[10px] sm:text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5"
                 >
                   {contactText}
                   <svg

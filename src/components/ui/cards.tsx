@@ -23,7 +23,7 @@ const HoverRevealCards: React.FC<HoverRevealCardsProps> = ({
   return (
     <div
       role="list"
-      className={`group grid w-full max-w-7xl grid-cols-1 gap-6 p-4 sm:grid-cols-2 md:grid-cols-4 mx-auto ${className}`}
+      className={`group grid w-full grid-cols-1 gap-6 px-4 sm:grid-cols-2 md:grid-cols-4 ${className}`}
     >
       {items.map((item) => (
         <div
@@ -49,3 +49,4 @@ const HoverRevealCards: React.FC<HoverRevealCardsProps> = ({
 };
 
 export default HoverRevealCards;
+

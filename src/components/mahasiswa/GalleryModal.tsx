@@ -1,7 +1,14 @@
-import React from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { X, Calendar, MapPin, Share2, Download, Image as ImageIcon } from 'lucide-react';
-import { CardItem } from '../ui/cards';
+import React from "react";
+import { motion, AnimatePresence } from "motion/react";
+import {
+  X,
+  Calendar,
+  MapPin,
+  Share2,
+  Download,
+  Image as ImageIcon,
+} from "lucide-react";
+import { CardItem } from "../ui/cards";
 
 interface GalleryModalProps {
   item: CardItem | null;
@@ -9,7 +16,11 @@ interface GalleryModalProps {
   onClose: () => void;
 }
 
-export const GalleryModal: React.FC<GalleryModalProps> = ({ item, isOpen, onClose }) => {
+export const GalleryModal: React.FC<GalleryModalProps> = ({
+  item,
+  isOpen,
+  onClose,
+}) => {
   if (!item) return null;
 
   return (
@@ -21,7 +32,7 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({ item, isOpen, onClos
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="w-full max-w-4xl max-h-[90vh] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl flex flex-col overflow-hidden text-slate-900 dark:text-slate-100"
+            className="w-full max-w-4xl max-h-[90vh] bg-background  border border-border  rounded-3xl shadow-2xl flex flex-col overflow-hidden text-foreground "
           >
             {/* Modal Header & Close */}
             <div className="absolute top-4 right-4 z-10">
@@ -45,14 +56,14 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({ item, isOpen, onClos
             </div>
 
             {/* Modal Content Info */}
-            <div className="p-6 sm:p-8 space-y-4 bg-white dark:bg-slate-900">
+            <div className="p-6 sm:p-8 space-y-4 bg-background ">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center space-x-2">
-                  <span className="px-3 py-1 rounded-full bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs font-bold uppercase tracking-wider flex items-center space-x-1.5">
+                  <span className="px-3 py-1 rounded-full bg-amber-500/10 text-primary/90  border border-amber-500/30 text-xs font-bold uppercase tracking-wider flex items-center space-x-1.5">
                     <ImageIcon className="w-3.5 h-3.5" />
                     <span>{item.subtitle}</span>
                   </span>
-                  <span className="text-xs text-slate-500 dark:text-slate-400 flex items-center space-x-1">
+                  <span className="text-xs text-muted  flex items-center space-x-1">
                     <Calendar className="w-3.5 h-3.5 ml-2" />
                     <span>Dokumentasi Resmi 2025/2026</span>
                   </span>
@@ -63,7 +74,7 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({ item, isOpen, onClos
                     href={item.imageUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface  text-xs font-bold text-slate-700  hover:bg-slate-200  transition"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Unduh Foto</span>
@@ -72,18 +83,23 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({ item, isOpen, onClos
               </div>
 
               <div>
-                <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+                <h2 className="text-xl sm:text-2xl font-black text-foreground  tracking-tight">
                   {item.title}
                 </h2>
-                <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
-                  Dokumentasi kegiatan dan fasilitas unggulan Program Studi S1 Teknik Informatika UM Cirebon. Menunjukkan komitmen dalam penyediaan lingkungan pembelajaran modern, riset mutakhir, serta inkubator karya mahasiswa.
+                <p className="mt-2 text-xs sm:text-sm text-muted  leading-relaxed max-w-3xl">
+                  Dokumentasi kegiatan dan fasilitas unggulan Program Studi S1
+                  Teknik Informatika UM Cirebon. Menunjukkan komitmen dalam
+                  penyediaan lingkungan pembelajaran modern, riset mutakhir,
+                  serta inkubator karya mahasiswa.
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+              <div className="pt-4 border-t border-slate-100  flex items-center justify-between text-xs text-muted ">
                 <span className="flex items-center space-x-1">
-                  <MapPin className="w-3.5 h-3.5 text-primary" />
-                  <span>Kampus Utama UM Cirebon • Gedung Fakultas Ilmu Komputer</span>
+                  <MapPin className="w-3.5 h-3.5 text-primary/90" />
+                  <span>
+                    Kampus Utama UM Cirebon • Gedung Fakultas Ilmu Komputer
+                  </span>
                 </span>
                 <span className="font-mono">ID: GALLERY-{item.id}</span>
               </div>

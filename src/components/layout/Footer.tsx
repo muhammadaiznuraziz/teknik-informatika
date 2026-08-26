@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { Instagram, Youtube, Linkedin, Github } from "lucide-react";
 
 // ==========================================
@@ -160,8 +160,8 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
         />
       </div>
 
-      {/* LAYER 1: Header / Logo & Navigasi */}
-      <div className="w-full px-4 sm:px-6 lg:px-8 relative z-10 pt-10 sm:pt-16 pb-8 border-b border-red-700/60">
+      {/* LAYER 1: Header / Logo & Navigasi dengan Max Container 7xl */}
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 relative z-10 pt-10 sm:pt-16 pb-8 border-b border-red-700/60">
         {/* Logo Section dengan ukuran container yang diperbesar (w-64 h-28 / sm:w-80 sm:h-36) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -233,9 +233,9 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
         </motion.div>
       </div>
 
-      {/* LAYER 3: Bottom Bar */}
+      {/* LAYER 3: Bottom Bar dengan Max Container 7xl */}
       <div className="relative z-30 w-full border-t border-red-900/50 bg-black/50 backdrop-blur-md">
-        <div className="w-full px-4 sm:px-6 lg:px-8 py-6 flex flex-col items-center justify-between gap-4 text-xs text-gray-300 text-center md:flex-row md:text-left">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 py-6 flex flex-col items-center justify-between gap-4 text-xs text-gray-300 text-center md:flex-row md:text-left">
           {/* Copyright & Legal Links */}
           <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4">
             <p className="font-sans">
@@ -266,7 +266,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="w-8 h-8 rounded-lg bg-black/40 border border-white/20 flex items-center justify-center text-gray-200 hover:text-white hover:bg-black/70 transition-all"
+                className="w-8 h-8 rounded-lg bg-black/40 border border-white/20 flex items-center justify-center text-gray-200 hover:text-white hover:bg-black/70 transition-all cursor-pointer"
               >
                 <Instagram className="w-3.5 h-3.5" />
               </a>
@@ -275,7 +275,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube"
-                className="w-8 h-8 rounded-lg bg-black/40 border border-white/20 flex items-center justify-center text-gray-200 hover:text-white hover:bg-black/70 transition-all"
+                className="w-8 h-8 rounded-lg bg-black/40 border border-white/20 flex items-center justify-center text-gray-200 hover:text-white hover:bg-black/70 transition-all cursor-pointer"
               >
                 <Youtube className="w-3.5 h-3.5" />
               </a>
@@ -284,7 +284,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="w-8 h-8 rounded-lg bg-black/40 border border-white/20 flex items-center justify-center text-gray-200 hover:text-white hover:bg-black/70 transition-all"
+                className="w-8 h-8 rounded-lg bg-black/40 border border-white/20 flex items-center justify-center text-gray-200 hover:text-white hover:bg-black/70 transition-all cursor-pointer"
               >
                 <Linkedin className="w-3.5 h-3.5" />
               </a>
@@ -293,7 +293,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="w-8 h-8 rounded-lg bg-black/40 border border-white/20 flex items-center justify-center text-gray-200 hover:text-white hover:bg-black/70 transition-all"
+                className="w-8 h-8 rounded-lg bg-black/40 border border-white/20 flex items-center justify-center text-gray-200 hover:text-white hover:bg-black/70 transition-all cursor-pointer"
               >
                 <Github className="w-3.5 h-3.5" />
               </a>

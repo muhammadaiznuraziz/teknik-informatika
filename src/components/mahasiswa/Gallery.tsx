@@ -66,12 +66,12 @@ export const Gallery: React.FC<GalleryProps> = ({ setActiveTab }) => {
 
   return (
     <section className="py-16 md:py-24 bg-gradient-to-b from-white to-gray-50">
-      <div className="w-full px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-8">
         {/* Header Gallery */}
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#111111] tracking-tight">
             Eksplorasi Lingkungan &{" "}
-            <span className="text-[#800000]">Aktivitas Kampus</span>
+            <span className="text-primary/90">Aktivitas Kampus</span>
           </h2>
         </div>
 
@@ -85,7 +85,7 @@ export const Gallery: React.FC<GalleryProps> = ({ setActiveTab }) => {
           <div className="mt-12 text-center">
             <button
               onClick={() => setActiveTab("mahasiswa")}
-              className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-bold text-slate-900 dark:text-white hover:border-primary dark:hover:border-amber-400 transition-all duration-300 shadow-xs hover:shadow-md cursor-pointer active:scale-98"
+              className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-background border border-border text-sm font-bold text-foreground hover:border-primary transition-all duration-300 shadow-xs hover:shadow-md cursor-pointer active:scale-98"
             >
               <span>Lihat Selengkapnya</span>
               <span className="transition-transform duration-300 group-hover:translate-x-1">

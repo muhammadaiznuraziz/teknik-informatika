@@ -33,9 +33,9 @@ export const AboutProdiSection: React.FC<AboutProdiSectionProps> = ({
   return (
     <section
       id="about-prodi"
-      className="relative overflow-hidden py-24 text-foreground sm:py-32 md:py-36 bg-gradient-to-b from-[#f2a900] via-[#f2a900]/30 to-background dark:from-[#f2a900]/20 dark:via-background/50 dark:to-background"
+      className="relative overflow-hidden py-24  sm:py-32 md:py-36 bg-background"
     >
-      <div className="relative z-10 mx-auto max-w-full px-6 text-center">
+      <div className="container-custom text-center">
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -54,7 +54,7 @@ export const AboutProdiSection: React.FC<AboutProdiSectionProps> = ({
           {/* Deskripsi Rata Tengah */}
           <motion.p
             variants={itemVariants}
-            className="max-w-[620px] text-[18px] font-normal leading-[1.6] text-gray-700 dark:text-gray-300 sm:text-[20px]"
+            className="max-w-[620px] text-[18px] font-normal leading-[1.6] text-gray-700  sm:text-[20px]"
           >
             Program Studi S1 Teknik Informatika Universitas Muhammadiyah Cirebon
             (UMC) adalah institusi pendidikan tinggi yang berdedikasi untuk

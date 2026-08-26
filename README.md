@@ -1,205 +1,60 @@
-# 💻 Landing Page Program Studi S1 Teknik Informatika
+# Portal Prodi Teknik Informatika UMC
 
-Landing Page Program Studi S1 Teknik Informatika merupakan website statis yang dikembangkan sebagai media informasi sekaligus representasi digital Program Studi Teknik Informatika. Website ini dibuat untuk mengikuti **Web Design Competition 2026** yang diselenggarakan oleh HIMASANTIKA dalam rangka Dies Natalis ke-14.
+Web portal interaktif untuk Program Studi S1 Teknik Informatika Universitas Muhammadiyah Cirebon. Portal ini dirancang untuk menampilkan informasi akademik, prestasi mahasiswa, profil dosen, serta portofolio proyek mahasiswa.
 
----
+## Fitur Utama
 
-## 📖 Deskripsi
+- **Live Stats:** Menampilkan statistik real-time prodi (Mahasiswa, Alumni, Mitra, Magang).
+- **Direktori Dosen:** Informasi profil dan keahlian dosen pengampu.
+- **Project Showcase:** Galeri karya inovatif mahasiswa.
+- **Kabar Prodi:** Berita dan pengumuman terbaru seputar kegiatan akademik.
+- **MBKM Hub:** Informasi kemitraan strategis industri.
 
-Website ini dirancang untuk memberikan pengalaman pengguna (User Experience) yang modern, informatif, dan responsif dengan mengutamakan kemudahan navigasi serta visual yang menarik.
+## Tech Stack
 
-Landing page menampilkan informasi mengenai:
+- **Framework:** React 19 (TypeScript)
+- **Styling:** Tailwind CSS v4
+- **Animation:** Framer Motion / Motion
+- **Database/API:** Supabase
+- **Icons:** Lucide React
+- **Build Tool:** Vite
 
-- Hero Section
-- Tentang Program Studi
-- Visi & Misi
-- Keunggulan Program Studi
-- Kurikulum
-- Dosen
-- Fasilitas
-- Prestasi Mahasiswa
-- Galeri
-- Testimoni Alumni
-- FAQ
-- Contact & Footer
+## Pengembangan
 
----
+### Prasyarat
 
-## 🎨 Konsep Desain
-
-Konsep desain mengusung tema **Modern Academic** yang menggabungkan kesan profesional, teknologi, dan inovatif.
-
-Beberapa prinsip yang digunakan:
-
-- Clean & Minimal Interface
-- Responsive Design
-- Modern Typography
-- Consistent Color Palette
-- Smooth Animation
-- Accessibility Friendly
-- Mobile First
-
-Website dirancang agar memberikan kesan Program Studi Teknik Informatika yang modern, adaptif, dan siap menghadapi perkembangan teknologi.
-
----
-
-## 🛠️ Teknologi yang Digunakan
-
-### Framework
-
-- Vite
-- React
-- TypeScript
-
-### Styling
-
-- Tailwind CSS
-
-### Animation
-
-- Framer Motion
-
-### Icons
-
-- Lucide React
-
-### Utilities
-
-- React Router DOM
-- clsx
-- tailwind-merge
-
----
-
-## 📂 Struktur Folder
-
-```
-src/
-│
-│
-├── components/
-│   ├── common/          # Button, Card, SectionTitle, Container
-│   ├── ui/              # shadcn/ui components
-│   ├── home/            # Hero, About, CTA, dll
-│   ├── profil/          # Visi Misi, Sejarah
-│   ├── mahasiswa/       # Prestasi, Organisasi
-│   ├── alumni/          # Testimoni Alumni
-│   ├── ai/              # (jika memang dipakai)
-│   └── layout/          # Navbar, Footer
-│
-├── data/
-│
-├── hooks/
-│
-├── lib/
-│
-├── pages/
-│
-├── styles/
-│
-├── App.tsx
-└── main.tsx
-```
-
----
-
-## 🚀 Instalasi
-
-Clone repository
-
-```bash
-git clone https://github.com/username/repository.git
-```
-
-Masuk ke folder project
-
-```bash
-cd repository
-```
-
-Install dependencies
-
-```bash
-npm install
-```
-
-Menjalankan project
-
-```bash
-npm run dev
-```
-
-Build Production
-
-```bash
-npm run build
-```
-
-Preview Build
-
-```bash
-npm run preview
-```
-
----
-
-## 📦 Persyaratan
-
-- Node.js v18 atau lebih baru
+- Node.js (v18+)
 - npm atau yarn
 
----
+### Instalasi
 
-## 🌐 Browser Support
+1. Clone repositori ini:
+   ```bash
+   git clone <url-repositori>
+   ```
 
-- Google Chrome
-- Microsoft Edge
-- Mozilla Firefox
-- Safari
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
----
+3. Jalankan server pengembangan:
+   ```bash
+   npm run dev
+   ```
 
-## 📱 Responsive
+## Struktur Proyek
 
-Website telah dioptimalkan untuk:
+```text
+src/
+├── components/    # Komponen UI (home, profil, mahasiswa, layout, ui)
+├── context/       # State management (Theme)
+├── data/          # Mock data (initialData.ts, dosen.data.ts)
+├── hooks/         # Custom hooks (useSupabaseFetch, useCountUp)
+├── lib/           # Konfigurasi library (supabaseClient)
+└── types.ts       # Definisi TypeScript
+```
 
-- Desktop
-- Laptop
-- Tablet
-- Mobile
+## Kontribusi
 
----
-
-## 🎯 Fokus Pengembangan
-
-Website dikembangkan dengan memperhatikan:
-
-- User Interface (UI)
-- User Experience (UX)
-- Responsive Layout
-- Accessibility
-- Performance
-- Maintainable Code
-- Component-Based Architecture
-
----
-
-## 📄 Lisensi
-
-Project ini dibuat untuk keperluan **Web Design Competition 2026 HIMASANTIKA** dan digunakan hanya sebagai media kompetisi.
-
----
-
-## 👥 Tim Pengembang
-
-Nama Tim : **[Nama Tim]**
-
-Institusi : **Universitas Muhammadiyah Cirebon**
-
-Program Studi : **S1 Teknik Informatika**
-
-Tahun : **2026**
-
----
-
-> Dibuat untuk memenuhi tugas Web Design Competition 2026 HIMASANTIKA.
+Proyek ini dikembangkan untuk kebutuhan internal Prodi Teknik Informatika UMC. Jika terdapat kendala atau bug, silakan hubungi tim pengembang terkait.

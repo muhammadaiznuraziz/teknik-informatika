@@ -116,14 +116,14 @@ export const Achievement: React.FC<AchievementProps> = ({
   const categories = ["Semua", "Internasional", "Nasional", "Regional"];
 
   return (
-    <section className="py-16 md:py-24 bg-white">
-      <div className="w-full px-4 sm:px-6 lg:px-8">
+    <section className="py-16 md:py-24 bg-background">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-8">
         {/* Header Section */}
         <div className="flex flex-col mb-12">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-foreground tracking-tight">
             Bukti Nyata Keunggulan Akademik & Inovasi
           </h2>
-          <p className="mt-2 text-slate-600 max-w-lg">
+          <p className="mt-2 text-muted max-w-lg">
             Prestasi mahasiswa Teknik Informatika UMC di berbagai tingkat.
           </p>
         </div>
@@ -133,13 +133,13 @@ export const Achievement: React.FC<AchievementProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
             <div className="flex flex-wrap items-center gap-2">
               {categories.map((cat) => (
-                    <button
+                <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     selectedCategory === cat
-                      ? "bg-primary text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      ? "bg-primary/90 text-white"
+                      : "bg-surface text-muted hover:bg-slate-200"
                   }`}
                 >
                   {cat}
@@ -151,13 +151,13 @@ export const Achievement: React.FC<AchievementProps> = ({
 
         {/* Achievement Grid */}
         {displayAchievements.length === 0 ? (
-          <div className="text-center py-20 bg-slate-50 rounded-2xl border border-slate-100">
-            <h3 className="text-sm font-bold text-slate-900">
+          <div className="text-center py-20 bg-surface rounded-2xl border border-slate-100">
+            <h3 className="text-sm font-bold text-foreground">
               Prestasi tidak ditemukan
             </h3>
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {displayAchievements.map((item) => (
               <div
                 key={item.id}
@@ -176,13 +176,13 @@ export const Achievement: React.FC<AchievementProps> = ({
                 <div className="relative z-10 p-6 text-white flex flex-col">
                   <div className="mb-3">
                     <span
-                        className={`inline-block px-3 py-1 rounded text-[10px] font-bold uppercase tracking-wider ${
-                          item.category === "Internasional"
-                            ? "bg-secondary"
-                            : item.category === "Nasional"
-                              ? "bg-primary"
-                              : "bg-accent"
-                        }`}
+                      className={`inline-block px-3 py-1 rounded text-[10px] font-bold uppercase tracking-wider ${
+                        item.category === "Internasional"
+                          ? "bg-secondary"
+                          : item.category === "Nasional"
+                            ? "bg-primary/90"
+                            : "bg-accent"
+                      }`}
                     >
                       {item.level}
                     </span>
@@ -202,9 +202,9 @@ export const Achievement: React.FC<AchievementProps> = ({
         {/* Preview mode button */}
         {previewMode && setActiveTab && (
           <div className="mt-12 text-center">
-              <button
+            <button
               onClick={() => setActiveTab("mahasiswa")}
-              className="px-6 py-3 rounded-lg bg-primary text-white text-sm font-bold hover:bg-primary-light transition"
+              className="px-6 py-3 rounded-lg bg-primary/90 text-white text-sm font-bold hover:bg-primary-light transition cursor-pointer"
             >
               Lihat Selengkapnya
             </button>
@@ -216,3 +216,4 @@ export const Achievement: React.FC<AchievementProps> = ({
 };
 
 export default Achievement;
+
