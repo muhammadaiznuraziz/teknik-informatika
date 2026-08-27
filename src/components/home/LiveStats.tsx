@@ -1,12 +1,6 @@
 "use client";
 import React from "react";
-import {
-  Users,
-  GraduationCap,
-  Building2,
-  Briefcase,
-  AlertCircle,
-} from "lucide-react";
+import { Users, GraduationCap, Briefcase, AlertCircle } from "lucide-react";
 import { useSupabaseFetch } from "../../hooks/useSupabaseFetch";
 import { useCountUp } from "../../hooks/useCountUp";
 import { MetricItem } from "../../types";
@@ -20,17 +14,17 @@ const MetricCard: React.FC<MetricCardProps> = ({ item, icon: Icon }) => {
   const animatedValue = useCountUp(item.metric_value, 1500);
 
   return (
-    <div className="group relative p-6 sm:p-7 rounded-3xl bg-background border border-primary/20 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between h-full overflow-hidden hover:border-primary/40">
-      {/* 1. Layer Background */}
+    <div className="group relative p-6 sm:p-7 rounded-3xl bg-background  shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between h-full overflow-hidden hover:border-primary/50">
+      {/* 1. Layer Background Watermark Icon dengan Aksen Primary */}
       <div className="absolute right-3 bottom-3 w-32 h-32 sm:w-36 sm:h-36 text-primary/[0.08] pointer-events-none select-none z-0 transition-transform duration-500 group-hover:scale-110 flex items-center justify-center">
         <Icon className="w-full h-full stroke-[1]" />
       </div>
 
-      {/* 2. Layer Atas */}
+      {/* 2. Layer Atas Konten Metrik */}
       <div className="relative z-20 flex flex-col justify-between h-full">
         <div className="mt-2 sm:mt-3">
           <div className="flex items-baseline font-mono tracking-tight text-foreground">
-            <span className="text-5xl sm:text-6xl font-black leading-none text-primary/90">
+            <span className="text-4xl sm:text-5xl lg:text-6xl font-black leading-none text-primary/90">
               {animatedValue.toLocaleString("id-ID")}
             </span>
             {item.unit && (
@@ -39,7 +33,7 @@ const MetricCard: React.FC<MetricCardProps> = ({ item, icon: Icon }) => {
               </span>
             )}
           </div>
-          <h3 className="mt-2 text-sm sm:text-base font-bold text-foreground tracking-wide">
+          <h3 className="mt-3 text-sm sm:text-base font-bold text-foreground tracking-wide font-display">
             {item.metric_name}
           </h3>
         </div>
@@ -49,14 +43,14 @@ const MetricCard: React.FC<MetricCardProps> = ({ item, icon: Icon }) => {
 };
 
 const MetricSkeleton: React.FC = () => (
-  <div className="p-6 sm:p-7 rounded-3xl bg-background/80 backdrop-blur-xl border border-red-500/10 animate-pulse flex flex-col justify-between h-48 relative overflow-hidden">
-    <div className="absolute right-3 bottom-3 w-32 h-32 text-slate-200 pointer-events-none select-none z-0 flex items-center justify-center">
+  <div className="p-6 sm:p-7 rounded-3xl bg-background backdrop-blur-xl border border-background animate-pulse flex flex-col justify-between h-44 sm:h-48 relative overflow-hidden">
+    <div className="absolute right-3 bottom-3 w-32 h-32 text-muted/20 pointer-events-none select-none z-0 flex items-center justify-center">
       <AlertCircle className="w-full h-full stroke-[1]" />
     </div>
     <div className="relative z-20 mt-2">
-      <div className="space-y-2.5">
-        <div className="w-28 h-8 rounded bg-slate-200" />
-        <div className="w-36 h-4 rounded bg-slate-200" />
+      <div className="space-y-3">
+        <div className="w-28 h-8 rounded-xl bg-surface" />
+        <div className="w-36 h-4 rounded-xl bg-surface" />
       </div>
     </div>
   </div>
@@ -79,11 +73,12 @@ export const LiveStats: React.FC = () => {
   };
 
   return (
-    <section className="py-12 sm:py-16 bg-gradient-to-b from-[#fefcfa] to-white border-border transition-colors duration-300 font-sans relative overflow-hidden">
-      <div className="container-custom relative z-10">
+    <section className="py-16 sm:py-20 md:py-24 bg-surface transition-colors duration-300 relative overflow-hidden">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {error && (
-          <div className="mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 flex items-center gap-3 text-red-700 text-sm shadow-xs">
+          <div className="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center gap-3 text-red-600 text-sm shadow-sm">
             <AlertCircle className="w-6 h-6 shrink-0" />
+            <span>Gagal memuat data metrik terbaru.</span>
           </div>
         )}
 

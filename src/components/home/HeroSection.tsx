@@ -1,44 +1,15 @@
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { TabType } from "../../types";
 
-const HERO_SLIDES = [
-  {
-    id: 1,
-    image:
-      "https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1600&auto=format&fit=crop",
-  },
-  {
-    id: 2,
-    image:
-      "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1600&auto=format&fit=crop",
-  },
-  {
-    id: 3,
-    image:
-      "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1600&auto=format&fit=crop",
-  },
-  {
-    id: 4,
-    image:
-      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1600&auto=format&fit=crop",
-  },
-];
-
-const slideVariants = {
-  enter: (direction: number) => ({
-    x: direction > 0 ? "100%" : "-100%",
-    opacity: 0,
-  }),
-  center: {
-    x: 0,
-    opacity: 1,
-  },
-  exit: (direction: number) => ({
-    x: direction < 0 ? "100%" : "-100%",
-    opacity: 0,
-  }),
+const HERO_DATA = {
+  image:
+    "https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1600&auto=format&fit=crop",
+  subtitle: "Program Studi S1 Teknik Informatika UMC",
+  titleText: "Unggul, Berkarakter, & Berdaya Saing Global",
+  description:
+    "Mencetak lulusan profesional di bidang software engineering, artificial intelligence, dan cyber security yang siap menghadapi tantangan industri digital masa kini.",
 };
 
 interface HeroSectionProps {
@@ -46,72 +17,87 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ setActiveTab }) => {
-  const [[currentSlide, direction], setSlideState] = useState<[number, number]>(
-    [0, 0],
-  );
+  const [displayedTitle, setDisplayedTitle] = useState("");
+  const [isTypingComplete, setIsTypingComplete] = useState(false);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      paginate(1);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, [currentSlide]);
+    let i = 0;
+    const fullText = HERO_DATA.titleText;
+    setDisplayedTitle("");
+    setIsTypingComplete(false);
 
-  const paginate = (newDirection: number) => {
-    setSlideState(([prevPage]) => {
-      let nextPage = prevPage + newDirection;
-      if (nextPage >= HERO_SLIDES.length) nextPage = 0;
-      if (nextPage < 0) nextPage = HERO_SLIDES.length - 1;
-      return [nextPage, newDirection];
-    });
-  };
+    const typingInterval = setInterval(() => {
+      if (i < fullText.length) {
+        setDisplayedTitle((prev) => prev + fullText.charAt(i));
+        i++;
+      } else {
+        clearInterval(typingInterval);
+        setIsTypingComplete(true);
+      }
+    }, 45); // Kecepatan ketikan presisi
 
-  const goToSlide = (index: number) => {
-    const dir = index > currentSlide ? 1 : -1;
-    setSlideState([index, dir]);
-  };
+    return () => clearInterval(typingInterval);
+  }, []);
 
   return (
-    <section className="relative w-full overflow-hidden pt-20 sm:pt-24">
-      {/* Background Carousel Full Bleed */}
+    <section className="relative w-full min-h-[85vh] lg:min-h-[90vh] flex items-center overflow-hidden bg-slate-950 pt-24 pb-16">
+      {/* Background Image with Dark Overlay */}
       <div className="absolute inset-0 w-full h-full">
-        <AnimatePresence initial={false} custom={direction}>
-          <motion.img
-            key={HERO_SLIDES[currentSlide].id}
-            src={HERO_SLIDES[currentSlide].image}
-            alt={`Slide Banner ${HERO_SLIDES[currentSlide].id}`}
-            custom={direction}
-            variants={slideVariants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={{
-              x: { type: "spring", stiffness: 300, damping: 30 },
-              opacity: { duration: 0.3 },
-            }}
-            className="absolute inset-0 w-full h-full object-cover select-none filter brightness-50 contrast-110"
-          />
-        </AnimatePresence>
-        {/* Overlay: transparan di atas → amber di bawah */}
+        <img
+          src={HERO_DATA.image}
+          alt="Hero Background"
+          className="absolute inset-0 w-full h-full object-cover select-none filter brightness-[0.4] contrast-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-slate-950/40" />
       </div>
 
       {/* Content Container */}
-      <div className="container-custom relative z-10 py-20 sm:py-28 md:py-36 text-center lg:text-left flex flex-col items-center lg:items-start">
-        {/* Carousel Pagination Dots */}
-        <div className="mt-16 flex items-center space-x-2 bg-slate-950/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 shadow-xl">
-          {HERO_SLIDES.map((_, idx) => (
-            <button
-              key={idx}
-              onClick={() => goToSlide(idx)}
-              className={`h-2.5 rounded-full transition-all cursor-pointer ${
-                idx === currentSlide
-                  ? "w-8 bg-primary/90"
-                  : "w-2.5 bg-background/40 hover:bg-background"
-              }`}
-              aria-label={`Go to slide ${idx + 1}`}
-            />
-          ))}
-        </div>
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center lg:items-start text-center lg:text-left">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          className="max-w-3xl flex flex-col items-center lg:items-start gap-4"
+        >
+          {/* Badge Highlight */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/20 border border-primary/30 text-primary-foreground backdrop-blur-md">
+            <span className="text-xs font-bold tracking-wide uppercase text-white/90">
+              {HERO_DATA.subtitle}
+            </span>
+          </div>
+
+          {/* Main Heading with Typing Effect */}
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15] font-display min-h-[3.5rem] sm:min-h-[4.5rem] lg:min-h-[7rem]">
+            {displayedTitle}
+            {!isTypingComplete && (
+              <span className="inline-block w-1.5 h-7 sm:h-10 lg:h-12 bg-primary ml-1.5 animate-pulse align-middle" />
+            )}
+          </h1>
+
+          {/* Description */}
+          <p className="text-sm sm:text-base lg:text-lg text-slate-300 max-w-2xl font-normal leading-relaxed">
+            {HERO_DATA.description}
+          </p>
+
+          {/* CTA Buttons */}
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+            <a
+              href="https://pmb.umc.ac.id/signup"
+              className="bg-primary hover:bg-primary/90 text-white font-bold text-sm px-7 py-3.5 rounded-full shadow-lg shadow-primary/25 transition-all flex items-center gap-2 group cursor-pointer"
+            >
+              <span>Daftar Sekarang</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </a>
+            {setActiveTab && (
+              <button
+                onClick={() => setActiveTab("profil")}
+                className="bg-white/10 hover:bg-white/20 text-white font-semibold text-sm px-6 py-3.5 rounded-full backdrop-blur-md border border-white/15 transition-all cursor-pointer"
+              >
+                Jelajahi Profil Prodi
+              </button>
+            )}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

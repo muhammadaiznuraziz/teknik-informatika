@@ -1,5 +1,6 @@
+"use client";
 import React, { useState } from "react";
-import { Award, Medal, Globe, ArrowUpRight, Search, X } from "lucide-react";
+import { X, Award, ExternalLink } from "lucide-react";
 import { TabType } from "../../types";
 
 interface AchievementItem {
@@ -23,7 +24,10 @@ export const Achievement: React.FC<AchievementProps> = ({
   setActiveTab,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>("Semua");
-  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [searchQuery] = useState<string>("");
+  // State untuk mengontrol modal detail prestasi
+  const [activeModalItem, setActiveModalItem] =
+    useState<AchievementItem | null>(null);
 
   const achievements: AchievementItem[] = [
     {
@@ -34,7 +38,7 @@ export const Achievement: React.FC<AchievementProps> = ({
       level: "Nasional",
       year: "2025",
       description:
-        "Mengembangkan sistem AI pintar untuk deteksi dini bencana alam berbasis citra satelit.",
+        "Mengembangkan sistem AI pintar untuk deteksi dini bencana alam berbasis citra satelit dengan akurasi tinggi.",
       image:
         "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80",
     },
@@ -46,7 +50,7 @@ export const Achievement: React.FC<AchievementProps> = ({
       level: "Internasional",
       year: "2025",
       description:
-        "Membangun platform e-commerce hijau yang berfokus pada efisiensi jejak karbon digital.",
+        "Membangun platform e-commerce hijau yang berfokus pada efisiensi jejak karbon digital bagi pelaku UMKM global.",
       image:
         "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80",
     },
@@ -58,7 +62,7 @@ export const Achievement: React.FC<AchievementProps> = ({
       level: "Nasional",
       year: "2024",
       description:
-        "Inovasi aplikasi pendidikan inklusif bagi penyandang disabilitas rungu.",
+        "Inovasi aplikasi pendidikan inklusif berbasis kecerdasan buatan bagi penyandang disabilitas rungu.",
       image:
         "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80",
     },
@@ -70,7 +74,7 @@ export const Achievement: React.FC<AchievementProps> = ({
       level: "Nasional",
       year: "2024",
       description:
-        "Perancangan robot otonom pembersih sampah permukaan air sungai otomatis.",
+        "Perancangan robot otonom berbasis IoT untuk pembersihan sampah permukaan air sungai secara otomatis.",
       image:
         "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80",
     },
@@ -82,7 +86,7 @@ export const Achievement: React.FC<AchievementProps> = ({
       level: "Internasional",
       year: "2024",
       description:
-        "Riset mendalam mengenai keamanan siber pada arsitektur cloud computing modern.",
+        "Riset mendalam mengenai keamanan siber dan mitigasi ancaman pada arsitektur cloud computing modern.",
       image:
         "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=800&q=80",
     },
@@ -94,7 +98,7 @@ export const Achievement: React.FC<AchievementProps> = ({
       level: "Regional",
       year: "2024",
       description:
-        "Redesign aplikasi layanan publik daerah untuk meningkatkan kemudahan akses warga.",
+        "Redesign total aplikasi layanan publik daerah untuk meningkatkan kemudahan akses informasi warga.",
       image:
         "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=80",
     },
@@ -116,43 +120,42 @@ export const Achievement: React.FC<AchievementProps> = ({
   const categories = ["Semua", "Internasional", "Nasional", "Regional"];
 
   return (
-    <section className="py-16 md:py-24 bg-background">
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-8">
+    <section className="py-16 md:py-24 bg-surface transition-colors duration-300 relative">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Section */}
-        <div className="flex flex-col mb-12">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-foreground tracking-tight">
+        <div className="flex flex-col mb-10 sm:mb-12">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-foreground tracking-tight font-display">
             Bukti Nyata Keunggulan Akademik & Inovasi
           </h2>
-          <p className="mt-2 text-muted max-w-lg">
-            Prestasi mahasiswa Teknik Informatika UMC di berbagai tingkat.
+          <p className="mt-2 text-sm sm:text-base text-muted max-w-2xl font-display">
+            Prestasi membanggakan mahasiswa Teknik Informatika UMC di berbagai
+            tingkat kompetisi.
           </p>
         </div>
 
         {/* Filter Controls */}
         {!previewMode && (
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
-            <div className="flex flex-wrap items-center gap-2">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                    selectedCategory === cat
-                      ? "bg-primary/90 text-white"
-                      : "bg-surface text-muted hover:bg-slate-200"
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
+          <div className="flex flex-wrap items-center gap-2 mb-8 sm:mb-10">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                  selectedCategory === cat
+                    ? "bg-primary/90 text-white shadow-md shadow-primary/20"
+                    : "bg-background text-muted hover:text-foreground border border-border"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
           </div>
         )}
 
         {/* Achievement Grid */}
         {displayAchievements.length === 0 ? (
-          <div className="text-center py-20 bg-surface rounded-2xl border border-slate-100">
-            <h3 className="text-sm font-bold text-foreground">
+          <div className="text-center py-20 bg-background rounded-3xl border border-border">
+            <h3 className="text-sm font-bold text-foreground font-display">
               Prestasi tidak ditemukan
             </h3>
           </div>
@@ -161,36 +164,38 @@ export const Achievement: React.FC<AchievementProps> = ({
             {displayAchievements.map((item) => (
               <div
                 key={item.id}
-                className="relative rounded-2xl overflow-hidden h-[320px] sm:h-[400px] flex flex-col justify-end cursor-pointer group"
+                onClick={() => setActiveModalItem(item)} // Membuka modal saat kartu diklik
+                className="relative rounded-3xl overflow-hidden min-h-[350px] sm:min-h-[400px] flex flex-col justify-end cursor-pointer group shadow-lg border border-border/40 transition-all hover:scale-[1.01]"
               >
                 {/* Background Image */}
                 <img
                   src={item.image}
                   alt={item.title}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
-                {/* Solid Overlay */}
-                <div className="absolute inset-0 bg-slate-900/70" />
+
+                {/* Clean Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-slate-950/20" />
 
                 {/* Content */}
-                <div className="relative z-10 p-6 text-white flex flex-col">
+                <div className="relative z-10 p-6 sm:p-7 flex flex-col">
                   <div className="mb-3">
                     <span
-                      className={`inline-block px-3 py-1 rounded text-[10px] font-bold uppercase tracking-wider ${
+                      className={`inline-block px-3 py-1 rounded-lg text-[10px] sm:text-xs font-bold uppercase tracking-wider ${
                         item.category === "Internasional"
-                          ? "bg-secondary"
+                          ? "bg-secondary text-slate-950"
                           : item.category === "Nasional"
-                            ? "bg-primary/90"
-                            : "bg-accent"
+                            ? "bg-primary/90 text-white"
+                            : "bg-accent text-slate-950"
                       }`}
                     >
-                      {item.level}
+                      {item.level} • {item.year}
                     </span>
                   </div>
-                  <h3 className="text-base sm:text-lg font-bold leading-snug mb-1">
+                  <h3 className="text-base sm:text-lg font-bold leading-snug mb-1 text-white font-display">
                     {item.title}
                   </h3>
-                  <p className="text-xs font-medium text-white/90">
+                  <p className="text-xs sm:text-sm font-medium text-slate-300 font-display">
                     {item.studentName}
                   </p>
                 </div>
@@ -204,16 +209,71 @@ export const Achievement: React.FC<AchievementProps> = ({
           <div className="mt-12 text-center">
             <button
               onClick={() => setActiveTab("mahasiswa")}
-              className="px-6 py-3 rounded-lg bg-primary/90 text-white text-sm font-bold hover:bg-primary-light transition cursor-pointer"
+              className="px-7 py-3.5 rounded-full bg-primary/90 text-white text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary transition-all cursor-pointer"
             >
               Lihat Selengkapnya
             </button>
           </div>
         )}
       </div>
+
+      {/* MODAL POPUP DETAIL PRESTASI */}
+      {activeModalItem && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
+          <div
+            className="relative w-full max-w-2xl bg-background border border-border rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header Image */}
+            <div className="relative h-56 sm:h-64 w-full">
+              <img
+                src={activeModalItem.image}
+                alt={activeModalItem.title}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent" />
+
+              {/* Close Button */}
+              <button
+                onClick={() => setActiveModalItem(null)}
+                className="absolute top-4 right-4 p-2 rounded-full bg-slate-950/60 text-white hover:bg-slate-950 transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              {/* Badge on Image */}
+              <div className="absolute bottom-4 left-6">
+                <span className="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-primary/90 text-white shadow-md">
+                  {activeModalItem.category} • {activeModalItem.year}
+                </span>
+              </div>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-6 sm:p-8 overflow-y-auto space-y-4">
+              <div>
+                <h3 className="text-xl sm:text-2xl font-extrabold text-foreground font-display">
+                  {activeModalItem.title}
+                </h3>
+                <p className="mt-1.5 text-sm font-semibold text-primary">
+                  {activeModalItem.studentName}
+                </p>
+              </div>
+
+              <div className="border-t border-border pt-4">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-muted mb-2">
+                  Deskripsi Prestasi
+                </h4>
+                <p className="text-sm text-foreground/90 leading-relaxed font-display">
+                  {activeModalItem.description}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
 
 export default Achievement;
-

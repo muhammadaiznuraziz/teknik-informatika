@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import HoverRevealCards, { CardItem } from "../ui/cards";
-import { Image as ImageIcon } from "lucide-react";
 import { TabType } from "../../types";
 import GalleryModal from "./GalleryModal";
 
@@ -65,14 +64,18 @@ export const Gallery: React.FC<GalleryProps> = ({ setActiveTab }) => {
   const [selectedItem, setSelectedItem] = useState<CardItem | null>(null);
 
   return (
-    <section className="py-16 md:py-24 bg-gradient-to-b from-white to-gray-50">
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-8">
+    <section className="py-16 md:py-24 bg-surface transition-colors duration-300 relative">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Gallery */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#111111] tracking-tight">
+        <div className="text-center max-w-2xl mx-auto space-y-3 mb-10 sm:mb-14">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-foreground tracking-tight font-display">
             Eksplorasi Lingkungan &{" "}
-            <span className="text-primary/90">Aktivitas Kampus</span>
+            <span className="text-primary">Aktivitas Kampus</span>
           </h2>
+          <p className="text-xs sm:text-sm text-muted font-display">
+            Dokumentasi langsung fasilitas penunjang serta dinamika kegiatan
+            akademik mahasiswa Teknik Informatika UMC.
+          </p>
         </div>
 
         {/* Hover Reveal Cards Component Integration */}
@@ -84,8 +87,8 @@ export const Gallery: React.FC<GalleryProps> = ({ setActiveTab }) => {
         {setActiveTab && (
           <div className="mt-12 text-center">
             <button
-              onClick={() => setActiveTab("mahasiswa")}
-              className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-background border border-border text-sm font-bold text-foreground hover:border-primary transition-all duration-300 shadow-xs hover:shadow-md cursor-pointer active:scale-98"
+              onClick={() => setActiveTab("galeri")}
+              className="px-7 py-3.5 rounded-full bg-primary/90 text-white text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary transition-all cursor-pointer inline-flex items-center gap-2 group"
             >
               <span>Lihat Selengkapnya</span>
               <span className="transition-transform duration-300 group-hover:translate-x-1">
