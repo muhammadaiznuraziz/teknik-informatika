@@ -113,35 +113,116 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
         </div>
       </header>
 
-      {/* Overlay Menu Drawer */}
+      {/* Overlay Menu Drawer PRO Level */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed inset-0 top-[93px] z-[98] bg-background/98 backdrop-blur-2xl overflow-y-auto px-5 py-6 flex flex-col gap-6"
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-x-0 top-[93px] h-[calc(100dvh-93px)] z-[98] bg-background/98 backdrop-blur-2xl flex flex-col justify-between overflow-y-auto px-4 py-6 font-display border-t border-border/40 shadow-2xl"
           >
-            {items.map((cat, idx) => (
-              <div key={idx} className="flex flex-col gap-1.5">
-                <h3 className="text-[11px] font-extrabold uppercase text-primary tracking-wider font-display px-2">
-                  {cat.label}
-                </h3>
-                <div className="flex flex-col gap-0.5">
-                  {cat.links.map((link, i) => (
-                    <button
-                      key={i}
-                      onClick={() => handleItemClick(link.tab, link.sectionId)}
-                      className="text-left px-3 py-2.5 rounded-xl text-sm font-medium text-foreground hover:text-primary hover:bg-surface flex items-center justify-between transition-all cursor-pointer font-display"
-                    >
-                      <span>{link.label}</span>
-                      <ChevronRight className="w-4 h-4 text-muted shrink-0" />
-                    </button>
-                  ))}
+            {/* Category Groups as Modern Cards */}
+            <div className="flex flex-col gap-5">
+              {items.map((cat, idx) => (
+                <div
+                  key={idx}
+                  className="bg-surface/60 border border-border/60 rounded-2xl p-3.5 shadow-2xs"
+                >
+                  {/* Category Header */}
+                  <div className="flex items-center gap-2 mb-2 px-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                    <h3 className="text-[11px] font-extrabold uppercase text-primary tracking-widest">
+                      {cat.label}
+                    </h3>
+                  </div>
+
+                  {/* Link List */}
+                  <div className="flex flex-col gap-1">
+                    {cat.links.map((link, i) => (
+                      <button
+                        key={i}
+                        onClick={() =>
+                          handleItemClick(link.tab, link.sectionId)
+                        }
+                        className="w-full text-left px-3 py-3 rounded-xl text-sm font-semibold text-foreground hover:text-primary hover:bg-background/80 active:bg-background flex items-center justify-between transition-all cursor-pointer group"
+                      >
+                        <span className="group-hover:translate-x-0.5 transition-transform">
+                          {link.label}
+                        </span>
+                        <div className="w-6 h-6 rounded-lg bg-background/60 border border-border/40 flex items-center justify-center text-muted group-hover:text-primary group-hover:border-primary/30 transition-colors">
+                          <ChevronRight className="w-3.5 h-3.5" />
+                        </div>
+                      </button>
+                    ))}
+                  </div>
                 </div>
+              ))}
+            </div>
+
+            {/* Drawer Bottom CTA & Portal Links Section */}
+            <div className="mt-8 pt-5 border-t border-border/60 flex flex-col gap-4">
+              {/* Main CTA Button */}
+              <a
+                href="https://pmb.umc.ac.id/signup"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3.5 rounded-xl bg-primary text-white font-extrabold text-sm text-center shadow-lg shadow-primary/20 hover:bg-primary-light active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+              >
+                <span>Daftar Mahasiswa Baru</span>
+                <span className="text-xs">→</span>
+              </a>
+
+              {/* Portal Akademik Quick Links */}
+              <div className="bg-surface/80 border border-border/60 rounded-xl p-3">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-muted mb-2 px-1">
+                  Portal Kampus & Layanan
+                </p>
+                <nav className="grid grid-cols-2 gap-2 text-xs font-semibold font-display">
+                  <a
+                    href="https://umc.ac.id/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-lg bg-background border border-border/40 text-foreground hover:text-primary hover:border-primary/30 transition-colors flex items-center justify-between"
+                  >
+                    <span className="truncate">UMC Utama</span>
+                    <span className="text-[10px] text-muted">↗</span>
+                  </a>
+                  <a
+                    href="https://ft.umc.ac.id/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-lg bg-background border border-border/40 text-foreground hover:text-primary hover:border-primary/30 transition-colors flex items-center justify-between"
+                  >
+                    <span className="truncate">Fakultas Teknik</span>
+                    <span className="text-[10px] text-muted">↗</span>
+                  </a>
+                  <a
+                    href="https://umcirebon.perpustakaan.co.id/view/home.ks"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-lg bg-background border border-border/40 text-foreground hover:text-primary hover:border-primary/30 transition-colors flex items-center justify-between"
+                  >
+                    <span className="truncate">Perpustakaan</span>
+                    <span className="text-[10px] text-muted">↗</span>
+                  </a>
+                  <a
+                    href="https://simaku.umc.ac.id/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-lg bg-background border border-border/40 text-foreground hover:text-primary hover:border-primary/30 transition-colors flex items-center justify-between"
+                  >
+                    <span className="truncate">SIMAKU</span>
+                    <span className="text-[10px] text-muted">↗</span>
+                  </a>
+                </nav>
               </div>
-            ))}
+
+              <p className="text-[11px] text-center text-muted font-medium pt-1">
+                Program Studi S1 Teknik Informatika UM Cirebon
+              </p>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

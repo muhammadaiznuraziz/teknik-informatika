@@ -1,12 +1,13 @@
+"use client";
+
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { TabType } from "../../types";
 
 const HERO_DATA = {
   image:
     "https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1600&auto=format&fit=crop",
-  subtitle: "Program Studi S1 Teknik Informatika UMC",
   titleText: "Unggul, Berkarakter, & Berdaya Saing Global",
   description:
     "Mencetak lulusan profesional di bidang software engineering, artificial intelligence, dan cyber security yang siap menghadapi tantangan industri digital masa kini.",
@@ -40,15 +41,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setActiveTab }) => {
   }, []);
 
   return (
-    <section className="relative w-full min-h-[85vh] lg:min-h-[90vh] flex items-center overflow-hidden bg-slate-950 pt-24 pb-16">
+    <section className="relative w-full min-h-[85vh] lg:min-h-[90vh] flex items-center overflow-hidden bg-slate-950 pt-32 sm:pt-40 lg:pt-48 pb-20 sm:pb-24">
       {/* Background Image with Dark Overlay */}
       <div className="absolute inset-0 w-full h-full">
         <img
           src={HERO_DATA.image}
           alt="Hero Background"
-          className="absolute inset-0 w-full h-full object-cover select-none filter brightness-[0.4] contrast-105"
+          className="absolute inset-0 w-full h-full object-cover select-none filter brightness-[0.35] contrast-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-slate-950/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-transparent to-transparent" />
       </div>
 
       {/* Content Container */}
@@ -57,15 +58,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setActiveTab }) => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: "easeOut" }}
-          className="max-w-3xl flex flex-col items-center lg:items-start gap-4"
+          className="max-w-3xl flex flex-col items-center lg:items-start gap-5"
         >
-          {/* Badge Highlight */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/20 border border-primary/30 text-primary-foreground backdrop-blur-md">
-            <span className="text-xs font-bold tracking-wide uppercase text-white/90">
-              {HERO_DATA.subtitle}
-            </span>
-          </div>
-
           {/* Main Heading with Typing Effect */}
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15] font-display min-h-[3.5rem] sm:min-h-[4.5rem] lg:min-h-[7rem]">
             {displayedTitle}
@@ -75,15 +69,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setActiveTab }) => {
           </h1>
 
           {/* Description */}
-          <p className="text-sm sm:text-base lg:text-lg text-slate-300 max-w-2xl font-normal leading-relaxed">
+          <p className="text-sm sm:text-base lg:text-lg text-slate-300 max-w-2xl font-normal leading-relaxed font-display">
             {HERO_DATA.description}
           </p>
 
           {/* CTA Buttons */}
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4 ">
             <a
               href="https://pmb.umc.ac.id/signup"
-              className="bg-primary hover:bg-primary/90 text-white font-bold text-sm px-7 py-3.5 rounded-full shadow-lg shadow-primary/25 transition-all flex items-center gap-2 group cursor-pointer"
+              className="bg-primary hover:bg-primary/90 text-white font-bold text-sm px-7 py-3.5 rounded-full shadow-lg shadow-primary/25 transition-all flex items-center gap-2 group cursor-pointer font-display border-t border-background"
             >
               <span>Daftar Sekarang</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -91,7 +85,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setActiveTab }) => {
             {setActiveTab && (
               <button
                 onClick={() => setActiveTab("profil")}
-                className="bg-white/10 hover:bg-white/20 text-white font-semibold text-sm px-6 py-3.5 rounded-full backdrop-blur-md border border-white/15 transition-all cursor-pointer"
+                className="bg-white/10 hover:bg-white/20 text-white font-semibold text-sm px-6 py-3.5 rounded-full backdrop-blur-md border border-background transition-all cursor-pointer font-display"
               >
                 Jelajahi Profil Prodi
               </button>
@@ -102,3 +96,5 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setActiveTab }) => {
     </section>
   );
 };
+
+export default HeroSection;

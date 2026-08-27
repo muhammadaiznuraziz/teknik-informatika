@@ -50,7 +50,8 @@ export default function App() {
                 <HeroSection setActiveTab={setActiveTab} />
                 <AboutProdiSection setActiveTab={setActiveTab} />
                 <WhyInformatics setActiveTab={setActiveTab} />
-                <LiveStats />
+                <LiveStats setActiveTab={setActiveTab} />
+                <Fasilitas setActiveTab={setActiveTab} />
                 <FokusPembelajaran setActiveTab={setActiveTab} />
                 <FAQ setActiveTab={setActiveTab} />
                 <CTA setActiveTab={setActiveTab} />
