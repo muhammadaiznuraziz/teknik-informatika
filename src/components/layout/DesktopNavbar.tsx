@@ -126,7 +126,7 @@ export const DesktopNavbar: React.FC<DesktopNavbarProps> = ({
                 (e.target as HTMLElement).style.display = "none";
               }}
             />
-            <div className="h-6 md:h-8 w-[3px] md:w-[5px] bg-black"></div>
+            <div className="h-8 md:h-9 w-[2px] md:w-[2px] bg-black"></div>
             <h1 className="w-auto font-extrabold text-foreground text-xs md:text-sm lg:text-base tracking-tight font-display leading-tight">
               Teknik Informatika
             </h1>
