@@ -61,9 +61,6 @@ export const FokusPembelajaran: React.FC<FokusPembelajaranProps> = () => {
           transition={{ duration: 0.5 }}
           className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 text-xs font-bold uppercase tracking-wider">
-            <span>Jalur Peminatan Keahlian</span>
-          </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-foreground tracking-tight font-display">
             Fokus <span className="text-primary">Pembelajaran</span>
           </h2>

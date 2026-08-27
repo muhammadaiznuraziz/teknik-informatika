@@ -128,7 +128,7 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
               {items.map((cat, idx) => (
                 <div
                   key={idx}
-                  className="bg-surface/60 border border-border/60 rounded-2xl p-3.5 shadow-2xs"
+                  className="bg-surface/60 border border-primary rounded-2xl p-3.5 shadow-2xs"
                 >
                   {/* Category Header */}
                   <div className="flex items-center gap-2 mb-2 px-2">
@@ -163,20 +163,9 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
 
             {/* Drawer Bottom CTA & Portal Links Section */}
             <div className="mt-8 pt-5 border-t border-border/60 flex flex-col gap-4">
-              {/* Main CTA Button */}
-              <a
-                href="https://pmb.umc.ac.id/signup"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-3.5 rounded-xl bg-primary text-white font-extrabold text-sm text-center shadow-lg shadow-primary/20 hover:bg-primary-light active:scale-[0.98] transition-all flex items-center justify-center gap-2"
-              >
-                <span>Daftar Mahasiswa Baru</span>
-                <span className="text-xs">→</span>
-              </a>
-
               {/* Portal Akademik Quick Links */}
-              <div className="bg-surface/80 border border-border/60 rounded-xl p-3">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-muted mb-2 px-1">
+              <div className="bg-surface/80 border border-primary rounded-xl p-3">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-primary mb-2 px-1">
                   Portal Kampus & Layanan
                 </p>
                 <nav className="grid grid-cols-2 gap-2 text-xs font-semibold font-display">
@@ -184,7 +173,7 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
                     href="https://umc.ac.id/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 rounded-lg bg-background border border-border/40 text-foreground hover:text-primary hover:border-primary/30 transition-colors flex items-center justify-between"
+                    className="p-3 rounded-xl bg-primary border border-3x1 text-background   transition-colors flex items-center justify-between"
                   >
                     <span className="truncate">UMC Utama</span>
                     <span className="text-[10px] text-muted">↗</span>
@@ -193,7 +182,7 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
                     href="https://ft.umc.ac.id/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 rounded-lg bg-background border border-border/40 text-foreground hover:text-primary hover:border-primary/30 transition-colors flex items-center justify-between"
+                    className="p-3 rounded-xl bg-primary border border-3x1 text-background   transition-colors flex items-center justify-between"
                   >
                     <span className="truncate">Fakultas Teknik</span>
                     <span className="text-[10px] text-muted">↗</span>
@@ -202,7 +191,7 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
                     href="https://umcirebon.perpustakaan.co.id/view/home.ks"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 rounded-lg bg-background border border-border/40 text-foreground hover:text-primary hover:border-primary/30 transition-colors flex items-center justify-between"
+                    className="p-3 rounded-xl bg-primary border border-3x1 text-background   transition-colors flex items-center justify-between"
                   >
                     <span className="truncate">Perpustakaan</span>
                     <span className="text-[10px] text-muted">↗</span>
@@ -211,7 +200,7 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
                     href="https://simaku.umc.ac.id/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 rounded-lg bg-background border border-border/40 text-foreground hover:text-primary hover:border-primary/30 transition-colors flex items-center justify-between"
+                    className="p-3 rounded-xl bg-primary border border-3x1 text-background   transition-colors flex items-center justify-between"
                   >
                     <span className="truncate">SIMAKU</span>
                     <span className="text-[10px] text-muted">↗</span>

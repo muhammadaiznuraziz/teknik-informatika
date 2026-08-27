@@ -49,7 +49,7 @@ export const AboutProdiSection: React.FC<AboutProdiSectionProps> = ({
             variants={itemVariants}
             className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-foreground font-display"
           >
-            tentang<span className="text-primary">.</span>
+            Tentang<span className="text-primary">.</span>
           </motion.h2>
 
           {/* Deskripsi Rata Tengah */}
