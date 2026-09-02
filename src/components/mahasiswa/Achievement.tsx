@@ -1,13 +1,17 @@
 "use client";
+
 import React, { useState } from "react";
-import { X, Award, ExternalLink } from "lucide-react";
+import { motion } from "motion/react";
+import { X, Award } from "lucide-react";
 import { TabType } from "../../types";
+import { useLanguage } from "../../context/LanguageContext";
+import { fadeUp, fadeUpSm, staggerContainer, VIEWPORT_ONCE } from "../../lib/motion";
 
 interface AchievementItem {
   id: string;
   title: string;
   studentName: string;
-  category: "Internasional" | "Nasional" | "Regional";
+  category: string;
   level: string;
   year: string;
   description: string;
@@ -23,9 +27,9 @@ export const Achievement: React.FC<AchievementProps> = ({
   previewMode = false,
   setActiveTab,
 }) => {
+  const { t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<string>("Semua");
   const [searchQuery] = useState<string>("");
-  // State untuk mengontrol modal detail prestasi
   const [activeModalItem, setActiveModalItem] =
     useState<AchievementItem | null>(null);
 
@@ -104,6 +108,14 @@ export const Achievement: React.FC<AchievementProps> = ({
     },
   ];
 
+  // Category keys mapping for filter
+  const categoryValues = {
+    Semua: t("prestasi.catAll"),
+    Internasional: t("prestasi.catInt"),
+    Nasional: t("prestasi.catNas"),
+    Regional: t("prestasi.catReg"),
+  };
+
   const filteredAchievements = achievements.filter((item) => {
     const matchesCategory =
       selectedCategory === "Semua" || item.category === selectedCategory;
@@ -117,26 +129,31 @@ export const Achievement: React.FC<AchievementProps> = ({
     ? filteredAchievements.slice(0, 4)
     : filteredAchievements;
 
-  const categories = ["Semua", "Internasional", "Nasional", "Regional"];
+  const categoryKeys = ["Semua", "Internasional", "Nasional", "Regional"];
 
   return (
     <section className="py-16 md:py-24 bg-surface transition-colors duration-300 relative">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Section */}
-        <div className="flex flex-col mb-10 sm:mb-12">
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_ONCE}
+          className="flex flex-col mb-10 sm:mb-12"
+        >
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-foreground tracking-tight font-display">
-            Bukti Nyata Keunggulan Akademik & Inovasi
+            {t("prestasi.title")}
           </h2>
           <p className="mt-2 text-sm sm:text-base text-muted max-w-2xl font-display">
-            Prestasi membanggakan mahasiswa Teknik Informatika UMC di berbagai
-            tingkat kompetisi.
+            {t("prestasi.subtitle")}
           </p>
-        </div>
+        </motion.div>
 
         {/* Filter Controls */}
         {!previewMode && (
           <div className="flex flex-wrap items-center gap-2 mb-8 sm:mb-10">
-            {categories.map((cat) => (
+            {categoryKeys.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
@@ -146,7 +163,7 @@ export const Achievement: React.FC<AchievementProps> = ({
                     : "bg-background text-muted hover:text-foreground border border-border"
                 }`}
               >
-                {cat}
+                {categoryValues[cat as keyof typeof categoryValues]}
               </button>
             ))}
           </div>
@@ -156,16 +173,24 @@ export const Achievement: React.FC<AchievementProps> = ({
         {displayAchievements.length === 0 ? (
           <div className="text-center py-20 bg-background rounded-3xl border border-border">
             <h3 className="text-sm font-bold text-foreground font-display">
-              Prestasi tidak ditemukan
+              {t("prestasi.empty")}
             </h3>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_ONCE}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
             {displayAchievements.map((item) => (
-              <div
+              <motion.div
                 key={item.id}
-                onClick={() => setActiveModalItem(item)} // Membuka modal saat kartu diklik
-                className="relative rounded-3xl overflow-hidden min-h-[350px] sm:min-h-[400px] flex flex-col justify-end cursor-pointer group shadow-lg border border-border/40 transition-all hover:scale-[1.01]"
+                variants={fadeUpSm}
+                whileHover={{ y: -6, scale: 1.01, transition: { duration: 0.22, ease: [0.25, 1, 0.5, 1] } }}
+                onClick={() => setActiveModalItem(item)}
+                className="relative rounded-3xl overflow-hidden min-h-[350px] sm:min-h-[400px] flex flex-col justify-end cursor-pointer group shadow-lg border border-border/40 transition-shadow"
               >
                 {/* Background Image */}
                 <img
@@ -199,9 +224,9 @@ export const Achievement: React.FC<AchievementProps> = ({
                     {item.studentName}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         )}
 
         {/* Preview mode button */}
@@ -211,7 +236,7 @@ export const Achievement: React.FC<AchievementProps> = ({
               onClick={() => setActiveTab("mahasiswa")}
               className="px-7 py-3.5 rounded-full bg-primary/90 text-white text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary transition-all cursor-pointer"
             >
-              Lihat Selengkapnya
+              {t("prestasi.btnMore")}
             </button>
           </div>
         )}
@@ -262,7 +287,7 @@ export const Achievement: React.FC<AchievementProps> = ({
 
               <div className="border-t border-border pt-4">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-muted mb-2">
-                  Deskripsi Prestasi
+                  {t("prestasi.modalDesc")}
                 </h4>
                 <p className="text-sm text-foreground/90 leading-relaxed font-display">
                   {activeModalItem.description}

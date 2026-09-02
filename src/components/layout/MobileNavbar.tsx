@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { Search, Menu, X, ChevronRight } from "lucide-react";
 import { TabType } from "../../types";
 import { CardNavItem } from "./types";
+import { useLanguage } from "../../context/LanguageContext";
 
 interface MobileNavbarProps {
   items: CardNavItem[];
@@ -19,6 +20,7 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const { language, setLanguage, t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -49,9 +51,10 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
             : "bg-background/80 backdrop-blur-sm border-b border-border/20"
         }`}
       >
-        {/* Top Mini Bar */}
+        {/* Top Mini Bar (Red Top Bar) */}
         <div className="bg-primary text-white text-[11px] px-4 py-1.5 flex items-center justify-between font-semibold">
-          <div className="flex items-center gap-2 font-display">
+          {/* Sisi Kiri: Top Bar Navigation Links */}
+          <div className="flex items-center gap-2 font-display overflow-x-auto no-scrollbar whitespace-nowrap">
             <a href="https://umc.ac.id/" className="hover:underline opacity-90">
               UMC
             </a>
@@ -60,47 +63,71 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
               href="https://ft.umc.ac.id/"
               className="hover:underline opacity-90"
             >
-              Fakultas Teknik
+              {t("navbar.faculty")}
             </a>
           </div>
-          <div className="flex items-center gap-2">
+
+          {/* Sisi Kanan: Pilihan Bahasa */}
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
-              onClick={onOpenSearch}
-              className="p-1 hover:bg-white/20 rounded cursor-pointer transition-colors"
-              aria-label="Open Search"
+              onClick={() => setLanguage("id")}
+              className={`px-1.5 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer ${
+                language === "id"
+                  ? "bg-white text-primary shadow-xs"
+                  : "text-white/80 hover:text-white"
+              }`}
             >
-              <Search className="w-3.5 h-3.5" />
+              🇮🇩 ID
+            </button>
+            <span className="opacity-40 text-[10px]">|</span>
+            <button
+              onClick={() => setLanguage("en")}
+              className={`px-1.5 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer ${
+                language === "en"
+                  ? "bg-white text-primary shadow-xs"
+                  : "text-white/80 hover:text-white"
+              }`}
+            >
+              🇬🇧 EN
             </button>
           </div>
         </div>
 
-        {/* Main Nav Bar */}
+        {/* Main Nav Bar (Bottom Navbar) */}
         <div className="px-4 h-[64px] flex items-center justify-between">
+          {/* Logo UMC di Kiri */}
           <div
-            className="flex items-center gap-2.5 cursor-pointer overflow-hidden"
+            className="flex items-center cursor-pointer overflow-hidden"
             onClick={() => handleItemClick("home")}
           >
             <img
-              src="/images/logo.png"
-              alt="Logo"
-              className="h-8 w-auto flex-shrink-0"
+              src="/images/logo-header-TI-UMC-final.svg"
+              alt="Logo Teknik Informatika UMC"
+              className="h-10 sm:h-11 w-auto max-h-[48px] object-contain flex-shrink-0"
+              onError={(e) => {
+                (e.target as HTMLElement).style.display = "none";
+              }}
             />
-            <div className="h-7 w-[2px] bg-foreground flex-shrink-0"></div>
-            <h1 className="font-extrabold text-foreground text-xs sm:text-sm tracking-tight leading-tight truncate font-display">
-              Teknik Informatika
-            </h1>
           </div>
 
-          <div className="flex items-center gap-2.5 flex-shrink-0">
+          {/* Search, Tombol Daftar, dan Hamburger Toggle di Kanan */}
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <button
+              onClick={onOpenSearch}
+              className="p-2 text-foreground hover:bg-surface rounded-xl transition cursor-pointer border border-transparent hover:border-border/40"
+              aria-label="Open Search"
+            >
+              <Search className="w-4 h-4" />
+            </button>
             <a
               href="https://pmb.umc.ac.id/signup"
-              className="bg-primary text-white text-xs font-bold px-3.5 py-1.5 rounded-full hover:bg-primary-light transition-colors"
+              className="bg-primary text-white text-xs font-bold px-3 py-1.5 rounded-full hover:bg-primary-light transition-colors"
             >
-              Daftar
+              {t("navbar.register")}
             </a>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 text-foreground hover:bg-surface rounded-xl transition cursor-pointer"
+              className="p-1.5 text-foreground hover:bg-surface rounded-xl transition cursor-pointer"
               aria-label="Toggle Menu"
             >
               {isOpen ? (
@@ -163,10 +190,41 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
 
             {/* Drawer Bottom CTA & Portal Links Section */}
             <div className="mt-8 pt-5 border-t border-border/60 flex flex-col gap-4">
+              {/* Language Selector for Mobile */}
+              <div className="bg-surface/80 border border-primary/30 rounded-xl p-3 flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-primary px-1">
+                  {language === "id" ? "Pilih Bahasa" : "Choose Language"}
+                </span>
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => setLanguage("id")}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                      language === "id"
+                        ? "bg-primary text-white shadow-sm"
+                        : "bg-background text-muted hover:text-foreground border border-border"
+                    }`}
+                  >
+                    <span>🇮🇩</span>
+                    <span>ID</span>
+                  </button>
+                  <button
+                    onClick={() => setLanguage("en")}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                      language === "en"
+                        ? "bg-primary text-white shadow-sm"
+                        : "bg-background text-muted hover:text-foreground border border-border"
+                    }`}
+                  >
+                    <span>🇬🇧</span>
+                    <span>EN</span>
+                  </button>
+                </div>
+              </div>
+
               {/* Portal Akademik Quick Links */}
               <div className="bg-surface/80 border border-primary rounded-xl p-3">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-primary mb-2 px-1">
-                  Portal Kampus & Layanan
+                  {t("navbar.portalLinks")}
                 </p>
                 <nav className="grid grid-cols-2 gap-2 text-xs font-semibold font-display">
                   <a
@@ -175,7 +233,7 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
                     rel="noopener noreferrer"
                     className="p-3 rounded-xl bg-primary border border-3x1 text-background   transition-colors flex items-center justify-between"
                   >
-                    <span className="truncate">UMC Utama</span>
+                    <span className="truncate">{t("navbar.umcMain")}</span>
                     <span className="text-[10px] text-muted">↗</span>
                   </a>
                   <a
@@ -184,7 +242,7 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
                     rel="noopener noreferrer"
                     className="p-3 rounded-xl bg-primary border border-3x1 text-background   transition-colors flex items-center justify-between"
                   >
-                    <span className="truncate">Fakultas Teknik</span>
+                    <span className="truncate">{t("navbar.faculty")}</span>
                     <span className="text-[10px] text-muted">↗</span>
                   </a>
                   <a
@@ -193,7 +251,7 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
                     rel="noopener noreferrer"
                     className="p-3 rounded-xl bg-primary border border-3x1 text-background   transition-colors flex items-center justify-between"
                   >
-                    <span className="truncate">Perpustakaan</span>
+                    <span className="truncate">{t("navbar.library")}</span>
                     <span className="text-[10px] text-muted">↗</span>
                   </a>
                   <a
@@ -202,14 +260,23 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
                     rel="noopener noreferrer"
                     className="p-3 rounded-xl bg-primary border border-3x1 text-background   transition-colors flex items-center justify-between"
                   >
-                    <span className="truncate">SIMAKU</span>
+                    <span className="truncate">{t("navbar.simaku")}</span>
+                    <span className="text-[10px] text-muted">↗</span>
+                  </a>
+                  <a
+                    href="https://sso.umc.ac.id/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-3 rounded-xl bg-primary border border-3x1 text-background   transition-colors flex items-center justify-between"
+                  >
+                    <span className="truncate">{t("navbar.loginSso")}</span>
                     <span className="text-[10px] text-muted">↗</span>
                   </a>
                 </nav>
               </div>
 
               <p className="text-[11px] text-center text-muted font-medium pt-1">
-                Program Studi S1 Teknik Informatika UM Cirebon
+                {t("navbar.prodiFooter")}
               </p>
             </div>
           </motion.div>

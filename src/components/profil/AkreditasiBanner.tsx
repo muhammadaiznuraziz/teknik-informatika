@@ -1,9 +1,11 @@
 "use client";
 import React, { useState } from "react";
 import { Award, Download, X, ZoomIn } from "lucide-react";
+import { useLanguage } from "../../context/LanguageContext";
 
 export const AkreditasiBanner: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const { t } = useLanguage();
 
   return (
     <section
@@ -21,9 +23,9 @@ export const AkreditasiBanner: React.FC = () => {
 
               <div className="space-y-3">
                 <h3 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight font-display">
-                  TERAKREDITASI{" "}
+                  {t("akreditasi.title")}{" "}
                   <span className="text-amber-300">
-                    &quot;BAIK SEKALI&quot;
+                    &quot;{t("akreditasi.badge")}&quot;
                   </span>
                 </h3>
 
@@ -32,7 +34,7 @@ export const AkreditasiBanner: React.FC = () => {
                     No: 166/SK/LAM-INFOKOM/Ak/S/XII/2023
                   </span>
                   <span className="flex items-center gap-1.5 text-white/80">
-                    Berlaku hingga Desember 2028
+                    {t("akreditasi.validity")}
                   </span>
                 </div>
               </div>
@@ -52,7 +54,7 @@ export const AkreditasiBanner: React.FC = () => {
                 <div className="absolute inset-0 bg-slate-950/60 flex items-end justify-center p-2.5">
                   <span className="text-[11px] font-bold text-white bg-primary/90 px-3 py-1 rounded-lg border border-white/30 shadow-md backdrop-blur-md flex items-center gap-1.5 transition-colors">
                     <ZoomIn className="w-3.5 h-3.5 text-amber-300" />
-                    Preview
+                    {t("akreditasi.previewBtn")}
                   </span>
                 </div>
               </div>
@@ -73,7 +75,7 @@ export const AkreditasiBanner: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="text-xs sm:text-sm font-extrabold text-white tracking-wide">
-                    Sertifikat Akreditasi LAM-INFOKOM
+                    {t("akreditasi.modalTitle")}
                   </h4>
                   <p className="text-[11px] text-primary font-mono mt-0.5">
                     SK No: 166/SK/LAM-INFOKOM/Ak/S/XII/2023
@@ -100,14 +102,14 @@ export const AkreditasiBanner: React.FC = () => {
             {/* Modal Footer Actions */}
             <div className="flex items-center justify-between pt-3 border-t border-slate-800">
               <span className="text-[11px] text-slate-400 flex items-center gap-1.5">
-                Dokumen Resmi & Tervalidasi
+                {t("akreditasi.modalFooter")}
               </span>
               <div className="flex items-center gap-2.5">
                 <button
                   onClick={() => setIsModalOpen(false)}
                   className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs transition-colors cursor-pointer border border-slate-700"
                 >
-                  Tutup
+                  {t("akreditasi.modalClose")}
                 </button>
                 <a
                   href="/images/sertifikat.jpg"
@@ -117,7 +119,7 @@ export const AkreditasiBanner: React.FC = () => {
                   className="px-4 py-2 rounded-xl bg-primary/90 hover:bg-primary text-white font-extrabold text-xs flex items-center gap-1.5 transition-all shadow-md shadow-primary/20"
                 >
                   <Download className="w-3.5 h-3.5 stroke-[2.5]" />
-                  <span>Unduh File</span>
+                  <span>{t("akreditasi.modalDownload")}</span>
                 </a>
               </div>
             </div>

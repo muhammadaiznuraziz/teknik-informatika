@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, ExternalLink, Github, UserCheck, Code2, Tag } from 'lucide-react';
+import { X, Github, UserCheck } from 'lucide-react';
 import { StudentProject } from '../../types';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface ProjectModalProps {
   project: StudentProject | null;
@@ -10,6 +11,7 @@ interface ProjectModalProps {
 }
 
 export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onClose }) => {
+  const { t } = useLanguage();
   if (!project) return null;
 
   return (
@@ -54,7 +56,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
 
               {/* Description */}
               <div className="prose prose-sm prose-slate max-w-none">
-                <h4 className="text-xs font-bold uppercase text-muted mb-2">Deskripsi Proyek</h4>
+                <h4 className="text-xs font-bold uppercase text-muted mb-2">{t("proyek.modalTitle")}</h4>
                 <p className="text-muted leading-relaxed">
                   {project.description}
                 </p>
@@ -63,7 +65,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
               {/* Tech Stack Tags */}
               {project.tags && project.tags.length > 0 && (
                 <div>
-                  <h4 className="text-xs font-bold uppercase text-muted mb-3">Teknologi</h4>
+                  <h4 className="text-xs font-bold uppercase text-muted mb-3">{t("proyek.modalTech")}</h4>
                   <div className="flex flex-wrap gap-2">
                     {project.tags.map((tag, idx) => (
                       <span
@@ -103,7 +105,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
                     rel="noopener noreferrer"
                     className="px-5 py-2.5 rounded-lg bg-primary/90 text-white font-semibold text-xs hover:bg-primary/80 transition"
                   >
-                    Lihat Demo
+                    {t("proyek.modalDemo")}
                   </a>
                 )}
               </div>
@@ -116,5 +118,3 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
 };
 
 export default ProjectModal;
-
-

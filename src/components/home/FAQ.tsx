@@ -2,8 +2,9 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Plus, Minus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { TabType } from "../../types";
+import { useLanguage } from "../../context/LanguageContext";
 
 interface FAQItem {
   id: string;
@@ -18,35 +19,32 @@ interface FAQProps {
 
 export const FAQ: React.FC<FAQProps> = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const { t } = useLanguage();
 
   const faqItems: FAQItem[] = [
     {
       id: "01",
       number: "01",
-      question: "APA ITU TEKNIK INFORMATIKA?",
-      answer:
-        "Teknik Informatika merupakan bidang ilmu yang mempelajari teknologi, pemrograman, sistem, data, dan pengembangan solusi digital guna merancang sistem komputasi yang efisien, handal, dan relevan dengan kebutuhan transformasi industri global.",
+      question: t("faq.q1"),
+      answer: t("faq.a1"),
     },
     {
       id: "02",
       number: "02",
-      question: "APA YANG DIPELAJARI DI TEKNIK INFORMATIKA?",
-      answer:
-        "Mahasiswa akan mendalami arsitektur perangkat lunak, pengembangan aplikasi web & mobile, kecerdasan buatan (AI), analisis data besar (Big Data), keamanan siber, serta manajemen infrastruktur jaringan komputer berbasis standar industri modern.",
+      question: t("faq.q2"),
+      answer: t("faq.a2"),
     },
     {
       id: "03",
       number: "03",
-      question: "APAKAH HARUS JAGO CODING?",
-      answer:
-        "Tidak wajib mahir coding sejak awal. Kurikulum dirancang secara bertahap mulai dari tingkat dasar hingga mahir, didampingi oleh dosen dan instruktur berpengalaman yang membimbing penguasaan logika pemrograman dari nol.",
+      question: t("faq.q3"),
+      answer: t("faq.a3"),
     },
     {
       id: "04",
       number: "04",
-      question: "BAGAIMANA PROSPEK KARIER LULUSAN?",
-      answer:
-        "Lulusan memiliki peluang karir yang sangat luas sebagai Software Engineer, Full-Stack Developer, AI Practitioner, Cyber Security Analyst, Cloud Engineer, hingga technopreneur di berbagai perusahaan teknologi nasional dan multinasional.",
+      question: t("faq.q4"),
+      answer: t("faq.a4"),
     },
   ];
 
@@ -62,10 +60,10 @@ export const FAQ: React.FC<FAQProps> = () => {
           className="mb-16 md:mb-24"
         >
           <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-primary tracking-tight font-display flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-4">
-            <span>FAQ</span>
+            <span>{t("faq.title")}</span>
             <span className="hidden lg:inline text-primary/40">—</span>
             <span className="bg-primary text-white px-4 py-2 border-2 border-primary rounded-2xl text-xl sm:text-2xl md:text-3xl font-bold tracking-normal shadow-lg font-display">
-              Pertanyaan yang Sering Diajukan
+              {t("faq.subtitle")}
             </span>
           </h2>
         </motion.div>

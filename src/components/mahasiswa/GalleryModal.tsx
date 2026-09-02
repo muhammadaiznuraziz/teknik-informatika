@@ -10,6 +10,7 @@ import {
   Image as ImageIcon,
 } from "lucide-react";
 import { CardItem } from "../ui/cards";
+import { useLanguage } from "../../context/LanguageContext";
 
 interface GalleryModalProps {
   item: CardItem | null;
@@ -22,6 +23,7 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({
   isOpen,
   onClose,
 }) => {
+  const { t } = useLanguage();
   if (!item) return null;
 
   return (
@@ -70,7 +72,7 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({
                   </span>
                   <span className="text-xs text-muted flex items-center space-x-1">
                     <Calendar className="w-3.5 h-3.5 text-primary" />
-                    <span>Dokumentasi Resmi 2025/2026</span>
+                    <span>{t("galeri.modalDate")}</span>
                   </span>
                 </div>
 
@@ -82,7 +84,7 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface border border-border text-xs font-bold text-foreground hover:bg-border/50 transition-all cursor-pointer shadow-sm"
                   >
                     <Download className="w-3.5 h-3.5 text-primary" />
-                    <span>Unduh Foto</span>
+                    <span>{t("galeri.modalDownload")}</span>
                   </a>
                 </div>
               </div>
@@ -92,10 +94,7 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({
                   {item.title}
                 </h2>
                 <p className="mt-2 text-xs sm:text-sm text-muted leading-relaxed max-w-3xl">
-                  Dokumentasi kegiatan dan fasilitas unggulan Program Studi S1
-                  Teknik Informatika UM Cirebon. Menunjukkan komitmen dalam
-                  penyediaan lingkungan pembelajaran modern, riset mutakhir,
-                  serta inkubator karya mahasiswa.
+                  {t("galeri.modalDesc")}
                 </p>
               </div>
 
@@ -103,7 +102,7 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({
                 <span className="flex items-center space-x-1.5">
                   <MapPin className="w-3.5 h-3.5 text-primary shrink-0" />
                   <span>
-                    Kampus Utama UM Cirebon • Gedung Fakultas Ilmu Komputer
+                    {t("galeri.modalLocation")}
                   </span>
                 </span>
                 <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-surface border border-border">

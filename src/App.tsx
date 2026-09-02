@@ -27,13 +27,16 @@ import { TabType } from "./types";
 import { Achievement } from "./components/mahasiswa/Achievement";
 import Gallery from "./components/mahasiswa/Gallery";
 
+import { LanguageProvider } from "./context/LanguageContext";
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabType>("home");
 
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] font-sans antialiased selection:bg-amber-400 selection:text-slate-950 transition-colors duration-200">
-      {/* Navigation Bar */}
-      <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
+    <LanguageProvider>
+      <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] font-sans antialiased selection:bg-amber-400 selection:text-slate-950 transition-colors duration-200">
+        {/* Navigation Bar */}
+        <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
 
       {/* Tab Content Views with World-Class Motion Transition */}
       <main className="overflow-hidden">
@@ -50,7 +53,7 @@ export default function App() {
                 <HeroSection setActiveTab={setActiveTab} />
                 <AboutProdiSection setActiveTab={setActiveTab} />
                 <WhyInformatics setActiveTab={setActiveTab} />
-                <LiveStats setActiveTab={setActiveTab} />
+                <LiveStats />
                 <Fasilitas setActiveTab={setActiveTab} />
                 <FokusPembelajaran setActiveTab={setActiveTab} />
                 <FAQ setActiveTab={setActiveTab} />
@@ -83,5 +86,6 @@ export default function App() {
       {/* Footer */}
       <Footer setActiveTab={setActiveTab} />
     </div>
+    </LanguageProvider>
   );
 }

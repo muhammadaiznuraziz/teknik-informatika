@@ -3,8 +3,10 @@ import React from "react";
 import { motion } from "framer-motion";
 import { useSupabaseFetch } from "../../hooks/useSupabaseFetch";
 import { MBKMPartner } from "../../types";
+import { useLanguage } from "../../context/LanguageContext";
 
 export const MBKMHub: React.FC = () => {
+  const { t } = useLanguage();
   const {
     data: partners = [],
     loading,
@@ -20,14 +22,14 @@ export const MBKMHub: React.FC = () => {
         {/* Header Section */}
         <div className="text-center max-w-2xl mx-auto mb-12 px-4">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
-            Mitra dan Kerjasama Strategis
+            {t("mbkm.title")}
           </h2>
         </div>
 
         {/* Error State Handler */}
         {error && (
           <div className="mb-8 p-4 text-center rounded-2xl bg-red-50 border border-red-200 text-primary/90 text-xs font-semibold">
-            Gagal memuat data mitra strategis.
+            {t("mbkm.error")}
           </div>
         )}
 
@@ -62,7 +64,7 @@ export const MBKMHub: React.FC = () => {
           </motion.div>
         ) : (
           <div className="text-center text-slate-400 text-sm">
-            Belum ada data mitra aktif yang tercatat.
+            {t("mbkm.empty")}
           </div>
         )}
       </div>

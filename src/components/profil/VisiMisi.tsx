@@ -7,35 +7,38 @@ import {
   Target,
   Layers,
 } from "lucide-react";
+import { useLanguage } from "../../context/LanguageContext";
 
 export const VisiMisi: React.FC = () => {
+  const { t } = useLanguage();
+
   const misiItems = [
     {
-      title: "Integrasi Nilai Islami",
-      desc: "Menanamkan nilai-nilai Islam kepada seluruh civitas akademika Program Studi S1 Teknik Informatika secara komprehensif.",
+      title: t("visimisi.misi1Title"),
+      desc: t("visimisi.misi1Desc"),
     },
     {
-      title: "Pendidikan Berbasis Kompetensi",
-      desc: "Terselenggaranya pendidikan dan pengajaran yang berorientasi pada kompetensi bidang rekayasa teknologi yang sesuai dengan perkembangan kebutuhan dunia usaha dan industri.",
+      title: t("visimisi.misi2Title"),
+      desc: t("visimisi.misi2Desc"),
     },
     {
-      title: "Riset & Kolaborasi Strategis",
-      desc: "Terselenggaranya kegiatan penelitian dalam bidang rekayasa teknologi melalui kerjasama dengan pihak industri dan instansi pemerintahan baik dalam maupun luar negeri.",
+      title: t("visimisi.misi3Title"),
+      desc: t("visimisi.misi3Desc"),
     },
   ];
 
   const valuePillars = [
     {
-      title: "Islami",
-      desc: "Berlandaskan nilai-nilai keislaman dalam setiap aspek pengembangan ilmu komputer.",
+      title: t("visimisi.pilar1Title"),
+      desc: t("visimisi.pilar1Desc"),
     },
     {
-      title: "Unggul",
-      desc: "Kompeten, berdaya saing tinggi, dan adaptif terhadap rekayasa teknologi modern.",
+      title: t("visimisi.pilar2Title"),
+      desc: t("visimisi.pilar2Desc"),
     },
     {
-      title: "Mandiri",
-      desc: "Siap berwirausaha, problem-solver handal, dan profesional di industri digital.",
+      title: t("visimisi.pilar3Title"),
+      desc: t("visimisi.pilar3Desc"),
     },
   ];
 
@@ -48,15 +51,14 @@ export const VisiMisi: React.FC = () => {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight font-display">
-            Visi, Misi & Nilai Utama
+            {t("visimisi.title")}
           </h2>
           <p className="mt-3 text-sm sm:text-base text-muted max-w-xl mx-auto leading-relaxed font-display">
-            Komitmen mutlak kami dalam melahirkan lulusan unggul yang berakhlak
-            mulia dan siap memimpin transformasi teknologi.
+            {t("visimisi.subtitle")}
           </p>
         </div>
 
-        {/* Visi Banner Card (Desain Solid Clean Tanpa Gradasi) */}
+        {/* Visi Banner Card */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -66,22 +68,10 @@ export const VisiMisi: React.FC = () => {
           <div className="relative z-10 flex flex-col items-start gap-4">
             <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-xl  text-background font-bold text-xs uppercase tracking-wider border border-background">
               <Target className="w-4 h-4" />
-              <span>Visi Program Studi S1 Teknik Informatika</span>
+              <span>{t("visimisi.visiBadge")}</span>
             </div>
             <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold leading-snug sm:leading-relaxed text-background tracking-tight font-display">
-              &ldquo;Menjadi Program Studi yang{" "}
-              <span className="text-background underline decoration-background underline-offset-4">
-                Unggul
-              </span>{" "}
-              dalam mencetak Tenaga terampil yang{" "}
-              <span className="text-background underline decoration-background underline-offset-4">
-                Islami
-              </span>{" "}
-              dan{" "}
-              <span className="text-background underline decoration-background underline-offset-4">
-                Mandiri
-              </span>{" "}
-              di Wilayah Jawa Barat.&rdquo;
+              &ldquo;{t("visimisi.visiText")}&rdquo;
             </h3>
           </div>
         </motion.div>
@@ -100,7 +90,7 @@ export const VisiMisi: React.FC = () => {
                 <div className="p-2 rounded-xl bg-primary/10 text-primary">
                   <Compass className="w-5 h-5" />
                 </div>
-                <span>Misi Pengoperasian Prodi</span>
+                <span>{t("visimisi.misiTitle")}</span>
               </div>
 
               <div className="space-y-4">
@@ -142,7 +132,7 @@ export const VisiMisi: React.FC = () => {
                 <div className="p-2 rounded-xl bg-primary/10 text-primary">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
-                <span>Tiga Pilar Karakter Utama</span>
+                <span>{t("visimisi.pilarTitle")}</span>
               </div>
 
               <div className="space-y-4">
@@ -172,10 +162,7 @@ export const VisiMisi: React.FC = () => {
             {/* Bottom Accent Note */}
             <div className="mt-6 pt-4 border-t border-border flex items-center gap-2 text-xs text-muted font-display">
               <Layers className="w-4 h-4 text-primary shrink-0" />
-              <span>
-                Terintegrasi langsung dalam kurikulum Outcome-Based Education
-                (OBE).
-              </span>
+              <span>{t("visimisi.obeNote")}</span>
             </div>
           </motion.div>
         </div>

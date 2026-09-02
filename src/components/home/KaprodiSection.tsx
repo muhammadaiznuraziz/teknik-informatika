@@ -1,8 +1,11 @@
 import React from "react";
 import { Quote, Award, ExternalLink } from "lucide-react";
 import ProfileCard from "../ui/ProfileCard";
+import { useLanguage } from "../../context/LanguageContext";
 
 export const KaprodiSection: React.FC = () => {
+  const { t } = useLanguage();
+
   return (
     <section id="kaprodi" className="py-12 sm:py-16">
       <div className="container-custom">
@@ -13,10 +16,10 @@ export const KaprodiSection: React.FC = () => {
             <div className="w-full max-w-[320px] sm:max-w-[340px] flex justify-center">
               <ProfileCard
                 name="Supriyono, M.Cs."
-                title="Ketua Program Studi S1 TI"
+                title={t("kaprodi.role")}
                 handle="kaprodi.ti.umc"
-                status="NIDN: 0412088501"
-                contactText="Profil SINTA"
+                status={`${t("kaprodi.nidn")}: 0412088501`}
+                contactText={t("kaprodi.sintaBtn")}
                 avatarUrl="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop"
                 showUserInfo={true}
                 enableTilt={true}
@@ -62,36 +65,17 @@ export const KaprodiSection: React.FC = () => {
           <div className="lg:col-span-7 flex flex-col justify-center">
             <div className="flex items-center space-x-2 text-primary  text-xs font-bold uppercase tracking-wider mb-2">
               <Quote className="w-4 h-4" />
-              <span>Sambutan Ketua Program Studi</span>
+              <span>{t("kaprodi.title")}</span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground  tracking-tight leading-snug">
-              "Membangun Talenta Komputer Berdaya Saing Global yang Berakhlak
-              Mulia"
+              {t("kaprodi.heading")}
             </h2>
 
             <div className="mt-5 space-y-3.5 text-muted  text-xs sm:text-sm leading-relaxed">
-              <p>
-                Assalamu'alaikum Warahmatullahi Wabarakatuh. Selamat datang di
-                portal resmi Program Studi S1 Teknik Informatika Universitas
-                Muhammadiyah Cirebon.
-              </p>
-              <p>
-                Teknologi informasi telah berkembang sangat pesat dan menjadi
-                pilar utama transformasi digital di seluruh sektor industri.
-                Kami menghadirkan kurikulum berbasis Outcome-Based Education
-                (OBE) yang disesuaikan dengan kebutuhan pasar kerja nasional dan
-                internasional.
-              </p>
-              <p>
-                Melalui akreditasi{" "}
-                <strong className="text-foreground  font-bold">
-                  "Baik Sekali"
-                </strong>{" "}
-                dari LAM-INFOKOM, kami memastikan seluruh proses akademik,
-                laboratorium, dan riset diselenggarakan secara profesional
-                dengan memegang teguh nilai-nilai ke-Islaman.
-              </p>
+              <p>{t("kaprodi.p1")}</p>
+              <p>{t("kaprodi.p2")}</p>
+              <p>{t("kaprodi.p3")}</p>
             </div>
           </div>
         </div>
@@ -99,6 +83,3 @@ export const KaprodiSection: React.FC = () => {
     </section>
   );
 };
-
-
-

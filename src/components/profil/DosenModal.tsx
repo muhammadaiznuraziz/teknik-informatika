@@ -9,6 +9,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { ChromaItem } from "../ui/ChromaGrid";
+import { useLanguage } from "../../context/LanguageContext";
 
 interface DosenModalProps {
   dosen: ChromaItem | null;
@@ -22,7 +23,7 @@ const modalContentVariants = {
     opacity: 1,
     scale: 1,
     y: 0,
-    transition: { type: "spring", stiffness: 350, damping: 30 },
+    transition: { type: "spring", stiffness: 350, damping: 30 } as any,
   },
   exit: { opacity: 0, scale: 0.95, y: 15 },
 };
@@ -32,7 +33,7 @@ const sectionVariants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.35, delay: 0.1, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.35, delay: 0.1, ease: [0.16, 1, 0.3, 1] as any },
   },
 };
 
@@ -41,6 +42,7 @@ export const DosenModal: React.FC<DosenModalProps> = ({
   isOpen,
   onClose,
 }) => {
+  const { t } = useLanguage();
   if (!dosen) return null;
 
   return (
@@ -96,7 +98,7 @@ export const DosenModal: React.FC<DosenModalProps> = ({
                   animate="visible"
                 >
                   <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                    Profil Singkat
+                    {t("dosen.modalBio")}
                   </h4>
                   <p className="text-slate-700 leading-relaxed">{dosen.bio}</p>
                 </motion.div>
@@ -115,7 +117,7 @@ export const DosenModal: React.FC<DosenModalProps> = ({
                     </div>
                     <div className="overflow-hidden">
                       <span className="text-[10px] text-slate-400 uppercase font-bold block">
-                        Email Kampus
+                        {t("dosen.modalEmail")}
                       </span>
                       <a
                         href={`mailto:${dosen.email}`}
@@ -137,7 +139,7 @@ export const DosenModal: React.FC<DosenModalProps> = ({
                 >
                   <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center space-x-1.5">
                     <Award className="w-3.5 h-3.5" />
-                    <span>Bidang Keahlian / Research Expertise</span>
+                    <span>{t("dosen.modalExpertise")}</span>
                   </h4>
                   <div className="flex flex-wrap gap-1.5">
                     {dosen.expertise.map((exp, idx) => (
@@ -161,7 +163,7 @@ export const DosenModal: React.FC<DosenModalProps> = ({
                 >
                   <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center space-x-1.5">
                     <GraduationCap className="w-3.5 h-3.5" />
-                    <span>Riwayat Pendidikan</span>
+                    <span>{t("dosen.modalEducation")}</span>
                   </h4>
                   <ul className="space-y-1.5">
                     {dosen.education.map((edu, idx) => (
@@ -186,10 +188,9 @@ export const DosenModal: React.FC<DosenModalProps> = ({
                 >
                   <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center space-x-1.5">
                     <BookOpen className="w-3.5 h-3.5" />
-                    <span>Mata Kuliah Diampu</span>
+                    <span>{t("dosen.modalCourses")}</span>
                   </h4>
                   <div className="flex flex-wrap gap-1.5">
-                    {dosen.courses.php ? null : null}
                     {dosen.courses.map((course, idx) => (
                       <span
                         key={idx}

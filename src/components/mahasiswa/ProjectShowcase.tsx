@@ -6,8 +6,11 @@ import { Code2, Github, UserCheck, Loader2 } from "lucide-react";
 import { useSupabaseFetch } from "../../hooks/useSupabaseFetch";
 import { StudentProject } from "../../types";
 import ProjectModal from "./ProjectModal";
+import { useLanguage } from "../../context/LanguageContext";
+import { fadeUp, staggerContainer, fadeUpSm, VIEWPORT_ONCE } from "../../lib/motion";
 
 export const ProjectShowcase: React.FC = () => {
+  const { t } = useLanguage();
   const { data: projects, loading } =
     useSupabaseFetch<StudentProject>("projects");
   const [selectedCategory] = useState<string>("All");
@@ -27,22 +30,27 @@ export const ProjectShowcase: React.FC = () => {
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header Section */}
-        <div className="flex flex-col mb-10 sm:mb-12">
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_ONCE}
+          className="flex flex-col mb-10 sm:mb-12"
+        >
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-foreground tracking-tight font-display">
-            Student Project <span className="text-primary">Showcase</span>
+            {t("proyek.title")}
           </h2>
           <p className="mt-2 text-xs sm:text-sm md:text-base text-muted max-w-lg font-display leading-relaxed">
-            Kumpulan karya inovatif dan rekayasa teknologi mahasiswa Teknik
-            Informatika UMC.
+            {t("proyek.subtitle")}
           </p>
-        </div>
+        </motion.div>
 
         {/* Loading State */}
         {loading && (
           <div className="flex flex-col items-center justify-center py-24 gap-3">
             <Loader2 className="w-8 h-8 text-primary animate-spin" />
             <p className="text-xs font-semibold text-muted uppercase tracking-widest font-display">
-              Memuat Proyek...
+              {t("proyek.loading")}
             </p>
           </div>
         )}
@@ -52,25 +60,30 @@ export const ProjectShowcase: React.FC = () => {
           <div className="text-center py-20 rounded-3xl bg-surface border border-border">
             <Code2 className="w-12 h-12 text-muted mx-auto mb-3" />
             <h3 className="text-base font-bold text-foreground font-display">
-              Belum ada proyek tersedia
+              {t("proyek.empty")}
             </h3>
           </div>
         )}
 
         {/* Projects Grid */}
         {!loading && filteredProjects.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_ONCE}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((proj) => (
                 <motion.div
                   key={proj.id}
                   layout
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  variants={fadeUpSm}
                   exit={{ opacity: 0, y: 10 }}
-                  transition={{ duration: 0.3 }}
+                  whileHover={{ y: -5, transition: { duration: 0.22, ease: [0.25, 1, 0.5, 1] } }}
                   onClick={() => setSelectedProject(proj)}
-                  className="bg-background rounded-3xl overflow-hidden border border-border/80 hover:border-primary/50 transition-all duration-300 flex flex-col cursor-pointer group shadow-sm hover:shadow-xl"
+                  className="bg-background rounded-3xl overflow-hidden border border-border/80 hover:border-primary/40 transition-shadow duration-300 flex flex-col cursor-pointer group shadow-sm hover:shadow-xl"
                 >
                   {/* Image Header */}
                   <div className="relative h-48 sm:h-52 bg-surface overflow-hidden">
@@ -142,7 +155,7 @@ export const ProjectShowcase: React.FC = () => {
                           onClick={(e) => e.stopPropagation()}
                           className="px-4 py-2 rounded-xl bg-primary/90 text-white font-bold text-xs hover:bg-primary transition-all cursor-pointer shadow-sm"
                         >
-                          Demo
+                          {t("proyek.demoBtn")}
                         </a>
                       )}
                     </div>
@@ -150,7 +163,7 @@ export const ProjectShowcase: React.FC = () => {
                 </motion.div>
               ))}
             </AnimatePresence>
-          </div>
+          </motion.div>
         )}
       </div>
 

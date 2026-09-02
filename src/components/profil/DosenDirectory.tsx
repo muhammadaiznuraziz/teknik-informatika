@@ -3,7 +3,9 @@ import React, { useState, useMemo } from "react";
 import ChromaGrid, { ChromaItem } from "../ui/ChromaGrid";
 import { DOSEN_DATA } from "../../data/dosen.data";
 import DosenModal from "./DosenModal";
+import DosenDetailPage from "./DosenDetailPage";
 import { TabType } from "../../types";
+import { useLanguage } from "../../context/LanguageContext";
 
 interface DosenDirectoryProps {
   previewMode?: boolean;
@@ -16,6 +18,8 @@ export const DosenDirectory: React.FC<DosenDirectoryProps> = ({
 }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedDosen, setSelectedDosen] = useState<ChromaItem | null>(null);
+  const [dosenDetail, setDosenDetail] = useState<ChromaItem | null>(null);
+  const { t } = useLanguage();
 
   const displayData = useMemo(() => {
     let list = DOSEN_DATA;
@@ -42,6 +46,16 @@ export const DosenDirectory: React.FC<DosenDirectoryProps> = ({
     });
   }, [searchTerm, previewMode]);
 
+  // Render detail placeholder page if a dosen was selected for detail
+  if (dosenDetail) {
+    return (
+      <DosenDetailPage
+        dosen={dosenDetail}
+        onBack={() => setDosenDetail(null)}
+      />
+    );
+  }
+
   return (
     <section
       id="dosen"
@@ -52,12 +66,12 @@ export const DosenDirectory: React.FC<DosenDirectoryProps> = ({
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-6">
           <div className="space-y-2">
             <h1 className="text-[40px] font-bold leading-[0.98] tracking-[-0.07em] text-foreground sm:text-[56px] sm:font-extrabold md:text-[72px]">
-              Direktori Dosen
+              {t("dosen.title")}
             </h1>
             <p className="text-sm md:text-base text-muted max-w-md">
-              Dosen Teknik Informatika UMC.
+              {t("dosen.subtitle")}
               <span className="block mt-1 font-semibold text-primary">
-                Klik kartu untuk detail profil.
+                {t("dosen.clickInstruction")}
               </span>
             </p>
           </div>
@@ -65,12 +79,12 @@ export const DosenDirectory: React.FC<DosenDirectoryProps> = ({
           {!previewMode && (
             <div className="relative w-full md:w-96">
               <label htmlFor="search-dosen" className="sr-only">
-                Cari dosen
+                {t("dosen.title")}
               </label>
               <input
                 id="search-dosen"
                 type="text"
-                placeholder="Cari nama, jabatan, NIDN..."
+                placeholder={t("dosen.searchPlaceholder")}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="w-full px-3.5 py-2.5 pl-10 pr-9 text-xs sm:text-sm bg-background border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary text-foreground transition-all shadow-2xs"
@@ -102,19 +116,20 @@ export const DosenDirectory: React.FC<DosenDirectoryProps> = ({
         </div>
       </div>
 
-      {/* Grid Dosen - Menggunakan max-w-7xl mx-auto px-4 sm:px-8 */}
+      {/* Grid Dosen */}
       {displayData.length > 0 ? (
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 mt-6 [&_.grid]:grid-cols-2 sm:[&_.grid]:grid-cols-2 md:[&_.grid]:grid-cols-3 lg:[&_.grid]:grid-cols-4">
           <ChromaGrid
             items={displayData}
             onItemClick={(item) => setSelectedDosen(item)}
+            onDetailClick={(item) => setDosenDetail(item)}
           />
         </div>
       ) : (
         <div className="max-w-7xl mx-auto px-4 sm:px-8 mt-6">
           <div className="text-center py-16 px-4 border border-dashed border-border rounded-2xl bg-background/50">
             <p className="text-sm text-muted">
-              Tidak ditemukan dosen dengan kata kunci{" "}
+              {t("dosen.noDosenFound")}{" "}
               <span className="font-semibold text-slate-700">{searchTerm}</span>
               .
             </p>
@@ -122,7 +137,7 @@ export const DosenDirectory: React.FC<DosenDirectoryProps> = ({
               onClick={() => setSearchTerm("")}
               className="mt-3 text-xs font-semibold text-primary hover:underline cursor-pointer"
             >
-              Reset Pencarian
+              {t("dosen.resetSearch")}
             </button>
           </div>
         </div>
@@ -135,7 +150,7 @@ export const DosenDirectory: React.FC<DosenDirectoryProps> = ({
             onClick={() => setActiveTab("profil")}
             className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-background border border-border text-sm font-bold text-foreground hover:border-primary transition-all duration-300 shadow-xs hover:shadow-md cursor-pointer active:scale-98"
           >
-            <span>Lihat Selengkapnya</span>
+            <span>{t("dosen.btnMore")}</span>
             <span className="transition-transform duration-300 group-hover:translate-x-1">
               →
             </span>

@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Search, ChevronDown } from "lucide-react";
+import { Search, ChevronDown, ChevronRight } from "lucide-react";
+import { useLanguage } from "../../context/LanguageContext";
 
 export type TabType =
   | "home"
@@ -36,6 +37,8 @@ export const DesktopNavbar: React.FC<DesktopNavbarProps> = ({
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<number | null>(null);
+  const { language, setLanguage, t } = useLanguage();
+  const [langDropdownOpen, setLangDropdownOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -62,49 +65,132 @@ export const DesktopNavbar: React.FC<DesktopNavbarProps> = ({
           : "bg-transparent"
       }`}
     >
-      {/* 1. TOP UTILITY BAR (Tier 1) */}
+      {/* 1. TOP UTILITY BAR (Tier 1 - Red Top Bar) */}
       <div className="bg-primary/90 text-white text-xs py-2 border-b border-primary/25">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-end items-center gap-3 md:gap-6 font-semibold">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center font-semibold">
+          {/* Sisi Kiri: Menu Navigasi Utama Top Bar */}
           <nav className="flex items-center gap-3 md:gap-6 text-[11px] md:text-[12px] lg:text-[13px] font-display overflow-x-auto no-scrollbar whitespace-nowrap">
             <a
               href="https://umc.ac.id/"
               className="hover:underline opacity-90 hover:opacity-100 transition text-white"
             >
-              Universitas Muhammadiyah Cirebon
+              {t("navbar.university")}
             </a>
             <a
               href="https://ft.umc.ac.id/"
               className="hover:underline opacity-90 hover:opacity-100 transition text-white"
             >
-              Fakultas Teknik
+              {t("navbar.faculty")}
             </a>
             <a
               href="https://umcirebon.perpustakaan.co.id/view/home.ks"
               className="hover:underline opacity-90 hover:opacity-100 transition text-white"
             >
-              Perpustakaan Digital
+              {t("navbar.library")}
             </a>
             <a
               href="https://simaku.umc.ac.id/"
               className="hover:underline opacity-90 hover:opacity-100 transition text-white"
             >
-              Simaku
+              {t("navbar.simaku")}
+            </a>
+            <a
+              href="https://sso.umc.ac.id/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:underline opacity-90 hover:opacity-100 transition text-white"
+            >
+              {t("navbar.loginSso")}
             </a>
           </nav>
 
-          <div className="flex items-center gap-3 border-l border-white/30 pl-3 md:pl-6 shrink-0">
+          {/* Sisi Kanan: Pilihan Bahasa */}
+          <div
+            className="relative flex items-center shrink-0"
+            onMouseEnter={() => setLangDropdownOpen(true)}
+            onMouseLeave={() => setLangDropdownOpen(false)}
+          >
             <button
-              onClick={onOpenSearch}
-              className="p-1.5 rounded-full hover:bg-white/20 transition cursor-pointer"
-              aria-label="Cari"
+              className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold transition-all cursor-pointer font-display whitespace-nowrap text-white hover:bg-white/15"
+              aria-label="Pilih Bahasa / Change Language"
             >
-              <Search className="w-4 h-4" />
+              <span className="flex items-center gap-1.5">
+                {language === "id" ? (
+                  <>
+                    <span className="text-base leading-none">🇮🇩</span>
+                    <span>ID</span>
+                  </>
+                ) : (
+                  <>
+                    <span className="text-base leading-none">🇬🇧</span>
+                    <span>EN</span>
+                  </>
+                )}
+              </span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  langDropdownOpen ? "rotate-180" : "opacity-80"
+                }`}
+              />
             </button>
+
+            <AnimatePresence>
+              {langDropdownOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: 6, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 4, scale: 0.97 }}
+                  transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] as any }}
+                  className="absolute top-full right-0 w-44 pt-2 z-50"
+                >
+                  <div className="bg-background text-foreground rounded-2xl shadow-2xl shadow-slate-900/10 border border-slate-100 p-2 space-y-1 overflow-hidden ring-1 ring-slate-900/5">
+                    <button
+                      onClick={() => {
+                        setLanguage("id");
+                        setLangDropdownOpen(false);
+                      }}
+                      className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold hover:text-primary hover:bg-primary/5 transition-all duration-200 flex items-center justify-between cursor-pointer font-display ${
+                        language === "id"
+                          ? "text-primary bg-primary/10"
+                          : "text-slate-700"
+                      }`}
+                    >
+                      <span className="flex items-center gap-2">
+                        <span className="text-base leading-none">🇮🇩</span>
+                        <span>🇮🇩 ID</span>
+                      </span>
+                      {language === "id" && (
+                        <span className="text-primary text-xs font-bold">✓</span>
+                      )}
+                    </button>
+                    <button
+                      onClick={() => {
+                        setLanguage("en");
+                        setLangDropdownOpen(false);
+                      }}
+                      className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold hover:text-primary hover:bg-primary/5 transition-all duration-200 flex items-center justify-between cursor-pointer font-display ${
+                        language === "en"
+                          ? "text-primary bg-primary/10"
+                          : "text-slate-700"
+                      }`}
+                    >
+                      <span className="flex items-center gap-2">
+                        <span className="text-base leading-none">🇬🇧</span>
+                        <span>🇬🇧 EN</span>
+                      </span>
+                      {language === "en" && (
+                        <span className="text-primary text-xs font-bold">✓</span>
+                      )}
+                    </button>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
       </div>
 
-      {/* 2. PRIMARY NAVIGATION BAR WITH DROPDOWN (Tier 2) */}
+      {/* 2. PRIMARY NAVIGATION BAR WITH DROPDOWN (Tier 2 - Bottom Navbar) */}
       <nav
         className={`w-full h-[72px] md:h-[80px] lg:h-[89px] border-b transition-colors duration-300 ${
           isScrolled
@@ -113,93 +199,102 @@ export const DesktopNavbar: React.FC<DesktopNavbarProps> = ({
         }`}
       >
         <div className="w-full max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Logo & Identity */}
+          {/* Logo UMC di Kiri */}
           <div
-            className="flex items-center gap-2.5 md:gap-4 cursor-pointer select-none shrink-0"
+            className="flex items-center cursor-pointer select-none shrink-0"
             onClick={() => handleLinkClick("home")}
           >
             <img
-              src="/images/logo.png"
-              alt="Logo Universitas"
-              className="h-10 md:h-12 lg:h-15 w-auto object-contain"
+              src="/images/logo-header-TI-UMC-final.svg"
+              alt="Logo Teknik Informatika UMC"
+              className="h-12 md:h-14 lg:h-16 w-auto max-h-[64px] object-contain transition-all"
               onError={(e) => {
                 (e.target as HTMLElement).style.display = "none";
               }}
             />
-            <div className="h-8 md:h-9 w-[2px] md:w-[2px] bg-black"></div>
-            <h1 className="w-auto font-extrabold text-foreground text-xs md:text-sm lg:text-base tracking-tight font-display leading-tight">
-              Teknik Informatika
-            </h1>
           </div>
 
-          {/* Center Navigation Links (Diaktifkan mulai breakpoint md/iPad) */}
-          <ul className="hidden md:flex items-center gap-0.5 lg:gap-1 h-full">
-            {items.map((item, idx) => (
-              <li
-                key={`${item.label}-${idx}`}
-                className="relative h-full flex items-center"
-                onMouseEnter={() => setActiveDropdown(idx)}
-                onMouseLeave={() => setActiveDropdown(null)}
-              >
-                <button
-                  className={`flex items-center gap-1 md:gap-1.5 px-2.5 md:px-3 lg:px-4 py-2 rounded-lg text-xs md:text-sm font-bold transition-colors cursor-pointer font-display whitespace-nowrap ${
-                    activeDropdown === idx
-                      ? "text-amber-600 bg-amber-50/60"
-                      : "text-slate-800 hover:text-amber-600 hover:bg-surface"
-                  }`}
+          {/* Right Container: Menu Utama di Tengah/Kanan + Search & Tombol Daftar di Kanan */}
+          <div className="hidden md:flex items-center gap-3 lg:gap-6 h-full">
+            {/* Menu Utama Links */}
+            <ul className="flex items-center gap-0.5 lg:gap-1 h-full">
+              {items.map((item, idx) => (
+                <li
+                  key={`${item.label}-${idx}`}
+                  className="relative h-full flex items-center"
+                  onMouseEnter={() => setActiveDropdown(idx)}
+                  onMouseLeave={() => setActiveDropdown(null)}
                 >
-                  <span>{item.label}</span>
-                  <ChevronDown
-                    className={`w-3.5 h-3.5 md:w-4 md:h-4 transition-transform duration-200 ${
+                  <button
+                    className={`flex items-center gap-1.5 px-3 lg:px-4 py-2 rounded-xl text-[16px] md:text-[20px] font-semibold transition-all duration-200 cursor-pointer font-display whitespace-nowrap ${
                       activeDropdown === idx
-                        ? "rotate-180 text-amber-600"
-                        : "text-slate-400"
+                        ? "text-primary bg-primary/10"
+                        : "text-slate-800 hover:text-primary hover:bg-surface"
                     }`}
-                  />
-                </button>
+                  >
+                    <span>{item.label}</span>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 md:w-4 md:h-4 transition-transform duration-200 ${
+                        activeDropdown === idx
+                          ? "rotate-180 text-primary"
+                          : "text-slate-400"
+                      }`}
+                    />
+                  </button>
 
-                {/* Dropdown Flyout Panel */}
-                <AnimatePresence>
-                  {activeDropdown === idx && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute top-[calc(100%-4px)] left-0 w-56 lg:w-64 pt-2 z-50"
-                    >
-                      <div className="bg-background rounded-2xl shadow-xl border border-slate-100 p-2 overflow-hidden ring-1 ring-slate-900/5">
-                        {item.links?.map((lnk, i) => (
-                          <button
-                            key={`${lnk.label}-${i}`}
-                            onClick={() =>
-                              handleLinkClick(lnk.tab, lnk.sectionId)
-                            }
-                            className="w-full text-left px-3.5 lg:px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:text-amber-600 hover:bg-amber-50/85 transition-colors flex items-center justify-between group cursor-pointer font-display"
-                          >
-                            <span>{lnk.label}</span>
-                            <span className="opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all text-amber-600">
-                              →
-                            </span>
-                          </button>
-                        ))}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </li>
-            ))}
+                  {/* Dropdown Floating Card Flyout Panel */}
+                  <AnimatePresence>
+                    {activeDropdown === idx && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 10, scale: 0.97 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 6, scale: 0.97 }}
+                        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] as any }}
+                        className="absolute top-[calc(100%-2px)] left-0 w-64 lg:w-72 pt-2 z-50"
+                      >
+                        <div className="bg-background rounded-2xl shadow-2xl shadow-slate-900/10 border border-slate-100 p-2.5 space-y-1 overflow-hidden ring-1 ring-slate-900/5 backdrop-blur-xl">
+                          {item.links?.map((lnk, i) => (
+                            <button
+                              key={`${lnk.label}-${i}`}
+                              onClick={() =>
+                                handleLinkClick(lnk.tab, lnk.sectionId)
+                              }
+                              className="w-full text-left px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:text-primary hover:bg-primary/5 transition-all duration-200 flex items-center justify-between group cursor-pointer font-display"
+                            >
+                              <span className="group-hover:translate-x-0.5 transition-transform duration-200">
+                                {lnk.label}
+                              </span>
+                              <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-primary group-hover:translate-x-0.5 transition-all duration-200 shrink-0" />
+                            </button>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </li>
+              ))}
+            </ul>
 
-            {/* Tombol Daftar */}
-            <li>
+            {/* Action Group: Search & Tombol Daftar */}
+            <div className="flex items-center gap-2 md:gap-3 border-l border-slate-200/80 pl-3 md:pl-4">
+              {/* Tombol Search */}
+              <button
+                onClick={onOpenSearch}
+                className="p-2 rounded-full hover:bg-surface text-slate-700 hover:text-primary transition cursor-pointer border border-transparent hover:border-slate-200"
+                aria-label="Cari"
+              >
+                <Search className="w-4 h-4 md:w-5 md:h-5" />
+              </button>
+
+              {/* Tombol Daftar */}
               <a
                 href="https://pmb.umc.ac.id/signup"
-                className="ml-2 lg:ml-4 bg-primary text-white font-bold rounded-full px-4 lg:px-5 py-1.5 md:py-2 text-xs md:text-sm hover:bg-primary-light transition-all duration-300 inline-block whitespace-nowrap"
+                className="bg-primary text-white font-bold rounded-full px-4 lg:px-5 py-2 text-xs md:text-sm hover:bg-primary-light transition-all duration-300 inline-block whitespace-nowrap shadow-xs hover:shadow-md"
               >
-                Daftar
+                {t("navbar.register")}
               </a>
-            </li>
-          </ul>
+            </div>
+          </div>
         </div>
       </nav>
     </div>

@@ -10,6 +10,8 @@ export interface ChromaItem {
   avatarUrl: string;
   status?: string;
   sintaUrl?: string;
+  scholarUrl?: string;
+  linkedinUrl?: string;
   iconUrl?: string;
   innerGradient?: string;
   email?: string;
@@ -23,6 +25,7 @@ export interface ChromaGridProps {
   items?: ChromaItem[];
   className?: string;
   onItemClick?: (item: ChromaItem) => void;
+  onDetailClick?: (item: ChromaItem) => void;
   gap?: string;
 }
 
@@ -31,7 +34,7 @@ const cardVariants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] as any },
   },
 };
 
@@ -39,6 +42,7 @@ export const ChromaGrid: React.FC<ChromaGridProps> = ({
   items = [],
   className = "",
   onItemClick,
+  onDetailClick,
 }) => {
   return (
     <div
@@ -59,7 +63,7 @@ export const ChromaGrid: React.FC<ChromaGridProps> = ({
             title={item.title}
             handle={item.handle}
             avatarUrl={item.avatarUrl}
-            contactText="SINTA"
+            contactText="Detail"
             iconUrl={item.iconUrl}
             innerGradient={
               item.innerGradient ||
@@ -69,8 +73,8 @@ export const ChromaGrid: React.FC<ChromaGridProps> = ({
             enableMobileTilt={false}
             onClick={() => onItemClick?.(item)}
             onContactClick={() => {
-              if (item.sintaUrl) {
-                window.open(item.sintaUrl, "_blank", "noopener,noreferrer");
+              if (onDetailClick) {
+                onDetailClick(item);
               }
             }}
           />

@@ -1,9 +1,12 @@
 "use client";
 import React from "react";
+import { motion } from "motion/react";
 import { Users, GraduationCap, Briefcase, AlertCircle } from "lucide-react";
 import { useSupabaseFetch } from "../../hooks/useSupabaseFetch";
 import { useCountUp } from "../../hooks/useCountUp";
 import { MetricItem } from "../../types";
+import { useLanguage } from "../../context/LanguageContext";
+import { fadeUpSm, staggerContainer, VIEWPORT_ONCE } from "../../lib/motion";
 
 interface MetricCardProps {
   item: MetricItem;
@@ -14,7 +17,10 @@ const MetricCard: React.FC<MetricCardProps> = ({ item, icon: Icon }) => {
   const animatedValue = useCountUp(item.metric_value, 1500);
 
   return (
-    <div className="group relative p-6 sm:p-7 rounded-3xl bg-background  shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between h-full overflow-hidden hover:border-primary/50">
+    <motion.div
+      whileHover={{ y: -4, transition: { duration: 0.22, ease: [0.25, 1, 0.5, 1] } }}
+      className="group relative p-6 sm:p-7 rounded-3xl bg-background shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col justify-between h-full overflow-hidden hover:border-primary/40 border border-transparent"
+    >
       {/* 1. Layer Background Watermark Icon dengan Aksen Primary */}
       <div className="absolute right-3 bottom-3 w-32 h-32 sm:w-36 sm:h-36 text-primary/[0.08] pointer-events-none select-none z-0 transition-transform duration-500 group-hover:scale-110 flex items-center justify-center">
         <Icon className="w-full h-full stroke-[1]" />
@@ -38,7 +44,7 @@ const MetricCard: React.FC<MetricCardProps> = ({ item, icon: Icon }) => {
           </h3>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 
@@ -57,6 +63,7 @@ const MetricSkeleton: React.FC = () => (
 );
 
 export const LiveStats: React.FC = () => {
+  const { t } = useLanguage();
   const {
     data: metrics = [],
     loading,
@@ -78,11 +85,17 @@ export const LiveStats: React.FC = () => {
         {error && (
           <div className="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center gap-3 text-red-600 text-sm shadow-sm">
             <AlertCircle className="w-6 h-6 shrink-0" />
-            <span>Gagal memuat data metrik terbaru.</span>
+            <span>{t("stats.error")}</span>
           </div>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_ONCE}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
+        >
           {loading
             ? Array.from({ length: 4 }).map((_, index) => (
                 <MetricSkeleton key={index} />
@@ -91,19 +104,20 @@ export const LiveStats: React.FC = () => {
               ? metrics.map((item) => {
                   const IconComponent = getIcon(item.metric_name);
                   return (
-                    <MetricCard
-                      key={item.id}
-                      item={item}
-                      icon={IconComponent}
-                    />
+                    <motion.div key={item.id} variants={fadeUpSm}>
+                      <MetricCard
+                        item={item}
+                        icon={IconComponent}
+                      />
+                    </motion.div>
                   );
                 })
               : !loading && (
                   <div className="col-span-full py-12 text-center text-muted text-sm bg-background rounded-3xl border border-border">
-                    Belum ada data metrik yang tersedia.
+                    {t("stats.empty")}
                   </div>
                 )}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

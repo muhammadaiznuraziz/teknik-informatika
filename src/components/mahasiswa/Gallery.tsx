@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import HoverRevealCards, { CardItem } from "../ui/cards";
 import { TabType } from "../../types";
 import GalleryModal from "./GalleryModal";
+import { useLanguage } from "../../context/LanguageContext";
 
 const galleryItems: CardItem[] = [
   {
@@ -62,19 +63,18 @@ interface GalleryProps {
 
 export const Gallery: React.FC<GalleryProps> = ({ setActiveTab }) => {
   const [selectedItem, setSelectedItem] = useState<CardItem | null>(null);
+  const { t } = useLanguage();
 
   return (
-    <section className="py-16 md:py-24 bg-surface transition-colors duration-300 relative">
+    <section id="gallery" className="py-16 md:py-24 bg-surface transition-colors duration-300 relative">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Gallery */}
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-10 sm:mb-14">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-foreground tracking-tight font-display">
-            Eksplorasi Lingkungan &{" "}
-            <span className="text-primary">Aktivitas Kampus</span>
+            {t("galeri.title")}
           </h2>
           <p className="text-xs sm:text-sm text-muted font-display">
-            Dokumentasi langsung fasilitas penunjang serta dinamika kegiatan
-            akademik mahasiswa Teknik Informatika UMC.
+            {t("galeri.desc")}
           </p>
         </div>
 
@@ -87,10 +87,16 @@ export const Gallery: React.FC<GalleryProps> = ({ setActiveTab }) => {
         {setActiveTab && (
           <div className="mt-12 text-center">
             <button
-              onClick={() => setActiveTab("galeri")}
+              onClick={() => {
+                setActiveTab("mahasiswa");
+                setTimeout(() => {
+                  const el = document.getElementById("gallery");
+                  if (el) el.scrollIntoView({ behavior: "smooth" });
+                }, 100);
+              }}
               className="px-7 py-3.5 rounded-full bg-primary/90 text-white text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary transition-all cursor-pointer inline-flex items-center gap-2 group"
             >
-              <span>Lihat Selengkapnya</span>
+              <span>{t("galeri.btnMore")}</span>
               <span className="transition-transform duration-300 group-hover:translate-x-1">
                 →
               </span>

@@ -18,7 +18,13 @@ export const NewsGrid: React.FC<NewsGridProps> = ({ setActiveTab }) => {
     <section className="py-16 md:py-24 bg-surface transition-colors duration-300 relative">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col mb-10 sm:mb-12">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] as any }}
+          className="flex flex-col mb-10 sm:mb-12"
+        >
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-foreground tracking-tight font-display">
             Kabar S1 Teknik Informatika UMC
           </h2>
@@ -26,7 +32,7 @@ export const NewsGrid: React.FC<NewsGridProps> = ({ setActiveTab }) => {
             Informasi resmi seputar agenda akademik, pencapaian akreditasi, dan
             kegiatan riset mahasiswa.
           </p>
-        </div>
+        </motion.div>
 
         {/* Loading State / Skeleton */}
         {loading ? (
@@ -41,9 +47,17 @@ export const NewsGrid: React.FC<NewsGridProps> = ({ setActiveTab }) => {
         ) : (
           /* News Cards Grid */
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {(newsItems || []).slice(0, 3).map((item) => (
-              <div
+            {(newsItems || []).slice(0, 3).map((item, idx) => (
+              <motion.div
                 key={item.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.5,
+                  delay: idx * 0.1,
+                  ease: [0.16, 1, 0.3, 1] as any,
+                }}
                 className="bg-background rounded-3xl border border-border/80 overflow-hidden hover:border-primary/50 transition-all duration-300 flex flex-col cursor-pointer group shadow-sm hover:shadow-xl"
                 onClick={() => setSelectedNews(item)}
               >
@@ -52,7 +66,7 @@ export const NewsGrid: React.FC<NewsGridProps> = ({ setActiveTab }) => {
                   <img
                     src={item.image_url}
                     alt={item.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
                   />
                   <div className="absolute top-3 left-3 px-3 py-1 rounded-xl bg-slate-950/80 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider">
                     {item.category}
@@ -91,7 +105,7 @@ export const NewsGrid: React.FC<NewsGridProps> = ({ setActiveTab }) => {
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         )}
@@ -100,7 +114,10 @@ export const NewsGrid: React.FC<NewsGridProps> = ({ setActiveTab }) => {
         {setActiveTab && (
           <div className="mt-12 text-center">
             <button
-              onClick={() => setActiveTab("kabar")}
+              onClick={() => {
+                setActiveTab("home");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
               className="px-7 py-3.5 rounded-full bg-primary/90 text-white text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary transition-all cursor-pointer"
             >
               Lihat Selengkapnya

@@ -8,6 +8,7 @@ import { DOSEN_DATA } from "../../data/dosen.data";
 import { DesktopNavbar } from "./DesktopNavbar";
 import { MobileNavbar } from "./MobileNavbar";
 import { CardNavItem } from "./types";
+import { useLanguage } from "../../context/LanguageContext";
 
 interface NavbarProps {
   activeTab: TabType;
@@ -17,6 +18,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ setActiveTab }) => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const { t } = useLanguage();
 
   // Lock body scroll when global search modal is open
   useEffect(() => {
@@ -63,30 +65,30 @@ export const Navbar: React.FC<NavbarProps> = ({ setActiveTab }) => {
 
   const navItems: CardNavItem[] = [
     {
-      label: "Profil & Akademik",
+      label: t("navbar.profileAcademic"),
       links: [
         {
-          label: "Tentang Prodi",
+          label: t("navbar.aboutProdi"),
           tab: "profil",
-          sectionId: "about-prodi", // Disesuaikan dengan id="about-prodi" di AboutProdiSection
+          sectionId: "about-prodi",
         },
-        { label: "Visi & Misi", tab: "profil", sectionId: "visimisi" },
-        { label: "Akreditasi", tab: "profil", sectionId: "akreditasi" },
-        { label: "Fasilitas", tab: "profil", sectionId: "fasilitas" },
-        { label: "Direktori Dosen", tab: "profil", sectionId: "dosen" },
+        { label: t("navbar.visiMisi"), tab: "profil", sectionId: "visimisi" },
+        { label: t("navbar.akreditasi"), tab: "profil", sectionId: "akreditasi" },
+        { label: t("navbar.fasilitas"), tab: "profil", sectionId: "fasilitas" },
+        { label: t("navbar.dosenDirectory"), tab: "profil", sectionId: "dosen" },
       ],
     },
     {
-      label: "Kemahasiswaan",
+      label: t("navbar.studentAffairs"),
       links: [
-        { label: "Showcase Proyek", tab: "mahasiswa", sectionId: "showcase" },
+        { label: t("navbar.projectShowcase"), tab: "mahasiswa", sectionId: "showcase" },
         {
-          label: "Prestasi Mahasiswa",
+          label: t("navbar.studentPrestasi"),
           tab: "mahasiswa",
           sectionId: "prestasi",
         },
-        { label: "Galeri Foto", tab: "mahasiswa", sectionId: "gallery" },
-        { label: "Program MBKM", tab: "mahasiswa", sectionId: "mbkm" },
+        { label: t("navbar.photoGallery"), tab: "mahasiswa", sectionId: "gallery" },
+        { label: t("navbar.mbkmProgram"), tab: "mahasiswa", sectionId: "mbkm" },
       ],
     },
   ];
@@ -159,7 +161,7 @@ export const Navbar: React.FC<NavbarProps> = ({ setActiveTab }) => {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Cari profil, dosen, fasilitas, atau informasi..."
+                  placeholder={t("navbar.searchPlaceholder")}
                   className="flex-1 text-base bg-transparent outline-none text-foreground placeholder:text-muted/60 font-medium"
                   autoFocus
                 />
@@ -168,7 +170,7 @@ export const Navbar: React.FC<NavbarProps> = ({ setActiveTab }) => {
                     onClick={() => setSearchQuery("")}
                     className="text-xs font-semibold px-2.5 py-1 bg-surface rounded-lg text-muted hover:text-foreground transition cursor-pointer"
                   >
-                    Clear
+                    {t("navbar.searchClear")}
                   </button>
                 )}
                 <button
@@ -188,11 +190,10 @@ export const Navbar: React.FC<NavbarProps> = ({ setActiveTab }) => {
                       <Sparkles className="w-5 h-5 text-primary" />
                     </div>
                     <p className="text-sm font-semibold text-foreground">
-                      Mulai ketik untuk mencari informasi akademik
+                      {t("navbar.searchStart")}
                     </p>
                     <p className="text-xs text-muted max-w-xs">
-                      Temukan tautan cepat ke halaman profil dosen, fasilitas,
-                      hingga prestasi mahasiswa.
+                      {t("navbar.searchStartSub")}
                     </p>
                   </div>
                 ) : searchResults.length > 0 ? (
@@ -218,11 +219,10 @@ export const Navbar: React.FC<NavbarProps> = ({ setActiveTab }) => {
                 ) : (
                   <div className="py-12 text-center flex flex-col items-center justify-center gap-1">
                     <p className="text-sm font-bold text-foreground">
-                      Tidak ditemukan hasil untuk "{searchQuery}"
+                      {t("navbar.searchNoResults")} "{searchQuery}"
                     </p>
                     <p className="text-xs text-muted">
-                      Coba gunakan kata kunci lain seperti "dosen",
-                      "akreditasi", atau "proyek".
+                      {t("navbar.searchNoResultsSub")}
                     </p>
                   </div>
                 )}
