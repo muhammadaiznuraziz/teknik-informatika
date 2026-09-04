@@ -39,15 +39,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setActiveTab }) => {
 
   const goPrev = useCallback(() => {
     setDirection(-1);
-    setCurrentIndex((prev) =>
-      prev === 0 ? HERO_IMAGES.length - 1 : prev - 1
-    );
+    setCurrentIndex((prev) => (prev === 0 ? HERO_IMAGES.length - 1 : prev - 1));
   }, []);
 
-  const goTo = useCallback((index: number) => {
-    setDirection(index > currentIndex ? 1 : -1);
-    setCurrentIndex(index);
-  }, [currentIndex]);
+  const goTo = useCallback(
+    (index: number) => {
+      setDirection(index > currentIndex ? 1 : -1);
+      setCurrentIndex(index);
+    },
+    [currentIndex],
+  );
 
   useEffect(() => {
     if (isPaused) return;
@@ -129,7 +130,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setActiveTab }) => {
             draggable={false}
           />
         </AnimatePresence>
-        <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-transparent to-transparent" />
       </div>
 
       {/* Content Container */}
@@ -160,10 +160,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setActiveTab }) => {
               },
             }}
             className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white/95 text-xs sm:text-sm font-bold tracking-wider uppercase font-display shadow-sm"
-          >
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            <span>{t("hero.smallLabel")}</span>
-          </motion.div>
+          ></motion.div>
 
           {/* 2. Main Heading (H1) */}
           <motion.h1

@@ -60,9 +60,6 @@ export const WhyInformatics: React.FC<WhyInformaticsProps> = ({
                 {t("why.title")}
               </h2>
             </div>
-            <div className="hidden sm:flex w-14 h-14 rounded-2xl bg-background text-primary items-center justify-center shadow-md shrink-0">
-              <Zap className="w-7 h-7 fill-primary" />
-            </div>
           </motion.div>
 
           {/* Grid Card 3-6: 4 Benefit Boxes (Surface Card dengan Border Tipis & Hover Primary) */}

@@ -2,13 +2,7 @@
 
 import React from "react";
 import { motion, AnimatePresence } from "motion/react";
-import {
-  X,
-  Calendar,
-  MapPin,
-  Download,
-  Image as ImageIcon,
-} from "lucide-react";
+import { X, ArrowUpRight, Calendar, MapPin, Download } from "lucide-react";
 import { CardItem } from "../ui/cards";
 import { useLanguage } from "../../context/LanguageContext";
 
@@ -37,76 +31,89 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="w-full max-w-4xl max-h-[90vh] bg-background border border-border rounded-3xl shadow-2xl flex flex-col overflow-hidden text-foreground my-auto relative"
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full max-w-xl max-h-[95vh] bg-background border-2 border-foreground/15 rounded-[2.5rem] shadow-2xl flex flex-col overflow-hidden text-foreground my-auto relative p-3 sm:p-4"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Modal Header & Close Button */}
-            <div className="absolute top-4 right-4 z-20">
+            {/* Top Close Button (Absolute di dalam card container seperti referensi) */}
+            <div className="absolute top-6 right-6 z-20">
               <button
                 onClick={onClose}
-                className="p-2 sm:p-2.5 rounded-full bg-slate-950/70 text-white hover:bg-slate-950 transition-colors backdrop-blur-md cursor-pointer shadow-md"
+                className="p-2.5 rounded-full bg-slate-950/70 text-white hover:bg-slate-950 transition-colors backdrop-blur-md cursor-pointer shadow-md flex items-center justify-center"
                 aria-label="Tutup modal"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Image Preview Container */}
-            <div className="relative w-full h-[45vh] sm:h-[55vh] bg-slate-950 overflow-hidden flex items-center justify-center shrink-0">
+            {/* Image Preview Container (Lengkungan besar di atas ala Card Referensi) */}
+            <div className="relative w-full h-64 sm:h-72 rounded-[2rem] overflow-hidden bg-slate-950 shrink-0">
               <img
                 src={item.imageUrl}
                 alt={item.title}
                 className="w-full h-full object-cover select-none"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
             </div>
 
-            {/* Modal Content Info */}
-            <div className="p-5 sm:p-8 space-y-4 bg-background overflow-y-auto flex-grow font-display">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-3 py-1 rounded-xl bg-primary/10 text-primary border border-primary/20 text-xs font-bold uppercase tracking-wider flex items-center space-x-1.5">
-                    <ImageIcon className="w-3.5 h-3.5" />
-                    <span>{item.subtitle}</span>
-                  </span>
-                  <span className="text-xs text-muted flex items-center space-x-1">
-                    <Calendar className="w-3.5 h-3.5 text-primary" />
-                    <span>{t("galeri.modalDate")}</span>
-                  </span>
-                </div>
+            {/* Modal Content Info (Clean & Minimalist Layout) */}
+            <div className="p-5 sm:p-6 space-y-5 bg-background overflow-y-auto flex-grow font-display">
+              {/* Badge & Action Row */}
+              <div className="flex items-center justify-between gap-3">
+                <span className="px-3.5 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 text-xs font-bold uppercase tracking-wider">
+                  {item.subtitle}
+                </span>
 
-                <div className="flex items-center">
-                  <a
-                    href={item.imageUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface border border-border text-xs font-bold text-foreground hover:bg-border/50 transition-all cursor-pointer shadow-sm"
-                  >
-                    <Download className="w-3.5 h-3.5 text-primary" />
-                    <span>{t("galeri.modalDownload")}</span>
-                  </a>
-                </div>
+                <a
+                  href={item.imageUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface border border-foreground/15 text-xs font-bold text-foreground hover:bg-primary hover:text-background transition-all cursor-pointer shadow-2xs"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>{t("galeri.modalDownload")}</span>
+                </a>
               </div>
 
-              <div>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-foreground tracking-tight">
-                  {item.title}
-                </h2>
-                <p className="mt-2 text-xs sm:text-sm text-muted leading-relaxed max-w-3xl">
+              {/* Title & Description Section */}
+              <div className="space-y-2">
+                <div className="flex items-start justify-between gap-4">
+                  <h2 className="text-xl sm:text-2xl font-black text-foreground tracking-tight leading-tight">
+                    {item.title}
+                  </h2>
+                  <div className="p-2 rounded-xl bg-surface border border-foreground/15 text-foreground shrink-0 shadow-2xs">
+                    <ArrowUpRight className="w-4 h-4" />
+                  </div>
+                </div>
+                <p className="text-xs sm:text-sm text-muted leading-relaxed font-display">
                   {t("galeri.modalDesc")}
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-muted">
-                <span className="flex items-center space-x-1.5">
+              <div className="w-full h-px bg-foreground/10" />
+
+              {/* Footer Author & Meta Info (Mirip Card Profile di Bawah Referensi) */}
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-1">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full overflow-hidden bg-primary/20 border border-primary/30 flex items-center justify-center text-primary font-bold text-xs uppercase shrink-0">
+                    UMC
+                  </div>
+                  <div>
+                    <span className="text-xs font-extrabold text-foreground block">
+                      Informatika UMC
+                    </span>
+                    <span className="text-[11px] text-muted flex items-center gap-1">
+                      <Calendar className="w-3 h-3 text-primary" />
+                      <span>{t("galeri.modalDate")}</span>
+                    </span>
+                  </div>
+                </div>
+
+                <span className="flex items-center gap-1 text-xs text-muted">
                   <MapPin className="w-3.5 h-3.5 text-primary shrink-0" />
-                  <span>
+                  <span className="truncate max-w-[200px]">
                     {t("galeri.modalLocation")}
                   </span>
-                </span>
-                <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-surface border border-border">
-                  ID: GALLERY-{item.id}
                 </span>
               </div>
             </div>
