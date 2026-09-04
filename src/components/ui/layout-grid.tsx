@@ -25,37 +25,45 @@ export const LayoutGrid = ({ cards }: { cards: Card[] }) => {
       {cards.map((card, i) => (
         <div key={i} className={`${card.className} relative overflow-hidden`}>
           <motion.div
-            layout
+            layoutId={`card-${card.id}`}
             onClick={() => handleClick(card)}
-            className={`relative cursor-pointer overflow-hidden rounded-2xl ${
+            className={`relative cursor-pointer overflow-hidden rounded-2xl transition-all duration-300 ${
               selected?.id === card.id
-                ? "z-50 shadow-2xl bg-background  border border-white/20 m-0"
-                : "bg-background  shadow-md border border-border/50"
+                ? "z-50 shadow-2xl ring-2 ring-primary/50 m-0 w-full"
+                : "bg-background shadow-md border border-border/50 hover:shadow-lg hover:-translate-y-1"
             }`}
             style={{
-              height: selected?.id === card.id ? "auto" : undefined,
+              height: selected?.id === card.id ? "100%" : "100%",
+              minHeight: selected?.id === card.id ? "400px" : "250px",
             }}
           >
             {selected?.id === card.id && (
               <motion.div
-                layout
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 20 }}
-                transition={{ duration: 0.25, ease: "easeOut" }}
-                className="absolute inset-0 z-10 flex flex-col justify-end p-4 sm:p-6 md:p-8 overflow-y-auto rounded-2xl"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3 }}
+                className="absolute inset-0 z-20 flex flex-col justify-end p-6 sm:p-8 overflow-y-auto custom-scrollbar"
               >
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 0.85 }}
-                  className="absolute inset-0 bg-gradient-to-t from-white/90 via-white/50 to-transparent rounded-2xl"
-                />
-                <div className="relative z-10 text-foreground">
+                {/* Gradien Gelap untuk Kontras Mutlak */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-black/10 pointer-events-none rounded-2xl" />
+
+                <div className="relative z-30 text-white mt-auto">
                   {selected.content}
                 </div>
               </motion.div>
             )}
+
             <ImageComponent card={card} expanded={selected?.id === card.id} />
+
+            {/* Indikator Hover (Hanya Muncul Saat Tidak Dipilih) */}
+            {selected?.id !== card.id && (
+              <div className="absolute inset-0 bg-black/0 hover:bg-black/20 transition-colors duration-300 z-10 flex items-center justify-center">
+                <span className="opacity-0 hover:opacity-100 text-white font-bold tracking-wide bg-black/50 px-4 py-2 rounded-full backdrop-blur-sm transition-opacity duration-300">
+                  Lihat Detail
+                </span>
+              </div>
+            )}
           </motion.div>
         </div>
       ))}
@@ -64,9 +72,9 @@ export const LayoutGrid = ({ cards }: { cards: Card[] }) => {
           <motion.div
             onClick={handleOutsideClick}
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.5 }}
+            animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 bg-black/40 backdrop-blur-sm z-40"
+            className="fixed inset-0 bg-black/60 backdrop-blur-md z-40 cursor-zoom-out"
           />
         )}
       </AnimatePresence>
@@ -83,21 +91,14 @@ const ImageComponent = ({
 }) => {
   return (
     <motion.img
-      layout
+      layoutId={`image-${card.id}`}
       src={card.thumbnail}
-      className={`object-cover object-center w-full h-full transition-transform duration-500 ${
-        expanded ? "scale-110" : "scale-100"
+      className={`absolute inset-0 object-cover object-center w-full h-full transition-transform duration-700 ${
+        expanded ? "scale-105" : "scale-100"
       }`}
       alt="Fasilitas Kampus UMC"
-      style={{
-        aspectRatio: expanded ? "auto" : "16/10",
-        objectFit: "cover",
-      }}
     />
   );
 };
 
 export default LayoutGrid;
-
-
-

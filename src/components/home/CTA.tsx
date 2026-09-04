@@ -5,7 +5,13 @@ import { motion } from "motion/react";
 import { ArrowRight, GraduationCap } from "lucide-react";
 import { TabType } from "../../types";
 import { useLanguage } from "../../context/LanguageContext";
-import { fadeUp, fadeUpSm, staggerContainerSlow, VIEWPORT_ONCE, buttonHoverProps } from "../../lib/motion";
+import {
+  fadeUp,
+  fadeUpSm,
+  staggerContainerSlow,
+  VIEWPORT_ONCE,
+  buttonHoverProps,
+} from "../../lib/motion";
 
 interface CTAProps {
   setActiveTab?: (tab: TabType) => void;
@@ -35,22 +41,27 @@ export const CTA: React.FC<CTAProps> = ({ setActiveTab }) => {
             viewport={VIEWPORT_ONCE}
             className="relative z-10 max-w-3xl mx-auto text-center space-y-6"
           >
-            <motion.div variants={fadeUpSm} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-white border border-white/20 text-xs font-bold uppercase tracking-wider shadow-inner">
-              <span>{t("cta.badge")}</span>
-            </motion.div>
-
-            <motion.h2 variants={fadeUpSm} className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight font-display leading-tight">
+            <motion.h2
+              variants={fadeUpSm}
+              className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight font-display leading-tight"
+            >
               {t("cta.title")}{" "}
               <span className="underline decoration-amber-400 decoration-4 underline-offset-8">
                 Teknik Informatika UMC
               </span>
             </motion.h2>
 
-            <motion.p variants={fadeUpSm} className="text-xs sm:text-sm md:text-base text-white/90 font-display leading-relaxed max-w-2xl mx-auto">
+            <motion.p
+              variants={fadeUpSm}
+              className="text-xs sm:text-sm md:text-base text-white/90 font-display leading-relaxed max-w-2xl mx-auto"
+            >
               {t("cta.desc")}
             </motion.p>
 
-            <motion.div variants={fadeUpSm} className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+            <motion.div
+              variants={fadeUpSm}
+              className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4"
+            >
               <motion.a
                 {...buttonHoverProps}
                 href="https://pmb.umc.ac.id"

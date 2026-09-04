@@ -5,7 +5,12 @@ import { motion } from "motion/react";
 import { Code2, ShieldAlert, BrainCircuit, Database } from "lucide-react";
 import { TabType } from "../../types";
 import { useLanguage } from "../../context/LanguageContext";
-import { fadeUp, fadeUpSm, staggerContainer, VIEWPORT_ONCE } from "../../lib/motion";
+import {
+  fadeUp,
+  fadeUpSm,
+  staggerContainer,
+  VIEWPORT_ONCE,
+} from "../../lib/motion";
 
 interface FokusPembelajaranProps {
   setActiveTab?: (tab: TabType) => void;
@@ -16,14 +21,16 @@ export const FokusPembelajaran: React.FC<FokusPembelajaranProps> = () => {
 
   const fokusItems = [
     {
-      icon: <Code2 className="w-6 h-6 text-primary" />,
+      step: "01",
+      icon: <Code2 className="w-5 h-5 text-background" />,
       badge: t("focus.track1Badge"),
       title: t("focus.track1Title"),
       description: t("focus.track1Desc"),
       skills: ["React/Next.js", "Flutter", "Node.js", "Docker"],
     },
     {
-      icon: <ShieldAlert className="w-6 h-6 text-primary" />,
+      step: "02",
+      icon: <ShieldAlert className="w-5 h-5 text-background" />,
       badge: t("focus.track2Badge"),
       title: t("focus.track2Title"),
       description: t("focus.track2Desc"),
@@ -35,14 +42,16 @@ export const FokusPembelajaran: React.FC<FokusPembelajaranProps> = () => {
       ],
     },
     {
-      icon: <BrainCircuit className="w-6 h-6 text-primary" />,
+      step: "03",
+      icon: <BrainCircuit className="w-5 h-5 text-background" />,
       badge: t("focus.track3Badge"),
       title: t("focus.track3Title"),
       description: t("focus.track3Desc"),
       skills: ["Python", "TensorFlow", "Data Mining", "Computer Vision"],
     },
     {
-      icon: <Database className="w-6 h-6 text-primary" />,
+      step: "04",
+      icon: <Database className="w-5 h-5 text-background" />,
       badge: t("focus.track4Badge"),
       title: t("focus.track4Title"),
       description: t("focus.track4Desc"),
@@ -64,53 +73,59 @@ export const FokusPembelajaran: React.FC<FokusPembelajaranProps> = () => {
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-foreground tracking-tight font-display">
             {t("focus.title")}
           </h2>
-          <p className="text-xs sm:text-sm md:text-base text-muted font-display leading-relaxed">
-            {t("focus.subtitle")}
-          </p>
         </motion.div>
 
-        {/* Focus Cards Grid */}
+        {/* Focus Cards Layout dengan Warna Primary Sepenuhnya */}
         <motion.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={VIEWPORT_ONCE}
-          className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
         >
           {fokusItems.map((item, index) => (
             <motion.div
               key={index}
               variants={fadeUpSm}
-              whileHover={{ y: -5, transition: { duration: 0.25, ease: [0.25, 1, 0.5, 1] } }}
-              className="bg-surface border border-border/80 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-primary/40 transition-shadow duration-300 group"
+              whileHover={{
+                y: -6,
+                transition: { duration: 0.25, ease: [0.25, 1, 0.5, 1] },
+              }}
+              className="bg-primary text-background rounded-[2.5rem] p-6 sm:p-8 flex flex-col justify-between shadow-lg transition-transform duration-300 group relative overflow-hidden"
             >
               <div>
-                <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-background border border-border flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-inner">
+                {/* Nomor / Badge Step Melingkar di Atas */}
+                <div className="flex items-center justify-between mb-8">
+                  <div className="w-12 h-12 rounded-full border-2 border-background/30 flex items-center justify-center font-mono font-black text-base shadow-xs">
+                    {item.step}
+                  </div>
+                  <div className="p-2 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10">
                     {item.icon}
                   </div>
-                  <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] sm:text-xs font-bold uppercase tracking-wider border border-primary/20">
-                    {item.badge}
-                  </span>
                 </div>
-                <h3 className="text-lg sm:text-xl font-extrabold text-foreground mb-3 group-hover:text-primary transition-colors font-display">
+
+                {/* Judul Utama */}
+                <h3 className="text-xl sm:text-2xl font-black tracking-tight mb-3 font-display uppercase leading-tight">
                   {item.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-muted leading-relaxed font-display mb-6">
+
+                {/* Deskripsi Singkat */}
+                <p className="text-xs sm:text-sm opacity-90 leading-relaxed font-display mb-8">
                   {item.description}
                 </p>
               </div>
 
-              {/* Skills Tags */}
-              <div className="pt-4 border-t border-border/50">
-                <div className="flex flex-wrap gap-2">
+              {/* Skills Tags di Bawah */}
+              <div className="pt-4 border-t border-background/20">
+                <div className="flex flex-col gap-2">
                   {item.skills.map((skill, sIdx) => (
-                    <span
+                    <div
                       key={sIdx}
-                      className="px-2.5 py-1 rounded-lg bg-background text-foreground text-[11px] font-medium border border-border shadow-2xs"
+                      className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold font-display flex items-center gap-2 transition-colors"
                     >
-                      {skill}
-                    </span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-background" />
+                      <span className="truncate">{skill}</span>
+                    </div>
                   ))}
                 </div>
               </div>

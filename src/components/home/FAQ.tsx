@@ -18,7 +18,8 @@ interface FAQProps {
 }
 
 export const FAQ: React.FC<FAQProps> = () => {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  // Nilai null membuat seluruh item accordion tertutup saat pertama dibuka
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const { t } = useLanguage();
 
   const faqItems: FAQItem[] = [
@@ -59,13 +60,11 @@ export const FAQ: React.FC<FAQProps> = () => {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="mb-16 md:mb-24"
         >
-          <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-primary tracking-tight font-display flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-4">
-            <span>{t("faq.title")}</span>
-            <span className="hidden lg:inline text-primary/40">—</span>
-            <span className="bg-primary text-white px-4 py-2 border-2 border-primary rounded-2xl text-xl sm:text-2xl md:text-3xl font-bold tracking-normal shadow-lg font-display">
-              {t("faq.subtitle")}
-            </span>
-          </h2>
+          <div className="w-full bg-primary text-white p-8 sm:p-12 rounded-[2.5rem] shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative overflow-hidden">
+            <h2 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight font-display leading-[1.1] max-w-2xl">
+              {t("faq.title")} - {t("faq.subtitle")}
+            </h2>
+          </div>
         </motion.div>
 
         {/* Editorial Full-Width Accordion List */}

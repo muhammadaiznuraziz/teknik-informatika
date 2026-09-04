@@ -44,16 +44,16 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
 
   return (
     <div className="md:hidden">
+      {/* Header Fixed Mobile */}
       <header
         className={`fixed top-0 left-0 right-0 z-[99] w-full font-display transition-colors duration-200 ${
           isScrolled
-            ? "bg-background/90 backdrop-blur-md shadow-sm border-b border-border/40"
+            ? "bg-background/90 backdrop-blur-md shadow-xs border-b border-border/40"
             : "bg-background/80 backdrop-blur-sm border-b border-border/20"
         }`}
       >
-        {/* Top Mini Bar (Red Top Bar) */}
+        {/* Top Mini Bar (~29px) */}
         <div className="bg-primary text-white text-[11px] px-4 py-1.5 flex items-center justify-between font-semibold">
-          {/* Sisi Kiri: Top Bar Navigation Links */}
           <div className="flex items-center gap-2 font-display overflow-x-auto no-scrollbar whitespace-nowrap">
             <a href="https://umc.ac.id/" className="hover:underline opacity-90">
               UMC
@@ -67,13 +67,12 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
             </a>
           </div>
 
-          {/* Sisi Kanan: Pilihan Bahasa */}
           <div className="flex items-center gap-1.5 shrink-0">
             <button
               onClick={() => setLanguage("id")}
               className={`px-1.5 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer ${
                 language === "id"
-                  ? "bg-white text-primary shadow-xs"
+                  ? "bg-white text-primary shadow-2xs"
                   : "text-white/80 hover:text-white"
               }`}
             >
@@ -84,7 +83,7 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
               onClick={() => setLanguage("en")}
               className={`px-1.5 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer ${
                 language === "en"
-                  ? "bg-white text-primary shadow-xs"
+                  ? "bg-white text-primary shadow-2xs"
                   : "text-white/80 hover:text-white"
               }`}
             >
@@ -93,9 +92,8 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
           </div>
         </div>
 
-        {/* Main Nav Bar (Bottom Navbar) */}
+        {/* Main Nav Bar (64px) */}
         <div className="px-4 h-[64px] flex items-center justify-between">
-          {/* Logo UMC di Kiri */}
           <div
             className="flex items-center cursor-pointer overflow-hidden"
             onClick={() => handleItemClick("home")}
@@ -110,7 +108,6 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
             />
           </div>
 
-          {/* Search, Tombol Daftar, dan Hamburger Toggle di Kanan */}
           <div className="flex items-center gap-2 flex-shrink-0">
             <button
               onClick={onOpenSearch}
@@ -140,7 +137,10 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
         </div>
       </header>
 
-      {/* Overlay Menu Drawer PRO Level */}
+      {/* Spacer Element untuk mendorong Konten di Bawah Header agar tidak tertutup */}
+      <div className="h-[93px] w-full" aria-hidden="true" />
+
+      {/* Overlay Menu Drawer */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -150,14 +150,12 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             className="fixed inset-x-0 top-[93px] h-[calc(100dvh-93px)] z-[98] bg-background/98 backdrop-blur-2xl flex flex-col justify-between overflow-y-auto px-4 py-6 font-display border-t border-border/40 shadow-2xl"
           >
-            {/* Category Groups as Modern Cards */}
             <div className="flex flex-col gap-5">
               {items.map((cat, idx) => (
                 <div
                   key={idx}
-                  className="bg-surface/60 border border-primary rounded-2xl p-3.5 shadow-2xs"
+                  className="bg-surface/60 border border-primary/20 rounded-2xl p-3.5 shadow-2xs"
                 >
-                  {/* Category Header */}
                   <div className="flex items-center gap-2 mb-2 px-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-primary" />
                     <h3 className="text-[11px] font-extrabold uppercase text-primary tracking-widest">
@@ -165,7 +163,6 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
                     </h3>
                   </div>
 
-                  {/* Link List */}
                   <div className="flex flex-col gap-1">
                     {cat.links.map((link, i) => (
                       <button
@@ -188,10 +185,9 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
               ))}
             </div>
 
-            {/* Drawer Bottom CTA & Portal Links Section */}
             <div className="mt-8 pt-5 border-t border-border/60 flex flex-col gap-4">
-              {/* Language Selector for Mobile */}
-              <div className="bg-surface/80 border border-primary/30 rounded-xl p-3 flex items-center justify-between">
+              {/* Language Selector */}
+              <div className="bg-surface/80 border border-primary/20 rounded-xl p-3 flex items-center justify-between">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-primary px-1">
                   {language === "id" ? "Pilih Bahasa" : "Choose Language"}
                 </span>
@@ -200,7 +196,7 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
                     onClick={() => setLanguage("id")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                       language === "id"
-                        ? "bg-primary text-white shadow-sm"
+                        ? "bg-primary text-white shadow-xs"
                         : "bg-background text-muted hover:text-foreground border border-border"
                     }`}
                   >
@@ -211,7 +207,7 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
                     onClick={() => setLanguage("en")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                       language === "en"
-                        ? "bg-primary text-white shadow-sm"
+                        ? "bg-primary text-white shadow-xs"
                         : "bg-background text-muted hover:text-foreground border border-border"
                     }`}
                   >
@@ -221,8 +217,8 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
                 </div>
               </div>
 
-              {/* Portal Akademik Quick Links */}
-              <div className="bg-surface/80 border border-primary rounded-xl p-3">
+              {/* Portal Akademik Links (Dibersihkan dari Class Invalid) */}
+              <div className="bg-surface/80 border border-primary/20 rounded-xl p-3">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-primary mb-2 px-1">
                   {t("navbar.portalLinks")}
                 </p>
@@ -231,7 +227,7 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
                     href="https://umc.ac.id/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 rounded-xl bg-primary border border-3x1 text-background   transition-colors flex items-center justify-between"
+                    className="p-2.5 rounded-xl bg-background border border-border/60 text-foreground hover:border-primary hover:text-primary transition-colors flex items-center justify-between"
                   >
                     <span className="truncate">{t("navbar.umcMain")}</span>
                     <span className="text-[10px] text-muted">↗</span>
@@ -240,7 +236,7 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
                     href="https://ft.umc.ac.id/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 rounded-xl bg-primary border border-3x1 text-background   transition-colors flex items-center justify-between"
+                    className="p-2.5 rounded-xl bg-background border border-border/60 text-foreground hover:border-primary hover:text-primary transition-colors flex items-center justify-between"
                   >
                     <span className="truncate">{t("navbar.faculty")}</span>
                     <span className="text-[10px] text-muted">↗</span>
@@ -249,7 +245,7 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
                     href="https://umcirebon.perpustakaan.co.id/view/home.ks"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 rounded-xl bg-primary border border-3x1 text-background   transition-colors flex items-center justify-between"
+                    className="p-2.5 rounded-xl bg-background border border-border/60 text-foreground hover:border-primary hover:text-primary transition-colors flex items-center justify-between"
                   >
                     <span className="truncate">{t("navbar.library")}</span>
                     <span className="text-[10px] text-muted">↗</span>
@@ -258,7 +254,7 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
                     href="https://simaku.umc.ac.id/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 rounded-xl bg-primary border border-3x1 text-background   transition-colors flex items-center justify-between"
+                    className="p-2.5 rounded-xl bg-background border border-border/60 text-foreground hover:border-primary hover:text-primary transition-colors flex items-center justify-between"
                   >
                     <span className="truncate">{t("navbar.simaku")}</span>
                     <span className="text-[10px] text-muted">↗</span>
@@ -267,7 +263,7 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({
                     href="https://sso.umc.ac.id/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 rounded-xl bg-primary border border-3x1 text-background   transition-colors flex items-center justify-between"
+                    className="p-2.5 rounded-xl bg-background border border-border/60 text-foreground hover:border-primary hover:text-primary transition-colors flex items-center justify-between"
                   >
                     <span className="truncate">{t("navbar.loginSso")}</span>
                     <span className="text-[10px] text-muted">↗</span>

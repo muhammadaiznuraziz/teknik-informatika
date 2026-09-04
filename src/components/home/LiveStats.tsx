@@ -18,7 +18,10 @@ const MetricCard: React.FC<MetricCardProps> = ({ item, icon: Icon }) => {
 
   return (
     <motion.div
-      whileHover={{ y: -4, transition: { duration: 0.22, ease: [0.25, 1, 0.5, 1] } }}
+      whileHover={{
+        y: -4,
+        transition: { duration: 0.22, ease: [0.25, 1, 0.5, 1] },
+      }}
       className="group relative p-6 sm:p-7 rounded-3xl bg-background shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col justify-between h-full overflow-hidden hover:border-primary/40 border border-transparent"
     >
       {/* 1. Layer Background Watermark Icon dengan Aksen Primary */}
@@ -105,10 +108,7 @@ export const LiveStats: React.FC = () => {
                   const IconComponent = getIcon(item.metric_name);
                   return (
                     <motion.div key={item.id} variants={fadeUpSm}>
-                      <MetricCard
-                        item={item}
-                        icon={IconComponent}
-                      />
+                      <MetricCard item={item} icon={IconComponent} />
                     </motion.div>
                   );
                 })

@@ -18,9 +18,6 @@ export function Fasilitas({ setActiveTab }: FasilitasProps) {
       id: 1,
       content: (
         <div className="font-display">
-          <span className="px-3 py-1 bg-amber-500 text-slate-950 text-[10px] sm:text-xs font-bold rounded-xl uppercase tracking-wider shadow-sm">
-            {t("fasilitas.labRplBadge")}
-          </span>
           <p className="font-extrabold text-base sm:text-xl md:text-3xl text-white mt-3 leading-tight">
             {t("fasilitas.labRplTitle")}
           </p>
@@ -30,34 +27,12 @@ export function Fasilitas({ setActiveTab }: FasilitasProps) {
         </div>
       ),
       className: "md:col-span-2",
-      thumbnail: "/kegiatan/lab-komputer.jpg",
+      thumbnail: "/fasilitas/lab-komputer.jpg",
     },
     {
       id: 2,
       content: (
         <div className="font-display">
-          <span className="px-3 py-1 bg-blue-500 text-white text-[10px] sm:text-xs font-bold rounded-xl uppercase tracking-wider shadow-sm">
-            {t("fasilitas.labSecBadge")}
-          </span>
-          <p className="font-extrabold text-base sm:text-xl md:text-3xl text-white mt-3 leading-tight">
-            {t("fasilitas.labSecTitle")}
-          </p>
-          <p className="font-normal text-xs sm:text-sm md:text-base my-2 sm:my-3 max-w-lg text-slate-200 leading-relaxed">
-            {t("fasilitas.labSecDesc")}
-          </p>
-        </div>
-      ),
-      className: "col-span-1",
-      thumbnail:
-        "https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=3540&auto=format&fit=crop",
-    },
-    {
-      id: 3,
-      content: (
-        <div className="font-display">
-          <span className="px-3 py-1 bg-emerald-500 text-white text-[10px] sm:text-xs font-bold rounded-xl uppercase tracking-wider shadow-sm">
-            {t("fasilitas.coworkBadge")}
-          </span>
           <p className="font-extrabold text-base sm:text-xl md:text-3xl text-white mt-3 leading-tight">
             {t("fasilitas.coworkTitle")}
           </p>
@@ -67,16 +42,12 @@ export function Fasilitas({ setActiveTab }: FasilitasProps) {
         </div>
       ),
       className: "col-span-1",
-      thumbnail:
-        "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=3540&auto=format&fit=crop",
+      thumbnail: "/fasilitas/perpustakaan.jpg",
     },
     {
-      id: 4,
+      id: 3,
       content: (
         <div className="font-display">
-          <span className="px-3 py-1 bg-purple-500 text-white text-[10px] sm:text-xs font-bold rounded-xl uppercase tracking-wider shadow-sm">
-            {t("fasilitas.roofBadge")}
-          </span>
           <p className="font-extrabold text-base sm:text-xl md:text-3xl text-white mt-3 leading-tight">
             {t("fasilitas.roofTitle")}
           </p>
@@ -85,9 +56,23 @@ export function Fasilitas({ setActiveTab }: FasilitasProps) {
           </p>
         </div>
       ),
+      className: "col-span-1",
+      thumbnail: "/fasilitas/ch.jpg",
+    },
+    {
+      id: 4,
+      content: (
+        <div className="font-display">
+          <p className="font-extrabold text-base sm:text-xl md:text-3xl text-white mt-3 leading-tight">
+            {t("fasilitas.labSecTitle")}
+          </p>
+          <p className="font-normal text-xs sm:text-sm md:text-base my-2 sm:my-3 max-w-lg text-slate-200 leading-relaxed">
+            {t("fasilitas.labSecDesc")}
+          </p>
+        </div>
+      ),
       className: "md:col-span-2",
-      thumbnail:
-        "https://images.unsplash.com/photo-1517502884422-41eaead166d4?q=80&w=3540&auto=format&fit=crop",
+      thumbnail: "/fasilitas/kelas.jpg",
     },
   ];
 
@@ -139,7 +124,6 @@ export function Fasilitas({ setActiveTab }: FasilitasProps) {
             className="px-7 py-3.5 rounded-full bg-primary/90 text-white text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary transition-colors cursor-pointer inline-flex items-center gap-2 group"
           >
             <span>{t("fasilitas.btnMore")}</span>
-            <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
           </motion.button>
         </motion.div>
       )}

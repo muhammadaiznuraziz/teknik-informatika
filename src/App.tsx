@@ -38,54 +38,55 @@ export default function App() {
         {/* Navigation Bar */}
         <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
 
-      {/* Tab Content Views with World-Class Motion Transition */}
-      <main className="overflow-hidden">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: 12, scale: 0.99 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.99 }}
-            transition={{ type: "spring", stiffness: 350, damping: 30 }}
-          >
-            {activeTab === "home" && (
-              <>
-                <HeroSection setActiveTab={setActiveTab} />
-                <AboutProdiSection setActiveTab={setActiveTab} />
-                <WhyInformatics setActiveTab={setActiveTab} />
-                <LiveStats />
-                <Fasilitas setActiveTab={setActiveTab} />
-                <FokusPembelajaran setActiveTab={setActiveTab} />
-                <FAQ setActiveTab={setActiveTab} />
-                <CTA setActiveTab={setActiveTab} />
-              </>
-            )}
+        {/* Tab Content Views with World-Class Motion Transition */}
+        <main className="overflow-hidden">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 12, scale: 0.99 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -12, scale: 0.99 }}
+              transition={{ type: "spring", stiffness: 350, damping: 30 }}
+            >
+              {activeTab === "home" && (
+                <>
+                  <HeroSection setActiveTab={setActiveTab} />
+                  <AboutProdiSection setActiveTab={setActiveTab} />
+                  <WhyInformatics setActiveTab={setActiveTab} />
+                  <LiveStats />
+                  <Fasilitas setActiveTab={setActiveTab} />
+                  <FokusPembelajaran setActiveTab={setActiveTab} />
+                  <MBKMHub setActiveTab={setActiveTab} />
+                  <FAQ setActiveTab={setActiveTab} />
+                  <CTA setActiveTab={setActiveTab} />
+                </>
+              )}
 
-            {activeTab === "profil" && (
-              <>
-                <AboutProdiSection />
-                <VisiMisi />
-                <AkreditasiBanner />
-                <Fasilitas />
-                <DosenDirectory />
-              </>
-            )}
+              {activeTab === "profil" && (
+                <>
+                  <AboutProdiSection />
+                  <VisiMisi />
+                  <AkreditasiBanner />
+                  <Fasilitas />
+                  <DosenDirectory />
+                </>
+              )}
 
-            {activeTab === "mahasiswa" && (
-              <>
-                <ProjectShowcase />
-                <Achievement />
-                <Gallery />
-                <MBKMHub />
-              </>
-            )}
-          </motion.div>
-        </AnimatePresence>
-      </main>
+              {activeTab === "mahasiswa" && (
+                <>
+                  <ProjectShowcase />
+                  <Achievement />
+                  <Gallery />
+                  <MBKMHub />
+                </>
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </main>
 
-      {/* Footer */}
-      <Footer setActiveTab={setActiveTab} />
-    </div>
+        {/* Footer */}
+        <Footer setActiveTab={setActiveTab} />
+      </div>
     </LanguageProvider>
   );
 }
