@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Search, X, ArrowRight, Sparkles } from "lucide-react";
 import { TabType } from "../../types";
@@ -20,23 +20,73 @@ export const Navbar: React.FC<NavbarProps> = ({ setActiveTab }) => {
   const [searchQuery, setSearchQuery] = useState("");
   const { t } = useLanguage();
 
-  // Lock body scroll when global search modal is open
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const searchModalRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  const handleOpenSearch = useCallback(() => {
+    previousFocusRef.current = document.activeElement as HTMLElement;
+    setSearchOpen(true);
+  }, []);
+
+  // Lock body scroll and handle focus trap / focus restoration
   useEffect(() => {
     if (searchOpen) {
       document.body.style.overflow = "hidden";
+      const timer = setTimeout(() => {
+        searchInputRef.current?.focus();
+      }, 50);
+      return () => clearTimeout(timer);
     } else {
       document.body.style.overflow = "unset";
+      if (
+        previousFocusRef.current &&
+        typeof previousFocusRef.current.focus === "function"
+      ) {
+        previousFocusRef.current.focus();
+      }
     }
     return () => {
       document.body.style.overflow = "unset";
     };
   }, [searchOpen]);
 
-  // Handle keyboard shortcut (ESC to close search)
+  // Handle keyboard shortcut (ESC to close search & TAB focus trap)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSearchOpen(false);
+      if (!searchOpen) return;
+
+      if (e.key === "Escape") {
+        setSearchOpen(false);
+        return;
+      }
+
+      if (e.key === "Tab" && searchModalRef.current) {
+        const focusables = Array.from(
+          searchModalRef.current.querySelectorAll<HTMLElement>(
+            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+          ),
+        ).filter((el) => !el.hasAttribute("disabled") && el.tabIndex !== -1);
+
+        if (focusables.length === 0) return;
+
+        const firstEl = focusables[0];
+        const lastEl = focusables[focusables.length - 1];
+
+        if (e.shiftKey) {
+          if (document.activeElement === firstEl) {
+            e.preventDefault();
+            lastEl.focus();
+          }
+        } else {
+          if (document.activeElement === lastEl) {
+            e.preventDefault();
+            firstEl.focus();
+          }
+        }
+      }
     };
+
     if (searchOpen) {
       window.addEventListener("keydown", handleKeyDown);
     }
@@ -124,7 +174,7 @@ export const Navbar: React.FC<NavbarProps> = ({ setActiveTab }) => {
         <MobileNavbar
           items={navItems}
           onNavClick={handleNavClick}
-          onOpenSearch={() => setSearchOpen(true)}
+          onOpenSearch={handleOpenSearch}
         />
       </div>
 
@@ -133,7 +183,7 @@ export const Navbar: React.FC<NavbarProps> = ({ setActiveTab }) => {
         <DesktopNavbar
           items={navItems}
           onNavClick={handleNavClick}
-          onOpenSearch={() => setSearchOpen(true)}
+          onOpenSearch={handleOpenSearch}
         />
       </div>
 
@@ -145,6 +195,10 @@ export const Navbar: React.FC<NavbarProps> = ({ setActiveTab }) => {
             onClick={() => setSearchOpen(false)}
           >
             <motion.div
+              ref={searchModalRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label={t("navbar.searchPlaceholder")}
               initial={{ opacity: 0, scale: 0.96, y: -10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: -10 }}

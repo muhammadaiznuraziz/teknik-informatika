@@ -2,43 +2,57 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { CardItem } from "../ui/cards";
-import { TabType } from "../../types";
 import { useLanguage } from "../../context/LanguageContext";
+import { TabType } from "../../types";
 import { X, Calendar, MapPin, Download, ImageIcon } from "lucide-react";
 
-const galleryItems: CardItem[] = [
+
+interface GalleryItemData {
+  id: number;
+  titleKey: string;
+  subtitleKey: string;
+  imageUrl: string;
+}
+
+const galleryItems: GalleryItemData[] = [
   {
     id: 1,
-    title: "Laboratorium Komputasi",
-    subtitle: "Fasilitas Utama",
+    titleKey: "galeri.item1Title",
+    subtitleKey: "galeri.item1Sub",
     imageUrl: "/kegiatan/lab-komputer.jpg",
   },
   {
     id: 2,
-    title: "Pembelajaran Jaringan",
-    subtitle: "Kegiatan Akademik",
+    titleKey: "galeri.item2Title",
+    subtitleKey: "galeri.item2Sub",
     imageUrl: "/kegiatan/pembelajaran-jaringan.jpeg",
   },
   {
     id: 3,
-    title: "Ujian Tengah Semester",
-    subtitle: "Kegiatan Akademik",
+    titleKey: "galeri.item3Title",
+    subtitleKey: "galeri.item3Sub",
     imageUrl: "/kegiatan/uts-mahasiswa.jpg",
   },
   {
     id: 4,
-    title: "Seminar Nasional",
-    subtitle: "Kegiatan Akademik",
+    titleKey: "galeri.item4Title",
+    subtitleKey: "galeri.item4Sub",
     imageUrl: "/kegiatan/seminar-nasional.jpeg",
   },
   {
     id: 5,
-    title: "Seminar Nasional Lanjutan",
-    subtitle: "Kegiatan Akademik",
+    titleKey: "galeri.item5Title",
+    subtitleKey: "galeri.item5Sub",
     imageUrl: "/kegiatan/seminar-nasional-2.jpeg",
   },
+  {
+    id: 6,
+    titleKey: "galeri.item6Title",
+    subtitleKey: "galeri.item6Sub",
+    imageUrl: "/kegiatan/suasana-kelas.jpg",
+  },
 ];
+
 
 interface GalleryProps {
   setActiveTab?: (tab: TabType) => void;
@@ -54,7 +68,7 @@ export const Gallery: React.FC<GalleryProps> = ({ setActiveTab }) => {
   return (
     <section
       id="gallery"
-      className="py-20 md:py-32 bg-background transition-colors duration-300 relative overflow-hidden"
+      className="py-20 md:py-32 bg-background transition-colors duration-300 relative overflow-hidden scroll-mt-32 sm:scroll-mt-36"
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Gallery */}
@@ -72,7 +86,7 @@ export const Gallery: React.FC<GalleryProps> = ({ setActiveTab }) => {
           onMouseLeave={() => setHoveredId(null)}
           className="flex flex-col md:flex-row gap-4 h-auto md:h-[550px] w-full"
         >
-          {galleryItems.slice(0, 5).map((item) => {
+          {galleryItems.slice(0, 6).map((item) => {
             const isHovered = hoveredId === item.id;
             const hasActiveHover = hoveredId !== null;
 
@@ -95,7 +109,7 @@ export const Gallery: React.FC<GalleryProps> = ({ setActiveTab }) => {
                 <div className="absolute inset-0 z-0">
                   <img
                     src={item.imageUrl}
-                    alt={item.title}
+                    alt={t(item.titleKey)}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent" />
@@ -104,7 +118,7 @@ export const Gallery: React.FC<GalleryProps> = ({ setActiveTab }) => {
                 {/* Konten Text di dalam Card */}
                 <div className="relative z-10 space-y-2">
                   <span className="px-3 py-1 rounded-full bg-background/20 backdrop-blur-md text-white border border-white/25 text-[11px] font-bold uppercase tracking-wider w-fit inline-block font-mono">
-                    {item.subtitle}
+                    {t(item.subtitleKey)}
                   </span>
 
                   <h3
@@ -114,7 +128,7 @@ export const Gallery: React.FC<GalleryProps> = ({ setActiveTab }) => {
                         : "text-base sm:text-lg line-clamp-1"
                     }`}
                   >
-                    {item.title}
+                    {t(item.titleKey)}
                   </h3>
                 </div>
               </motion.div>
@@ -163,7 +177,7 @@ export const Gallery: React.FC<GalleryProps> = ({ setActiveTab }) => {
               <div className="w-full lg:w-1/2 h-72 sm:h-80 rounded-[2rem] overflow-hidden border border-foreground/15 relative bg-slate-950 shrink-0">
                 <img
                   src={activeItem.imageUrl}
-                  alt={activeItem.title}
+                  alt={t(activeItem.titleKey)}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -173,7 +187,7 @@ export const Gallery: React.FC<GalleryProps> = ({ setActiveTab }) => {
                   <div className="flex items-center gap-2">
                     <span className="px-3 py-1 rounded-xl bg-primary/10 text-primary border border-primary/20 text-xs font-bold uppercase tracking-wider flex items-center space-x-1.5">
                       <ImageIcon className="w-3.5 h-3.5" />
-                      <span>{activeItem.subtitle}</span>
+                      <span>{t(activeItem.subtitleKey)}</span>
                     </span>
                     <span className="text-xs text-muted flex items-center gap-1">
                       <Calendar className="w-3.5 h-3.5 text-primary" />
@@ -183,7 +197,7 @@ export const Gallery: React.FC<GalleryProps> = ({ setActiveTab }) => {
 
                   <div>
                     <h3 className="text-2xl sm:text-3xl font-black text-foreground tracking-tight">
-                      {activeItem.title}
+                      {t(activeItem.titleKey)}
                     </h3>
                     <p className="mt-3 text-xs sm:text-sm text-muted leading-relaxed font-display">
                       {t("galeri.modalDesc")}

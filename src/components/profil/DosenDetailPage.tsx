@@ -4,6 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, Clock, Wrench, GraduationCap } from "lucide-react";
 import { ChromaItem } from "../ui/ChromaGrid";
+import { useLanguage } from "../../context/LanguageContext";
 
 interface DosenDetailPageProps {
   dosen: ChromaItem | null;
@@ -14,6 +15,7 @@ export const DosenDetailPage: React.FC<DosenDetailPageProps> = ({
   dosen,
   onBack,
 }) => {
+  const { t } = useLanguage();
   return (
     <div className="min-h-screen bg-background flex flex-col">
       {/* Top back button bar */}
@@ -26,7 +28,7 @@ export const DosenDetailPage: React.FC<DosenDetailPageProps> = ({
           className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-foreground hover:text-primary border border-border hover:border-primary/40 bg-surface hover:bg-primary/5 transition-all duration-200 cursor-pointer font-display shadow-xs"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Kembali ke Direktori Dosen</span>
+          <span>{t("dosen.backToDirectory")}</span>
         </motion.button>
       </div>
 
@@ -50,7 +52,7 @@ export const DosenDetailPage: React.FC<DosenDetailPageProps> = ({
                   />
                 </div>
                 <span className="absolute -bottom-2 -right-2 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-600 text-[10px] font-bold uppercase tracking-wider">
-                  {dosen.status || "Dosen Aktif"}
+                  {dosen.status || t("dosen.activeStatus")}
                 </span>
               </div>
             </div>
@@ -58,10 +60,10 @@ export const DosenDetailPage: React.FC<DosenDetailPageProps> = ({
 
           {/* Dosen name & title */}
           <p className="text-xs font-bold uppercase tracking-widest text-primary font-display mb-1">
-            Detail Profil Dosen
+            {t("dosen.detailTag")}
           </p>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground font-display leading-tight mb-1">
-            {dosen?.name || "Detail Dosen"}
+            {dosen?.name || t("dosen.defaultName")}
           </h1>
           {dosen?.title && (
             <p className="text-sm text-muted font-medium font-display mb-8">
@@ -87,21 +89,20 @@ export const DosenDetailPage: React.FC<DosenDetailPageProps> = ({
             </div>
 
             <h2 className="text-xl sm:text-2xl font-extrabold text-foreground font-display mb-3">
-              Halaman Sedang Dalam{" "}
-              <span className="text-primary">Pengembangan</span>
+              {t("dosen.underDevTitle1")}
+              <span className="text-primary">{t("dosen.underDevTitle2")}</span>
             </h2>
             <p className="text-sm sm:text-base text-muted font-display leading-relaxed">
-              Informasi lengkap mengenai profil, riwayat pendidikan, keahlian,
-              dan publikasi dosen ini sedang kami siapkan dengan sebaik-baiknya.
+              {t("dosen.underDevDesc")}
             </p>
 
             <div className="mt-6 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-center gap-3 text-xs text-muted font-display">
               <span className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-                Segera hadir
+                {t("dosen.comingSoon")}
               </span>
               <span className="hidden sm:block text-border">·</span>
-              <span>Program Studi Teknik Informatika UMC</span>
+              <span>{t("dosen.prodiName")}</span>
             </div>
           </div>
 
@@ -115,7 +116,7 @@ export const DosenDetailPage: React.FC<DosenDetailPageProps> = ({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-primary border border-primary/30 hover:bg-primary/5 transition-all duration-200 cursor-pointer font-display"
                 >
-                  Lihat di SINTA ↗
+                  {t("dosen.viewSinta")}
                 </a>
               )}
               {dosen.scholarUrl && (
@@ -125,7 +126,7 @@ export const DosenDetailPage: React.FC<DosenDetailPageProps> = ({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-sky-600 border border-sky-500/30 hover:bg-sky-500/5 transition-all duration-200 cursor-pointer font-display"
                 >
-                  Google Scholar ↗
+                  {t("dosen.viewScholar")}
                 </a>
               )}
             </div>

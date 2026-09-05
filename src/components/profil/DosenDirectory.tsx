@@ -22,7 +22,13 @@ export const DosenDirectory: React.FC<DosenDirectoryProps> = ({
   const { t } = useLanguage();
 
   const displayData = useMemo(() => {
-    let list = DOSEN_DATA;
+    let list = DOSEN_DATA.map((dosen) => ({
+      ...dosen,
+      title: dosen.title === "Dosen Teknik Informatika" ? t("dosen.lecturerTitle") : dosen.title,
+      status: dosen.status === "Dosen Aktif" ? t("dosen.activeStatus") : dosen.status,
+      bio: dosen.bio === "Dosen aktif Program Studi Teknik Informatika Universitas Muhammadiyah Cirebon." ? t("dosen.defaultBio") : dosen.bio,
+    }));
+
     if (previewMode) {
       list = list.slice(0, 4); // 4 dosen unggulan preview
     }
@@ -44,7 +50,7 @@ export const DosenDirectory: React.FC<DosenDirectoryProps> = ({
         identifier.includes(query)
       );
     });
-  }, [searchTerm, previewMode]);
+  }, [searchTerm, previewMode, t]);
 
   // Render detail placeholder page if a dosen was selected for detail
   if (dosenDetail) {
@@ -59,7 +65,7 @@ export const DosenDirectory: React.FC<DosenDirectoryProps> = ({
   return (
     <section
       id="dosen"
-      className="py-8 sm:py-12 md:py-16 w-full font-sans scroll-mt-20 overflow-hidden"
+      className="py-8 sm:py-12 md:py-16 w-full font-sans scroll-mt-32 sm:scroll-mt-36 overflow-hidden"
     >
       {/* Bagian Teks Header & Search Bar menggunakan max-w-7xl mx-auto px-4 sm:px-8 */}
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-8">

@@ -72,7 +72,7 @@ export const AboutProdiSection: React.FC<AboutProdiSectionProps> = ({
   return (
     <section
       id="about-prodi"
-      className="relative overflow-hidden py-24 sm:py-32 bg-background transition-colors duration-300"
+      className="relative overflow-hidden pt-28 sm:pt-32 lg:pt-36 pb-20 sm:pb-24 bg-background transition-colors duration-300 scroll-mt-32"
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div

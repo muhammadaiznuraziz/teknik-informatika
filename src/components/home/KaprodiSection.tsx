@@ -7,7 +7,7 @@ export const KaprodiSection: React.FC = () => {
   const { t } = useLanguage();
 
   return (
-    <section id="kaprodi" className="py-12 sm:py-16">
+    <section id="kaprodi" className="py-12 sm:py-16 scroll-mt-32 sm:scroll-mt-36">
       <div className="container-custom">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Column: Interactive 3D ProfileCard */}

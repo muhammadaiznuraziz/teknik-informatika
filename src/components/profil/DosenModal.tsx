@@ -215,7 +215,7 @@ export const DosenModal: React.FC<DosenModalProps> = ({
                     rel="noopener noreferrer"
                     className="flex-1 sm:flex-none px-4 py-2 rounded-2xl bg-primary hover:bg-primary/90 text-white font-bold text-xs flex items-center justify-center space-x-1.5 shadow-md transition cursor-pointer"
                   >
-                    <span>Profil SINTA</span>
+                    <span>{t("dosen.sintaProfile")}</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 )}

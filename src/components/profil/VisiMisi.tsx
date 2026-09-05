@@ -45,7 +45,7 @@ export const VisiMisi: React.FC = () => {
   return (
     <section
       id="visimisi"
-      className="py-16 md:py-24 bg-surface transition-colors duration-200 overflow-hidden"
+      className="py-16 md:py-24 bg-surface transition-colors duration-200 overflow-hidden scroll-mt-32 sm:scroll-mt-36"
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}

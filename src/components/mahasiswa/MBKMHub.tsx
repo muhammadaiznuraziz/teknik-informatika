@@ -2,10 +2,14 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { useSupabaseFetch } from "../../hooks/useSupabaseFetch";
-import { MBKMPartner } from "../../types";
+import { MBKMPartner, TabType } from "../../types";
 import { useLanguage } from "../../context/LanguageContext";
 
-export const MBKMHub: React.FC = () => {
+interface MBKMHubProps {
+  setActiveTab?: (tab: TabType) => void;
+}
+
+export const MBKMHub: React.FC<MBKMHubProps> = () => {
   const { t } = useLanguage();
   const {
     data: partners = [],
@@ -16,7 +20,7 @@ export const MBKMHub: React.FC = () => {
   return (
     <section
       id="mitra"
-      className="py-16 bg-background border-t border-slate-100 font-sans overflow-hidden"
+      className="py-16 bg-background border-t border-slate-100 font-sans overflow-hidden scroll-mt-32 sm:scroll-mt-36"
     >
       <div className="w-full">
         {/* Header Section */}

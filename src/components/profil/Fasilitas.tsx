@@ -79,7 +79,7 @@ export function Fasilitas({ setActiveTab }: FasilitasProps) {
   return (
     <section
       id="fasilitas"
-      className="py-16 md:py-24 bg-surface w-full scroll-mt-20 relative overflow-hidden transition-colors duration-300"
+      className="py-16 md:py-24 bg-surface w-full scroll-mt-32 sm:scroll-mt-36 relative overflow-hidden transition-colors duration-300"
     >
       {/* Header teks */}
       <motion.div

@@ -14,7 +14,20 @@ interface MetricCardProps {
 }
 
 const MetricCard: React.FC<MetricCardProps> = ({ item, icon: Icon }) => {
+  const { language, t } = useLanguage();
   const animatedValue = useCountUp(item.metric_value, 1500);
+
+  const getMetricTitle = () => {
+    if (item.id && t(`stats.${item.id}`) !== `stats.${item.id}`) {
+      return t(`stats.${item.id}`);
+    }
+    const lower = item.metric_name.toLowerCase();
+    if (lower.includes("mahasiswa aktif") || lower.includes("active student")) return t("stats.m1");
+    if (lower.includes("alumni") || lower.includes("lulusan") || lower.includes("tracked")) return t("stats.m2");
+    if (lower.includes("mitra") || lower.includes("partner")) return t("stats.m3");
+    if (lower.includes("magang") || lower.includes("mbkm") || lower.includes("intern")) return t("stats.m4");
+    return item.metric_name;
+  };
 
   return (
     <motion.div
@@ -34,7 +47,7 @@ const MetricCard: React.FC<MetricCardProps> = ({ item, icon: Icon }) => {
         <div className="mt-2 sm:mt-3">
           <div className="flex items-baseline font-mono tracking-tight text-foreground">
             <span className="text-4xl sm:text-5xl lg:text-6xl font-black leading-none text-primary/90">
-              {animatedValue.toLocaleString("id-ID")}
+              {animatedValue.toLocaleString(language === "en" ? "en-US" : "id-ID")}
             </span>
             {item.unit && (
               <span className="text-2xl sm:text-3xl font-bold ml-1.5 text-primary/90">
@@ -43,7 +56,7 @@ const MetricCard: React.FC<MetricCardProps> = ({ item, icon: Icon }) => {
             )}
           </div>
           <h3 className="mt-3 text-sm sm:text-base font-bold text-foreground tracking-wide font-display">
-            {item.metric_name}
+            {getMetricTitle()}
           </h3>
         </div>
       </div>

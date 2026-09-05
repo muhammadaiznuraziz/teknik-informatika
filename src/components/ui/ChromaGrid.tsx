@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import ProfileCard from "./ProfileCard";
+import { useLanguage } from "../../context/LanguageContext";
 
 export interface ChromaItem {
   id?: string;
@@ -44,6 +45,8 @@ export const ChromaGrid: React.FC<ChromaGridProps> = ({
   onItemClick,
   onDetailClick,
 }) => {
+  const { t } = useLanguage();
+
   return (
     <div
       className={`w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 justify-items-center ${className}`}
@@ -63,7 +66,7 @@ export const ChromaGrid: React.FC<ChromaGridProps> = ({
             title={item.title}
             handle={item.handle}
             avatarUrl={item.avatarUrl}
-            contactText="Detail"
+            contactText={t("dosen.detailBtn")}
             iconUrl={item.iconUrl}
             innerGradient={
               item.innerGradient ||

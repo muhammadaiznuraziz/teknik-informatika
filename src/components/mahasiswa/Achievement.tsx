@@ -36,64 +36,64 @@ export const Achievement: React.FC<AchievementProps> = ({
   // State untuk melacak card mana yang sedang "expanded" (efek interaktif seperti di referensi gambar)
   const [expandedCardId, setExpandedCardId] = useState<string | null>(null);
 
-  const achievements: AchievementItem[] = [
+  const achievements = [
     {
       id: "1",
-      title: "Juara 1 Hackathon Nasional Gemastik",
+      title: t("prestasi.item1Title"),
       studentName: "Ahmad Fauzi & Tim",
-      category: "Nasional",
+      category: t("prestasi.catNas"),
+      rawCategory: "Nasional",
       level: "Nasional",
       year: "2021",
-      description:
-        "Mengembangkan sistem AI pintar untuk deteksi dini bencana alam berbasis citra satelit dengan akurasi tinggi.",
+      description: t("prestasi.item1Desc"),
       image:
         "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80",
     },
     {
       id: "2",
-      title: "Medali Emas International Web Dev Competition",
+      title: t("prestasi.item2Title"),
       studentName: "Siti Rahmawati",
-      category: "Internasional",
+      category: t("prestasi.catInt"),
+      rawCategory: "Internasional",
       level: "Internasional",
       year: "2022",
-      description:
-        "Membangun platform e-commerce hijau yang berfokus pada efisiensi jejak karbon digital bagi pelaku UMKM global.",
+      description: t("prestasi.item2Desc"),
       image:
         "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80",
     },
     {
       id: "3",
-      title: "Finalis Lomba Inovasi Digital Mahasiswa (LIDM)",
+      title: t("prestasi.item3Title"),
       studentName: "Rizky Pratama",
-      category: "Nasional",
+      category: t("prestasi.catNas"),
+      rawCategory: "Nasional",
       level: "Nasional",
       year: "2023",
-      description:
-        "Inovasi aplikasi pendidikan inklusif berbasis kecerdasan buatan bagi penyandang disabilitas rungu.",
+      description: t("prestasi.item3Desc"),
       image:
         "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80",
     },
     {
       id: "4",
-      title: "Juara 1 Pekan Kreativitas Mahasiswa (PKM-KC)",
+      title: t("prestasi.item4Title"),
       studentName: "Tim Robotika UM Cirebon",
-      category: "Nasional",
+      category: t("prestasi.catNas"),
+      rawCategory: "Nasional",
       level: "Nasional",
       year: "2024",
-      description:
-        "Perancangan robot otonom berbasis IoT untuk pembersihan sampah permukaan air sungai secara otomatis.",
+      description: t("prestasi.item4Desc"),
       image:
         "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80",
     },
     {
       id: "5",
-      title: "Best Paper Award IEEE International Conference",
+      title: t("prestasi.item5Title"),
       studentName: "Dewi Lestari",
-      category: "Internasional",
+      category: t("prestasi.catInt"),
+      rawCategory: "Internasional",
       level: "Internasional",
       year: "2025",
-      description:
-        "Riset mendalam mengenai keamanan siber dan mitigasi ancaman pada arsitektur cloud computing modern.",
+      description: t("prestasi.item5Desc"),
       image:
         "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=800&q=80",
     },
@@ -108,7 +108,7 @@ export const Achievement: React.FC<AchievementProps> = ({
 
   const filteredAchievements = achievements.filter((item) => {
     const matchesCategory =
-      selectedCategory === "Semua" || item.category === selectedCategory;
+      selectedCategory === "Semua" || item.rawCategory === selectedCategory;
     const matchesSearch =
       item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.studentName.toLowerCase().includes(searchQuery.toLowerCase());
@@ -122,7 +122,10 @@ export const Achievement: React.FC<AchievementProps> = ({
   const categoryKeys = ["Semua", "Internasional", "Nasional", "Regional"];
 
   return (
-    <section className="py-20 md:py-32 bg-background transition-colors duration-300 relative overflow-hidden">
+    <section
+      id="prestasi"
+      className="py-20 md:py-32 bg-background transition-colors duration-300 relative overflow-hidden scroll-mt-32 sm:scroll-mt-36"
+    >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header Section */}
         <motion.div
@@ -243,7 +246,7 @@ export const Achievement: React.FC<AchievementProps> = ({
                           </p>
                           <div className="pt-1">
                             <span className="text-xs font-bold text-foreground block">
-                              Perwakilan:
+                              {t("prestasi.representative")}
                             </span>
                             <span className="text-xs text-primary font-semibold">
                               {item.studentName}
@@ -259,7 +262,7 @@ export const Achievement: React.FC<AchievementProps> = ({
                         {item.studentName}
                       </span>
                       <span className="text-[11px] font-mono text-primary font-bold underline underline-offset-4">
-                        {isExpanded ? "Tutup" : "Lihat Detail"}
+                        {isExpanded ? t("prestasi.closeDetail") : t("prestasi.viewDetail")}
                       </span>
                     </div>
                   </div>

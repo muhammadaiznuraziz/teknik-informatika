@@ -28,7 +28,7 @@ export const AkreditasiBanner: React.FC = () => {
   return (
     <section
       id="akreditasi"
-      className="py-16 sm:py-20 relative overflow-hidden font-sans bg-background"
+      className="py-16 sm:py-20 relative overflow-hidden font-sans bg-background scroll-mt-32 sm:scroll-mt-36"
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Banner Container: Solid Primary (#df1a22) */}

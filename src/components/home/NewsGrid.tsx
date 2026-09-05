@@ -5,12 +5,14 @@ import { motion, AnimatePresence } from "motion/react";
 import { Calendar, ArrowRight, X } from "lucide-react";
 import { useSupabaseFetch } from "../../hooks/useSupabaseFetch";
 import { NewsItem, TabType } from "../../types";
+import { useLanguage } from "../../context/LanguageContext";
 
 interface NewsGridProps {
   setActiveTab?: (tab: TabType) => void;
 }
 
 export const NewsGrid: React.FC<NewsGridProps> = ({ setActiveTab }) => {
+  const { language, t } = useLanguage();
   const { data: newsItems, loading } = useSupabaseFetch<NewsItem>("news");
   const [selectedNews, setSelectedNews] = useState<NewsItem | null>(null);
 
@@ -26,11 +28,10 @@ export const NewsGrid: React.FC<NewsGridProps> = ({ setActiveTab }) => {
           className="flex flex-col mb-10 sm:mb-12"
         >
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-foreground tracking-tight font-display">
-            Kabar S1 Teknik Informatika UMC
+            {t("news.title")}
           </h2>
           <p className="mt-2 text-sm sm:text-base text-muted max-w-2xl font-display">
-            Informasi resmi seputar agenda akademik, pencapaian akreditasi, dan
-            kegiatan riset mahasiswa.
+            {t("news.subtitle")}
           </p>
         </motion.div>
 
@@ -79,7 +80,7 @@ export const NewsGrid: React.FC<NewsGridProps> = ({ setActiveTab }) => {
                     <Calendar className="w-3.5 h-3.5 text-primary" />
                     <span>
                       {new Date(item.published_date).toLocaleDateString(
-                        "id-ID",
+                        language === "en" ? "en-US" : "id-ID",
                         {
                           year: "numeric",
                           month: "long",
@@ -101,7 +102,7 @@ export const NewsGrid: React.FC<NewsGridProps> = ({ setActiveTab }) => {
                 {/* Footer */}
                 <div className="px-6 pb-6 pt-0">
                   <div className="pt-4 border-t border-border flex items-center justify-between text-xs font-bold text-foreground group-hover:text-primary transition-colors font-display">
-                    <span>Baca Selengkapnya</span>
+                    <span>{t("news.readMore")}</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
@@ -120,7 +121,7 @@ export const NewsGrid: React.FC<NewsGridProps> = ({ setActiveTab }) => {
               }}
               className="px-7 py-3.5 rounded-full bg-primary/90 text-white text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary transition-all cursor-pointer"
             >
-              Lihat Selengkapnya
+              {t("news.seeMore")}
             </button>
           </div>
         )}
@@ -163,7 +164,7 @@ export const NewsGrid: React.FC<NewsGridProps> = ({ setActiveTab }) => {
                   <Calendar className="w-3.5 h-3.5 text-primary" />
                   <span>
                     {new Date(selectedNews.published_date).toLocaleDateString(
-                      "id-ID",
+                      language === "en" ? "en-US" : "id-ID",
                       {
                         year: "numeric",
                         month: "long",

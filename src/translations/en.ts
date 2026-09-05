@@ -30,7 +30,7 @@ export const en = {
   },
   hero: {
     smallLabel: "Informatics Study Program",
-    tagline: "Unggul, Berkarakter, & Berdaya Saing Global",
+    tagline: "Excellence, Character, & Global Competitiveness",
     description: "Preparing superior digital talent in Software Engineering, Artificial Intelligence, and Cyber Security.",
     ctaRegister: "Register Now",
     ctaExplore: "Explore Department Profile"
@@ -57,7 +57,7 @@ export const en = {
     benefit1Desc: "Course materials are adaptively designed following the latest technological developments, covering Software Engineering, Artificial Intelligence, and Cloud Computing.",
     benefit2Title: "Super Workstation Lab Facilities",
     benefit2Desc: "Full access to high-performance computer laboratories with large GPU and RAM specifications to support practical research maximally.",
-    benefit3Title: "High & Global Career Opportunities",
+    benefit3Title: "Global & High-Value Career Opportunities",
     benefit3Desc: "Graduates are equipped with professional industry certifications and real portfolios to compete directly in national and multinational job markets.",
     benefit4Title: "Collaboration & Startup Ecosystem",
     benefit4Desc: "A hub for business incubators, student research communities (HIMASANTIK), and direct mentoring with experienced IT practitioners.",
@@ -95,7 +95,7 @@ export const en = {
     title: "FAQ",
     subtitle: "Frequently Asked Questions",
     q1: "WHAT IS INFORMATICS ENGINEERING?",
-    a1: "Informatics Engineering is a field of study that learns technology, programming, systems, data, and digital solutions development to design efficient, reliable, and relevant computer systems for global industrial transformation.",
+    a1: "Informatics Engineering is a field of study that covers technology, programming, systems, data, and digital solution development to design efficient, reliable computer systems that are relevant to global industrial transformation needs.",
     q2: "WHAT IS STUDIED IN INFORMATICS ENGINEERING?",
     a2: "Students will study software architecture, web & mobile application development, artificial intelligence (AI), Big Data analysis, cyber security, and computer network infrastructure management based on modern industry standards.",
     q3: "DO I HAVE TO BE GOOD AT CODING?",
@@ -123,9 +123,9 @@ export const en = {
   visimisi: {
     title: "Vision, Mission & Core Values",
     subtitle: "Our absolute commitment to producing excellent graduates with noble character ready to lead technological transformation.",
-    visiBadge: "Study Program Vision",
+    visiBadge: "Vision of the Informatics Engineering Undergraduate Program",
     visiText: "To become an Excellent Study Program in producing skilled, Islamic, and Independent human resources in the West Java Region.",
-    misiTitle: "Study Program Mission",
+    misiTitle: "Operational Mission of the Study Program",
     misi1Title: "Integration of Islamic Values",
     misi1Desc: "Comprehensively instilling Islamic values to all academicians of the Informatics Engineering Study Program.",
     misi2Title: "Competency-Based Education",
@@ -152,21 +152,25 @@ export const en = {
     modalDownload: "Download File"
   },
   fasilitas: {
-    title: "Facilities & Infrastructure",
-    subtitle: "Explore our modern interactive operational supporting infrastructure to support student research and practicum ecosystems.",
-    btnMore: "See More",
-    labRplBadge: "Main Laboratory",
-    labRplTitle: "Software Engineering Lab (RPL)",
-    labRplDesc: "Equipped with 40 units of PC Super Workstations (Intel Core i7 13th Gen, 32GB RAM DDR5, NVMe 1TB) for Web, Mobile, and AI practicums.",
-    labSecBadge: "Research & Security",
-    labSecTitle: "Cyber Security & Network Lab",
-    labSecDesc: "Center for computer network defense simulation, ethical hacking, and high-speed private cloud infrastructure.",
-    coworkBadge: "Student Collaboration",
-    coworkTitle: "Co-working Space & Lounge",
-    coworkDesc: "Open discussion room for students to build startups, work on collaborative projects, and receive mentoring from lecturers.",
-    roofBadge: "Recreational Area",
-    roofTitle: "Cafeteria & Rooftop Garden",
-    roofDesc: "A comfortable place to relax with an open view to refresh minds in between busy lecture schedules."
+    title: "Facilities & Campus Infrastructure",
+    subtitle: "A modern learning ecosystem supporting academic comfort, computing research, and student collaboration.",
+    btnMore: "Explore Full Facilities →",
+
+    // Image 1: Computer Lab
+    labRplTitle: "Computer Laboratory & Workstation",
+    labRplDesc: "An integrated practicum room with high-performance computer units to support programming, database, and networking activities.",
+
+    // Image 2: Library / Tiered Lounge
+    coworkTitle: "Digital Library & Discussion Area",
+    coworkDesc: "An interactive reading and discussion area with modern wooden tiered seating for group assignments and access to digital literature collections.",
+
+    // Image 3: Main Building / Physical Facilities
+    roofTitle: "Multipurpose Building & Discussion Room",
+    roofDesc: "A pleasant and well-representative campus environment with iconic architecture to support the comfort of all academic community activities.",
+
+    // Image 4: Bright Classroom / Lecture Hall
+    labSecTitle: "Modern & Interactive Lecture Room",
+    labSecDesc: "Air-conditioned classrooms with natural lighting and a conducive layout for effective teaching and learning.",
   },
   dosen: {
     title: "Lecturer Directory",
@@ -178,10 +182,31 @@ export const en = {
     noDosenFound: "No lecturers found with keyword",
     modalBio: "Short Bio",
     modalEmail: "Campus Email",
-    modalExpertise: "Expertise / Research Area",
+    modalExpertise: "Field of Expertise / Research Expertise",
     modalEducation: "Education History",
     modalCourses: "Taught Courses",
-    modalClose: "Close"
+    modalClose: "Close",
+    backToDirectory: "Back to Faculty Directory",
+    activeStatus: "Active Lecturer",
+    detailTag: "Lecturer Profile Details",
+    defaultName: "Lecturer Details",
+    underDevTitle1: "Page Under ",
+    underDevTitle2: "Development",
+    underDevDesc: "Complete information regarding profile, educational history, expertise, and publications for this faculty member is currently being prepared.",
+    comingSoon: "Coming soon",
+    prodiName: "Informatics Engineering Study Program UMC",
+    viewSinta: "View on SINTA ↗",
+    viewScholar: "Google Scholar ↗",
+    lecturerTitle: "Informatics Engineering Lecturer",
+    detailBtn: "Details",
+    sintaProfile: "SINTA Profile",
+    defaultBio: "Active lecturer of Informatics Engineering Study Program, Universitas Muhammadiyah Cirebon."
+  },
+  news: {
+    title: "UMC Informatics News & Updates",
+    subtitle: "Official information regarding academic schedules, accreditation achievements, and student research activities.",
+    readMore: "Read More",
+    seeMore: "View All News"
   },
   proyek: {
     title: "Student Project Showcase",
@@ -192,7 +217,10 @@ export const en = {
     demoBtn: "Demo",
     modalTitle: "Project Description",
     modalTech: "Technology",
-    modalDemo: "See Demo"
+    modalDemo: "See Demo",
+    detailTitle: "Project Details",
+    summaryBtn: "Summary",
+    closeBtn: "Close"
   },
   prestasi: {
     title: "Real Proof of Academic Excellence & Innovation",
@@ -203,7 +231,20 @@ export const en = {
     catReg: "Regional",
     empty: "Achievements not found",
     btnMore: "See More",
-    modalDesc: "Achievement Description"
+    modalDesc: "Achievement Description",
+    representative: "Representative:",
+    viewDetail: "View Details",
+    closeDetail: "Close",
+    item1Title: "1st Winner National Gemastik Hackathon",
+    item1Desc: "Developed a smart AI system for early natural disaster detection based on satellite imagery with high accuracy.",
+    item2Title: "Gold Medal International Web Dev Competition",
+    item2Desc: "Built a green e-commerce platform focusing on digital carbon footprint efficiency for global MSMEs.",
+    item3Title: "Finalist Student Digital Innovation Competition (LIDM)",
+    item3Desc: "AI-based inclusive education app innovation for deaf persons.",
+    item4Title: "1st Winner Student Creativity Program (PKM-KC)",
+    item4Desc: "Designed an IoT-based autonomous robot for automated river surface waste cleaning.",
+    item5Title: "Best Paper Award IEEE International Conference",
+    item5Desc: "In-depth research on cybersecurity and threat mitigation in modern cloud computing architectures.",
   },
   galeri: {
     title: "Explore Campus Environment & Activities",
@@ -213,7 +254,19 @@ export const en = {
     modalDate: "Official Documentation 2025/2026",
     modalDownload: "Download Photo",
     modalDesc: "Documentation of activities and flagship facilities of the Informatics Engineering Undergraduate Program at UM Cirebon. Showing commitment in providing a modern learning environment, cutting-edge research, and student work incubator.",
-    modalLocation: "Main Campus UM Cirebon • Computer Science Faculty Building"
+    modalLocation: "Main Campus UM Cirebon • Computer Science Faculty Building",
+    item1Title: "Computing Laboratory",
+    item1Sub: "Main Facility",
+    item2Title: "Network Learning",
+    item2Sub: "Academic Activity",
+    item3Title: "Midterm Examination",
+    item3Sub: "Academic Activity",
+    item4Title: "National Seminar",
+    item4Sub: "Academic Activity",
+    item5Title: "National Seminar (2nd Series)",
+    item5Sub: "Academic Activity",
+    item6Title: "Classroom Learning Session",
+    item6Sub: "Academic Activity",
   },
   mbkm: {
     title: "Strategic Partners and Collaboration",
@@ -222,7 +275,7 @@ export const en = {
     empty: "No active partners data recorded yet."
   },
   footer: {
-    description: "Informatics Engineering Undergraduate Program Muhammadiyah University of Cirebon. Excellent, Charactered, and Globally Competitive.",
+    description: "Informatics Engineering Undergraduate Program Muhammadiyah University of Cirebon. Excellence, Integrity, and Global Competitiveness.",
     locationTitle: "Campus Location",
     locationAddress: "Jl. Fatahillah No. 40 Cirebon, West Java 45153",
     openMap: "Open in Google Maps",

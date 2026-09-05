@@ -50,7 +50,7 @@ export const ProjectShowcase: React.FC = () => {
   return (
     <section
       id="showcase"
-      className="relative overflow-hidden py-16 md:py-24 bg-background transition-colors duration-300 font-display"
+      className="relative overflow-hidden pt-28 sm:pt-32 lg:pt-36 pb-16 md:pb-24 bg-background transition-colors duration-300 font-display scroll-mt-32"
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col gap-10">
@@ -130,7 +130,7 @@ export const ProjectShowcase: React.FC = () => {
                                 setSelectedProject(proj);
                               }}
                               className="w-8 h-8 rounded-full bg-background border border-foreground/15 flex items-center justify-center group-hover:bg-primary group-hover:text-background group-hover:border-primary transition-all shadow-2xs"
-                              title="Detail Proyek"
+                              title={t("proyek.detailTitle")}
                             >
                               <ArrowUpRight className="w-4 h-4" />
                             </div>
@@ -195,7 +195,7 @@ export const ProjectShowcase: React.FC = () => {
                           <div className="flex items-center justify-between text-[11px] font-bold text-muted pt-1">
                             <span>{proj.supervisor}</span>
                             <span className="text-primary underline underline-offset-4 font-mono">
-                              {isExpanded ? "Tutup" : "Ringkasan"}
+                              {isExpanded ? t("proyek.closeBtn") : t("proyek.summaryBtn")}
                             </span>
                           </div>
                         </div>
